@@ -15,6 +15,7 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("MKL_NUM_THREADS", "1")
 
 import argparse
+import pickle
 import sys
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
@@ -406,27 +407,53 @@ def _season_games(settings, season: str) -> list[dict]:
     ]
 
 
-def run(jobs: list[dict], runs: int, seed: int, workers: int) -> list[dict]:
+def _checkpoint(path: Path, rows: list[dict], done_ids: set[str]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".pkl.tmp")
+    with tmp.open("wb") as handle:
+        pickle.dump({"rows": rows, "done_ids": sorted(done_ids)}, handle)
+    tmp.replace(path)
+
+
+def _load_checkpoint(path: Path) -> tuple[list[dict], set[str]]:
+    if not path.is_file():
+        return [], set()
+    with path.open("rb") as handle:
+        payload = pickle.load(handle)
+    return list(payload["rows"]), set(payload["done_ids"])
+
+
+def run(jobs: list[dict], runs: int, seed: int, workers: int, checkpoint: Path) -> list[dict]:
     seasons = sorted({job["season"] for job in jobs})
-    for job in jobs:
+    rows, done_ids = _load_checkpoint(checkpoint)
+    pending = [job for job in jobs if job["game_id"] not in done_ids]
+    for job in pending:
         job["runs"] = runs
         job["seed"] = seed
+    print(f"resume {len(done_ids)} pending {len(pending)}", flush=True)
+    if not pending:
+        return rows
+
+    def _take(batch: list[dict], job: dict, done: int) -> None:
+        rows.extend(batch)
+        done_ids.add(job["game_id"])
+        if done % 10 == 0:
+            print(f"games {len(done_ids)}/{len(jobs)}", flush=True)
+        if done % 20 == 0:
+            _checkpoint(checkpoint, rows, done_ids)
+
     if workers <= 1:
         _init(seasons)
-        rows = []
-        for index, job in enumerate(jobs, start=1):
-            rows.extend(score_game(job))
-            if index % 10 == 0:
-                print(f"games {index}/{len(jobs)}", flush=True)
+        for index, job in enumerate(pending, start=1):
+            _take(score_game(job), job, index)
+        _checkpoint(checkpoint, rows, done_ids)
         return rows
     with ProcessPoolExecutor(max_workers=workers, initializer=_init, initargs=(seasons,)) as pool:
-        rows = []
-        done = 0
-        for batch in pool.map(score_game, jobs, chunksize=1):
-            rows.extend(batch)
-            done += 1
-            if done % 10 == 0:
-                print(f"games {done}/{len(jobs)}", flush=True)
+        for index, (job, batch) in enumerate(
+            zip(pending, pool.map(score_game, pending, chunksize=1)), start=1
+        ):
+            _take(batch, job, index)
+        _checkpoint(checkpoint, rows, done_ids)
         return rows
 
 
@@ -446,7 +473,7 @@ def main() -> None:
     if args.which in {"backtest", "both"}:
         jobs.extend(_season_games(settings, "2025-26"))
     print(f"GAMES {len(jobs)} runs {args.runs} workers {args.workers}", flush=True)
-    rows = run(jobs, args.runs, args.seed, args.workers)
+    rows = run(jobs, args.runs, args.seed, args.workers, ROOT / "results" / "gap_rows.pkl")
     _assign_tiers(rows)
     # The two samples are reported separately when both were requested.
     text = []

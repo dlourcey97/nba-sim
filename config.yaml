@@ -35,6 +35,14 @@ simulation:
   player_usage_sd: 0.28
   # Projected usage at or above this is the star group in the bust check.
   star_usage_min: 0.24
+  # Stars convert the shots they take at about 16% under their own box
+  # rate once the sim's left tail is included. The extra makes are taken
+  # from teammates, so the team total does not move. 1.0 leaves every shot
+  # on the raw percentage.
+  star_fg_scale: 1.16
+  # Share of the star boost that teammates give back. Blocks eat the rest,
+  # and charging them for the whole boost was lowering the team total.
+  star_fg_role_share: 0.78
   star_shoot_sd: 0.32
   star_usage_sd: 0.28
   # gumbel: one independent top five each quarter. budget spends the minute
@@ -124,6 +132,12 @@ blending:
   # Scale each season's blend weight by min(1, games / this). Stops a 1-game
   # current season from taking its full 0.40 weight and wrecking FG%.
   season_reliability_games: 20
+  # Once a player has this many current-season games, older seasons drop out
+  # of his rate. The four-season blend was leaving the top minute-getter about
+  # 3.5 points per 32 minutes under his own season, and the games matched the
+  # season rate. Below this he keeps the blend, so a 1-game sample cannot
+  # replace it. Recent games still mix in through the form weight.
+  current_season_rate_games: 10
 
 context:
   home_pace_factor: 0.012
@@ -279,6 +293,15 @@ context:
   # Soft shift from stats allowed to PG/SG/SF/PF/C vs league (stacks lightly with zone).
   opponent_position_defense_weight: 0.15
   teammate_absence_usage_share: 0.85
+  # Recent box usage, shrunk toward the blended rate. The minutes-weighted
+  # team usage is restored, so the shots come from a teammate. Games on the
+  # as-of date are excluded. Prior is offensive possessions of the blend.
+  usage_residual_enabled: true
+  usage_residual_window: 10
+  usage_residual_min_minutes: 12
+  usage_residual_min_games: 4
+  usage_residual_prior_poss: 200
+  usage_residual_max_delta: 0.06
   # Current-season TOV/STL vs prior: scale player rates once this many team-games
   # have been played before as_of (fixes early 2026-27 TOV ~16.4 vs prior ~13.8).
   # 6 team-games ≈ 3 finals so the scale engages after opening night.
@@ -290,6 +313,13 @@ context:
   league_env_half_life_games: 12
   team_pace_half_life_games: 8
   league_env_early_season_games: 40
+  # Published total. Each team's last 8 game totals, shrunk toward its season
+  # and the league, averaged. The possession sim still decides the margin.
+  # Off until a team has 5 games. Games on the as-of date are excluded.
+  environment_total_enabled: true
+  # Published margin. Season net rating shrunk toward zero, plus home court.
+  # Applied after the total shift, so the total does not move.
+  margin_net_enabled: true
 
 minutes:
   blowout_margin_threshold: 15.0
@@ -328,6 +358,10 @@ minutes:
   # max) stay on the proportional scale.
   protect_star_minutes: true
   star_minute_floor: 34.0
+  # A high-usage scorer already at 80% to dress plays. The sit coin was
+  # zeroing about 6% of sims for a group that played 309 of 310 games.
+  # Anyone under 80% stays on the appearance rate.
+  star_play_prob_floor: 0.99
   star_protect_blk_max: 0.02
   # Mid-season: pull rotation means this fraction toward equal share.
   starter_share_shrink: 0.08

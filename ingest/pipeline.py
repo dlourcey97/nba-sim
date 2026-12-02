@@ -287,10 +287,10 @@ def _store_game(
                     })
                 }
                 for rate in rate_rows:
-                    log = logs_by_player.get(int(rate["player_id"]))
+                    box_log = logs_by_player.get(int(rate["player_id"]))
                     team_pace = pace.get(int(rate["team_id"]))
-                    if log is not None and team_pace:
-                        align_rate_row(rate, log, float(team_pace))
+                    if box_log is not None and team_pace:
+                        align_rate_row(rate, box_log, float(team_pace))
     if not team_points and players:
         team_points = {
             game.home_team_id: game.home_pts or 0,

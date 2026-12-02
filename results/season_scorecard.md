@@ -6,32 +6,33 @@ Graded from `prediction_history` after finals. No sportsbook lines or odds. Play
 
 | Metric | Value |
 | --- | ---: |
-| Games graded | 185 |
-| Winner accuracy | 70.8% |
-| Spread MAE (margin) | 11.80 |
-| Total MAE | 15.68 |
-| Player MIN CRPS | 4.55 |
-| Player PTS CRPS | 3.60 |
-| Player MIN MAE | 5.83 |
-| Player PTS MAE | 4.97 |
-| 10–90 coverage (player stats) | 86.0% |
-| Top confident picks hit rate | 63.1% (166/263) |
-| Top picks avg claimed confidence | 57.9% |
-| Double-double hit rate | 44.2% (65/147) |
-| Double-double avg claimed P(DD) | 42.7% |
-| Total bias (pred − actual) | -2.19 |
+| Games graded | 270 |
+| Winner accuracy | 65.6% |
+| Spread MAE (margin) | 11.52 |
+| Total MAE | 15.91 |
+| Player MIN CRPS | 4.33 |
+| Player PTS CRPS | 3.52 |
+| Player MIN MAE | 5.58 |
+| Player PTS MAE | 4.87 |
+| 10–90 coverage (player stats) | 86.2% |
+| Top confident picks hit rate | 63.2% (230/364) |
+| Top picks avg claimed confidence | 61.1% |
+| Double-double hit rate | 42.2% (106/251) |
+| Double-double avg claimed P(DD) | 40.2% |
+| Total bias (pred − actual) | 0.67 |
 
 ## Edge report
 
 Post-sim play card. Lines are not an input to the engine. Hit rate is the side landing. Claimed is the side probability we published (calibrated, once a holdout map exists). Closing line value is how far the number moved toward the play before tip, when a close snapshot exists. The stat table is the live record by prop.
 
-Graded plays: 9/25 hit, claimed 73.1%.
+Graded plays: 54/121 hit, claimed 64.6%.
 Closing line value: no pre-tip close snapshot saved yet.
 
 | Stat | Hit | Claimed | CLV |
 | --- | --- | ---: | ---: |
-| AST | 6/17 | 71% | — |
-| REB | 3/8 | 77% | — |
+| AST | 34/68 | 65% | — |
+| PTS | 10/25 | 62% | — |
+| REB | 10/28 | 66% | — |
 
 | Tier | Player | Prop | Claimed | Hit | CLV |
 | --- | --- | --- | ---: | --- | ---: |
@@ -60,6 +61,102 @@ Closing line value: no pre-tip close snapshot saved yet.
 | lean | Damian Lillard | REB under 3.5 | 79% | hit | — |
 | lean | Matas Buzelis | REB under 5.5 | 69% | hit | — |
 | lean | Tyrese Maxey | REB under 3.5 | 69% | hit | — |
+| top | VJ Edgecombe | AST over 3.5 | 65% | hit | — |
+| top | Tristan da Silva | AST over 1.5 | 65% | miss | — |
+| top | Kentavious Caldwell-Pope | AST over 1.5 | 65% | miss | — |
+| lean | Joel Embiid | AST over 3.5 | 76% | hit | — |
+| lean | Desmond Bane | AST over 2.5 | 76% | hit | — |
+| lean | LeBron James | REB over 7.5 | 56% | miss | — |
+| lean | LeBron James | AST over 7.5 | 63% | miss | — |
+| lean | Kentavious Caldwell-Pope | PTS over 7.5 | 59% | hit | — |
+| lean | VJ Edgecombe | PTS over 14.5 | 59% | hit | — |
+| lean | Tristan da Silva | REB over 3.5 | 56% | miss | — |
+| lean | Kentavious Caldwell-Pope | REB over 2.5 | 59% | hit | — |
+| top | Tyrese Maxey | AST over 5.5 | 63% | miss | — |
+| top | VJ Edgecombe | AST over 3.5 | 57% | hit | — |
+| top | Saddiq Bey | AST over 2.5 | 56% | hit | — |
+| top | Stephon Castle | AST under 7.5 | 67% | miss | — |
+| top | Tyler Herro | PTS over 20.5 | 59% | hit | — |
+| lean | Quentin Grimes | PTS under 16.5 | 78% | hit | — |
+| lean | Keaton Wagler | REB over 2.5 | 68% | miss | — |
+| lean | Derik Queen | PTS over 10.5 | 69% | hit | — |
+| lean | Luka Dončić | AST under 7.5 | 63% | miss | — |
+| lean | Tre Jones | PTS over 10.5 | 66% | hit | — |
+| lean | Brandon Miller | AST under 2.5 | 54% | miss | — |
+| lean | Brayden Burries | REB over 5.5 | 56% | hit | — |
+| lean | Moritz Wagner | PTS over 8.5 | 63% | hit | — |
+| lean | Victor Wembanyama | AST under 3.5 | 98% | hit | — |
+| lean | De'Aaron Fox | AST under 6.5 | 83% | hit | — |
+| lean | Julian Champagnie | AST over 1.5 | 65% | hit | — |
+| lean | Keegan Murray | PTS under 12.5 | 58% | miss | — |
+| lean | Devin Vassell | REB under 3.5 | 49% | miss | — |
+| lean | Domantas Sabonis | PTS under 14.5 | 60% | miss | — |
+| lean | Darius Acuff Jr. | REB over 2.5 | 59% | miss | — |
+| top | Zaccharie Risacher | REB over 3.5 | 68% | hit | — |
+| top | Anthony Black | AST over 4.5 | 63% | miss | — |
+| top | Jamal Murray | PTS over 23.5 | 61% | miss | — |
+| top | Franz Wagner | AST over 6.5 | 63% | miss | — |
+| top | Ausar Thompson | AST over 4.5 | 56% | hit | — |
+| lean | Naji Marshall | AST over 2.5 | 98% | miss | — |
+| lean | AJ Dybantsa | AST under 2.5 | 54% | miss | — |
+| lean | Nikola Jokić | PTS over 25.5 | 59% | miss | — |
+| lean | Ausar Thompson | REB over 8.5 | 54% | hit | — |
+| lean | Bilal Coulibaly | REB over 3.5 | 56% | miss | — |
+| lean | Kyshawn George | AST under 3.5 | 52% | hit | — |
+| lean | Daniss Jenkins | REB under 3.5 | 49% | miss | — |
+| lean | Kyrie Irving | AST under 4.5 | 52% | miss | — |
+| top | Tyrese Maxey | AST over 5.5 | 63% | hit | — |
+| top | Jaden McDaniels | AST over 3.5 | 56% | hit | — |
+| top | Karl-Anthony Towns | AST over 3.5 | 65% | hit | — |
+| top | Draymond Green | AST over 5.5 | 57% | hit | — |
+| top | Julius Randle | PTS over 21.5 | 59% | hit | — |
+| lean | Trey Lyles | REB over 3.5 | 61% | hit | — |
+| lean | VJ Edgecombe | AST over 4.5 | 56% | hit | — |
+| lean | Naz Reid | AST over 2.5 | 65% | miss | — |
+| lean | Brook Lopez | AST over 1.5 | 57% | miss | — |
+| lean | Khaman Maluach | PTS over 6.5 | 60% | hit | — |
+| lean | Anfernee Simons | PTS over 8.5 | 63% | miss | — |
+| lean | Karl-Anthony Towns | PTS over 24.5 | 59% | miss | — |
+| lean | Ty Jerome | PTS over 23.5 | 59% | miss | — |
+| top | Daniss Jenkins | AST under 7.5 | 67% | hit | — |
+| top | Scoot Henderson | AST under 2.5 | 55% | miss | — |
+| top | Ayo Dosunmu | AST under 4.5 | 55% | miss | — |
+| top | Deni Avdija | REB over 6.5 | 56% | hit | — |
+| top | Quentin Grimes | AST over 2.5 | 56% | miss | — |
+| lean | Collin Sexton | AST over 2.5 | 64% | miss | — |
+| lean | Jalen Brunson | AST over 6.5 | 63% | hit | — |
+| lean | Bobby Portis Jr. | REB over 3.5 | 73% | miss | — |
+| lean | Isaiah Joe | AST under 1.5 | 56% | miss | — |
+| lean | Deni Avdija | AST over 6.5 | 63% | hit | — |
+| lean | Max Strus | AST over 2.5 | 57% | hit | — |
+| lean | Brice Sensabaugh | REB over 2.5 | 68% | hit | — |
+| lean | Nikola Jokić | AST under 8.5 | 59% | miss | — |
+| top | Jeremiah Fears | AST over 5.5 | 63% | hit | — |
+| top | Daniss Jenkins | AST under 5.5 | 59% | hit | — |
+| top | Tyler Herro | PTS over 20.5 | 60% | miss | — |
+| top | Brayden Burries | AST over 2.5 | 63% | hit | — |
+| top | Anthony Davis | AST over 1.5 | 65% | hit | — |
+| lean | Naz Reid | AST over 2.5 | 65% | hit | — |
+| lean | Isaiah Joe | AST under 1.5 | 56% | miss | — |
+| lean | Isaiah Joe | REB under 2.5 | 59% | miss | — |
+| lean | Egor Dëmin | PTS over 10.5 | 61% | miss | — |
+| lean | Sion James | AST over 2.5 | 57% | miss | — |
+| lean | Zach LaVine | PTS over 18.5 | 59% | miss | — |
+| lean | Ajay Mitchell | PTS over 17.5 | 59% | miss | — |
+| lean | Anthony Davis | PTS over 22.5 | 59% | miss | — |
+| top | Dillon Brooks | AST over 2.5 | 63% | miss | — |
+| top | Alperen Sengun | PTS over 19.5 | 60% | miss | — |
+| top | Immanuel Quickley | PTS over 17.5 | 61% | miss | — |
+| top | Ty Jerome | PTS over 21.5 | 60% | miss | — |
+| top | Darryn Peterson | AST over 3.5 | 63% | hit | — |
+| lean | Ja Morant | REB under 3.5 | 98% | miss | — |
+| lean | Tre Jones | PTS over 9.5 | 82% | hit | — |
+| lean | Alperen Sengun | AST over 6.5 | 63% | hit | — |
+| lean | Isaiah Stewart | REB under 3.5 | 60% | miss | — |
+| lean | Immanuel Quickley | AST over 6.5 | 63% | hit | — |
+| lean | VJ Edgecombe | AST over 4.5 | 56% | hit | — |
+| lean | Bones Hyland | REB under 2.5 | 65% | miss | — |
+| lean | Jaylon Tyson | REB under 4.5 | 65% | miss | — |
 
 ## Per night
 
@@ -89,7 +186,18 @@ Closing line value: no pre-tip close snapshot saved yet.
 | 2026-11-12 | 4 | 50.0% | 16.75 | 29.00 | -15.50 | 4.41 | 3.67 | 5.65 | 4.96 | 2.08 | 1.52 | 0.50 | 0.49 | 87.8% | 3/8 (37.5%) | 61.4% | 3/8 (37.5%) | 27.0% |
 | 2026-11-13 | 9 | 66.7% | 13.22 | 14.00 | -4.67 | 4.36 | 3.71 | 5.71 | 5.30 | 1.98 | 1.34 | 0.66 | 0.48 | 85.8% | 7/8 (87.5%) | 64.5% | 6/8 (75.0%) | 59.9% |
 | 2026-11-16 | 8 | 50.0% | 14.00 | 17.88 | -6.12 | 3.66 | 3.39 | 4.80 | 4.89 | 2.10 | 1.33 | 0.56 | 0.40 | 89.2% | 7/8 (87.5%) | 64.5% | 5/8 (62.5%) | 45.4% |
-| Season | 185 | 70.8% | 11.80 | 15.68 | -2.19 | 4.55 | 3.60 | 5.83 | 4.97 | 2.03 | 1.32 | 0.62 | 0.43 | 86.0% | 166/263 (63.1%) | 57.9% | 65/147 (44.2%) | 42.7% |
+| 2026-11-18 | 12 | 50.0% | 13.25 | 15.00 | 1.50 | 3.50 | 3.03 | 4.69 | 4.28 | 1.73 | 1.27 | 0.59 | 0.41 | 87.6% | 10/13 (76.9%) | 69.7% | 5/16 (31.2%) | 33.0% |
+| 2026-11-20 | 9 | 55.6% | 7.89 | 18.94 | 4.94 | 3.57 | 3.74 | 4.73 | 5.26 | 1.85 | 1.36 | 0.61 | 0.38 | 88.2% | 6/8 (75.0%) | 70.4% | 2/8 (25.0%) | 43.8% |
+| 2026-11-21 | 5 | 40.0% | 12.40 | 27.10 | 27.10 | 3.43 | 3.33 | 4.55 | 4.81 | 2.03 | 1.10 | 0.72 | 0.51 | 88.4% | 5/8 (62.5%) | 70.3% | 2/8 (25.0%) | 26.9% |
+| 2026-11-22 | 7 | 42.9% | 13.00 | 21.43 | 1.14 | 4.21 | 3.81 | 5.62 | 5.40 | 1.93 | 1.52 | 0.62 | 0.30 | 85.7% | 5/8 (62.5%) | 70.1% | 3/8 (37.5%) | 40.0% |
+| 2026-11-23 | 10 | 60.0% | 11.90 | 11.60 | -3.80 | 3.60 | 3.27 | 4.71 | 4.43 | 1.80 | 1.35 | 0.59 | 0.42 | 87.5% | 10/16 (62.5%) | 61.6% | 5/16 (31.2%) | 23.5% |
+| 2026-11-24 | 3 | 66.7% | 14.33 | 21.33 | 4.67 | 3.53 | 3.19 | 4.77 | 4.81 | 1.83 | 1.26 | 0.61 | 0.41 | 85.5% | 2/8 (25.0%) | 67.9% | 3/8 (37.5%) | 31.1% |
+| 2026-11-25 | 9 | 77.8% | 7.11 | 13.89 | 10.11 | 3.40 | 3.11 | 4.55 | 4.30 | 2.06 | 1.15 | 0.61 | 0.42 | 88.8% | 6/8 (75.0%) | 73.8% | 5/8 (62.5%) | 46.0% |
+| 2026-11-27 | 11 | 54.5% | 9.85 | 17.26 | 17.26 | 3.64 | 2.88 | 4.73 | 3.88 | 1.97 | 1.38 | 0.75 | 0.35 | 86.1% | 5/8 (62.5%) | 72.6% | 6/8 (75.0%) | 47.7% |
+| 2026-11-28 | 5 | 40.0% | 15.63 | 10.54 | 5.87 | 4.47 | 3.44 | 5.97 | 4.98 | 1.93 | 1.33 | 0.46 | 0.33 | 87.4% | 5/8 (62.5%) | 70.6% | 1/8 (12.5%) | 34.8% |
+| 2026-11-30 | 6 | 83.3% | 8.07 | 16.14 | 5.72 | 5.71 | 3.71 | 6.88 | 5.00 | 2.03 | 1.63 | 0.65 | 0.39 | 78.3% | 5/8 (62.5%) | 71.3% | 4/8 (50.0%) | 45.7% |
+| 2026-12-01 | 8 | 25.0% | 10.35 | 14.40 | 7.28 | 3.88 | 3.56 | 4.84 | 5.03 | 1.82 | 1.48 | 0.73 | 0.47 | 86.8% | 5/8 (62.5%) | 73.2% | 5/8 (62.5%) | 49.4% |
+| Season | 270 | 65.6% | 11.52 | 15.91 | 0.67 | 4.33 | 3.52 | 5.58 | 4.87 | 1.99 | 1.33 | 0.62 | 0.42 | 86.2% | 230/364 (63.2%) | 61.1% | 106/251 (42.2%) | 40.2% |
 
 ## Pending predictions
 
@@ -102,6 +210,16 @@ Simulated games with no final yet. These rows are not in the graded totals.
 | 2026-11-17 | DET @ SAS | SAS | 57.3% | DET 107–SAS 111 | SAS by 5 | 218.0 |
 | 2026-11-17 | CHA @ LAL | LAL | 64.4% | CHA 107–LAL 115 | LAL by 9 | 222.0 |
 | 2026-11-17 | UTA @ LAC | LAC | 72.8% | UTA 106–LAC 119 | LAC by 13 | 226.0 |
+| 2026-11-29 | LAL @ MEM | MEM | 59.4% | LAL 111–MEM 116 | MEM by 5 | 227.0 |
+| 2026-11-29 | BOS @ SAS | SAS | 57.5% | BOS 107–SAS 110 | SAS by 4 | 216.2 |
+| 2026-11-29 | PHX @ UTA | PHX | 52.9% | PHX 114–UTA 111 | PHX by 2 | 224.3 |
+| 2026-11-29 | MIA @ CLE | CLE | 53.3% | MIA 116–CLE 119 | CLE by 3 | 235.1 |
+| 2026-11-29 | ORL @ DET | DET | 61.5% | ORL 108–DET 114 | DET by 8 | 221.7 |
+| 2026-11-29 | ATL @ NYK | NYK | 57.6% | ATL 108–NYK 112 | NYK by 5 | 219.1 |
+| 2026-11-29 | DEN @ TOR | TOR | 55.7% | DEN 111–TOR 116 | TOR by 3 | 226.6 |
+| 2026-11-29 | NOP @ POR | POR | 68.8% | NOP 109–POR 119 | POR by 11 | 226.8 |
+| 2026-11-29 | LAC @ GSW | GSW | 60.3% | LAC 107–GSW 113 | GSW by 6 | 221.0 |
+| 2026-11-29 | MIN @ SAC | MIN | 69.6% | MIN 116–SAC 106 | MIN by 10 | 222.7 |
 
 ## Notes
 
@@ -113,7 +231,7 @@ Separate from the season grade. These are healthy players we had at 0 minutes wh
 
 | Rows | Graded | Played 8+ | Minute MAE |
 | ---: | ---: | ---: | ---: |
-| 5561 | 3009 | 1993 | 9.32 |
+| 11867 | 6672 | 4369 | 9.09 |
 
 ## Dunks minutes vs the sim
 
@@ -5693,3 +5811,2527 @@ Same players, same nights. Engine is the stored sim on nights whose Dunks files 
 | Bryce Hopkins | DEN | 11.1/4 | 3.0/0 | 1.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
 | Tyus Jones | DEN | 11.5/10 | 3.0/0 | 0.0/1 | 2.0/2 | 0.0/0 | 0.0/0 | all |
 | Koa Peat | PHX | 4.3/1 | 0.0/0 | 0.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+
+## 2026-11-18
+
+| Metric | Value |
+| --- | ---: |
+| Games graded | 12 |
+| Winner accuracy | 50.0% |
+| Spread MAE | 13.25 |
+| Total MAE | 15.00 |
+| MIN MAE | 4.69 |
+| PTS MAE | 4.28 |
+| REB MAE | 1.73 |
+| AST MAE | 1.27 |
+| 10–90 coverage | 87.6% |
+| Top picks hit rate | 76.9% (10/13) |
+| Top picks avg claimed confidence | 69.7% |
+| Double-double hit rate | 31.2% (5/16) |
+| Double-double avg claimed P(DD) | 33.0% |
+
+### Games
+
+| Matchup | Pred winner | Actual | Hit | Pred score | Actual score | Pred margin | Act margin | Pred total | Act total |
+| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| MEM@CLE | CLE (55%) | MEM | N | MEM 120 – CLE 122 | MEM 124 – CLE 121 | +4.0 | -3.0 | 242.0 | 245.0 |
+| HOU@IND | HOU (72%) | HOU | Y | HOU 119 – IND 108 | HOU 119 – IND 104 | -12.0 | -15.0 | 227.0 | 223.0 |
+| MIL@MIA | MIA (70%) | MIA | Y | MIL 110 – MIA 120 | MIL 130 – MIA 137 | +11.0 | +7.0 | 231.0 | 267.0 |
+| PHI@ORL | ORL (53%) | PHI | N | PHI 109 – ORL 111 | PHI 121 – ORL 116 | +2.0 | -5.0 | 220.0 | 237.0 |
+| CHI@BKN | CHI (51%) | CHI | Y | CHI 116 – BKN 116 | CHI 137 – BKN 107 | -1.0 | -30.0 | 232.0 | 244.0 |
+| WAS@TOR | TOR (66%) | WAS | N | WAS 109 – TOR 119 | WAS 103 – TOR 99 | +9.0 | -4.0 | 228.0 | 202.0 |
+| DET@NOP | DET (58%) | DET | Y | DET 115 – NOP 111 | DET 122 – NOP 109 | -5.0 | -13.0 | 227.0 | 231.0 |
+| ATL@OKC | OKC (62%) | ATL | N | ATL 109 – OKC 116 | ATL 117 – OKC 112 | +8.0 | -5.0 | 225.0 | 229.0 |
+| BOS@DEN | BOS (58%) | DEN | N | BOS 117 – DEN 112 | BOS 101 – DEN 105 | -5.0 | +4.0 | 229.0 | 206.0 |
+| GSW@DAL | DAL (53%) | DAL | Y | GSW 113 – DAL 115 | GSW 94 – DAL 116 | +2.0 | +22.0 | 228.0 | 210.0 |
+| UTA@LAL | LAL (86%) | UTA | N | UTA 107 – LAL 127 | UTA 109 – LAL 97 | +20.0 | -12.0 | 234.0 | 206.0 |
+| PHX@SAC | PHX (63%) | PHX | Y | PHX 118 – SAC 111 | PHX 128 – SAC 107 | -7.0 | -21.0 | 230.0 | 235.0 |
+
+### Top confident picks
+
+| Player | Matchup | Stat | Range | Actual | Hit |
+| --- | --- | --- | --- | ---: | --- |
+| Giannis Antetokounmpo | MIA vs MIL | AST | 2-6 | 9 | N |
+| Julius Randle | BKN vs CHI | AST | 2-6 | 4 | Y |
+| Shai Gilgeous-Alexander | OKC vs ATL | AST | 2-6 | 3 | Y |
+| Brandin Podziemski | GSW vs DAL | AST | 2-6 | 4 | Y |
+| Cooper Flagg | DAL vs GSW | AST | 2-6 | 9 | N |
+| Desmond Bane | ORL vs PHI | AST | 2-6 | 3 | Y |
+| Anthony Black | ORL vs PHI | AST | 2-6 | 6 | Y |
+| VJ Edgecombe | PHI vs ORL | AST | 2-6 | 6 | Y |
+| Joel Embiid | PHI vs ORL | AST | 3-7 | 7 | Y |
+| Franz Wagner | ORL vs PHI | AST | 4-8 | 11 | N |
+| VJ Edgecombe | PHI vs ORL | REB | 4-8 | 8 | Y |
+| Franz Wagner | ORL vs PHI | REB | 4-8 | 8 | Y |
+| Wendell Carter Jr. | ORL vs PHI | REB | 5-9 | 8 | Y |
+
+### Double-doubles
+
+| Player | Matchup | Pair | Claimed | Hit |
+| --- | --- | --- | ---: | --- |
+| Nikola Jokić | DEN vs BOS | PTS+REB | 65.4% | N |
+| Jalen Johnson | ATL vs OKC | PTS+REB | 58.8% | Y |
+| Giannis Antetokounmpo | MIA vs MIL | PTS+REB | 55.9% | Y |
+| Anthony Davis | WAS vs TOR | PTS+REB | 42.2% | Y |
+| Domantas Sabonis | SAC vs PHX | PTS+REB | 38.8% | N |
+| Onyeka Okongwu | ATL vs OKC | PTS+REB | 35.5% | N |
+| Alperen Sengun | HOU vs IND | PTS+REB | 33.0% | N |
+| Walker Kessler | LAL vs UTA | PTS+REB | 32.9% | Y |
+| Joel Embiid | PHI vs ORL | PTS+REB | 57.5% | N |
+| LeBron James | PHI vs ORL | PTS+REB | 53.2% | N |
+| Franz Wagner | ORL vs PHI | PTS+REB | 21.5% | Y |
+| VJ Edgecombe | PHI vs ORL | PTS+REB | 13.9% | N |
+| Wendell Carter Jr. | ORL vs PHI | PTS+REB | 13.4% | N |
+| Desmond Bane | ORL vs PHI | PTS+REB | 3.3% | N |
+| Anthony Black | ORL vs PHI | PTS+AST | 1.5% | N |
+| Tristan da Silva | ORL vs PHI | PTS+REB | 0.8% | N |
+
+### Player grades (MIN / PTS / REB / AST / STL / BLK)
+
+| Player | Team | MIN pred/act | PTS | REB | AST | STL | BLK | in 10–90 (any miss listed) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Darius Acuff Jr. | SAC | 32.8/35 | 20.0/36 | 3.0/4 | 6.0/6 | 1.0/0 | 0.0/2 | BLK |
+| Donovan Mitchell | CLE | 34.9/35 | 24.0/34 | 4.0/4 | 5.0/3 | 1.0/1 | 0.0/0 | all |
+| Shai Gilgeous-Alexander | OKC | 29.3/36 | 25.0/34 | 3.0/5 | 4.0/3 | 1.0/2 | 0.0/2 | MIN,BLK |
+| Cooper Flagg | DAL | 28.0/34 | 18.0/33 | 5.0/5 | 4.0/9 | 1.0/4 | 0.0/0 | PTS,AST,STL |
+| Keyonte George | UTA | 30.2/39 | 14.0/30 | 3.0/1 | 4.0/10 | 0.0/1 | 0.0/0 | MIN,AST |
+| Luka Dončić | LAL | 36.3/37 | 31.0/29 | 7.0/5 | 6.0/7 | 1.0/2 | 0.0/0 | all |
+| Devin Booker | PHX | 30.1/33 | 20.0/29 | 2.0/2 | 5.0/6 | 1.0/1 | 0.0/0 | all |
+| Dillon Brooks | PHX | 24.9/31 | 11.0/29 | 3.0/3 | 1.0/5 | 0.0/0 | 0.0/0 | MIN,PTS,AST |
+| Onyeka Okongwu | ATL | 34.6/36 | 14.0/28 | 9.0/9 | 2.0/2 | 1.0/0 | 0.0/1 | PTS |
+| Giannis Antetokounmpo | MIA | 27.6/32 | 22.0/27 | 10.0/14 | 4.0/9 | 1.0/1 | 0.0/1 | MIN,AST |
+| Franz Wagner | ORL | 35.9/36 | 23.0/27 | 6.0/8 | 6.0/11 | 1.0/2 | 0.0/2 | AST,BLK |
+| Cam Spencer | MEM | 24.7/29 | 11.0/26 | 2.0/1 | 6.0/7 | 1.0/0 | 0.0/1 | PTS |
+| Bam Adebayo | MIA | 27.1/30 | 14.0/26 | 7.0/4 | 3.0/2 | 1.0/2 | 0.0/0 | all |
+| Kyle Kuzma | MIL | 25.4/30 | 10.0/26 | 4.0/5 | 2.0/1 | 0.0/2 | 0.0/1 | PTS |
+| Joel Embiid | PHI | 39.8/36 | 24.0/26 | 10.0/6 | 5.0/7 | 1.0/2 | 0.0/3 | BLK |
+| Matas Buzelis | CHI | 24.9/30 | 12.0/25 | 4.0/5 | 2.0/4 | 0.0/2 | 0.0/1 | PTS |
+| Anthony Davis | WAS | 29.5/34 | 17.0/25 | 9.0/14 | 2.0/2 | 1.0/1 | 1.0/2 | all |
+| Pascal Siakam | IND | 28.0/33 | 16.0/24 | 5.0/4 | 3.0/3 | 0.0/3 | 0.0/1 | MIN,STL |
+| Davion Mitchell | MIA | 31.1/36 | 10.0/24 | 2.0/2 | 7.0/6 | 1.0/0 | 0.0/1 | PTS |
+| Immanuel Quickley | TOR | 34.1/34 | 20.0/24 | 4.0/3 | 6.0/5 | 1.0/1 | 0.0/0 | all |
+| Zion Williamson | NOP | 29.1/32 | 17.0/24 | 4.0/7 | 3.0/1 | 1.0/0 | 0.0/0 | all |
+| Nikola Jokić | DEN | 35.1/39 | 22.0/24 | 11.0/8 | 7.0/9 | 1.0/0 | 0.0/1 | MIN |
+| Jayson Tatum | BOS | 29.9/37 | 20.0/24 | 6.0/8 | 5.0/3 | 1.0/1 | 0.0/0 | MIN |
+| VJ Edgecombe | PHI | 40.3/43 | 15.0/24 | 6.0/8 | 4.0/6 | 1.0/2 | 0.0/0 | MIN |
+| AJ Dybantsa | WAS | 29.5/38 | 12.0/23 | 5.0/12 | 2.0/2 | 1.0/1 | 0.0/0 | MIN,REB |
+| Egor Dëmin | BKN | 20.3/31 | 8.0/22 | 2.0/4 | 3.0/4 | 0.0/3 | 0.0/0 | MIN,PTS,STL |
+| Jordan Poole | NOP | 22.1/30 | 11.0/22 | 1.0/1 | 3.0/5 | 1.0/2 | 0.0/0 | MIN |
+| LeBron James | PHI | 41.5/31 | 20.0/22 | 8.0/3 | 8.0/6 | 1.0/0 | 0.0/0 | MIN,REB |
+| Kevin Durant | HOU | 29.3/32 | 17.0/21 | 4.0/2 | 3.0/3 | 0.0/0 | 0.0/0 | all |
+| Jamal Murray | DEN | 33.2/38 | 20.0/21 | 3.0/7 | 5.0/2 | 1.0/4 | 0.0/2 | MIN,REB,STL,BLK |
+| P.J. Washington | DAL | 24.7/25 | 10.0/21 | 5.0/5 | 1.0/2 | 1.0/1 | 0.0/3 | PTS,BLK |
+| Cedric Coward | MEM | 26.8/33 | 13.0/20 | 6.0/3 | 3.0/5 | 1.0/2 | 0.0/0 | MIN |
+| Reed Sheppard | HOU | 19.2/25 | 8.0/20 | 1.0/4 | 3.0/2 | 1.0/1 | 0.0/1 | MIN |
+| Brayden Burries | MIL | 24.9/25 | 9.0/20 | 6.0/7 | 2.0/1 | 1.0/2 | 0.0/0 | all |
+| Kasparas Jakučionis | MIL | 16.5/26 | 6.0/20 | 2.0/3 | 2.0/5 | 0.0/2 | 0.0/0 | MIN,PTS |
+| Kyshawn George | WAS | 30.0/40 | 11.0/20 | 4.0/2 | 3.0/4 | 1.0/1 | 0.0/1 | MIN |
+| John Collins | DET | 29.8/30 | 13.0/20 | 6.0/7 | 1.0/2 | 1.0/0 | 1.0/1 | all |
+| Will Richard | GSW | 23.5/27 | 7.0/20 | 2.0/0 | 1.0/3 | 1.0/4 | 0.0/0 | PTS,STL |
+| Quentin Grimes | LAL | 27.1/35 | 10.0/20 | 2.0/7 | 2.0/4 | 1.0/0 | 0.0/0 | MIN,REB |
+| Jarrett Allen | CLE | 26.9/30 | 11.0/19 | 8.0/9 | 2.0/4 | 1.0/1 | 0.0/0 | all |
+| Jamison Battle | TOR | 21.9/33 | 11.0/19 | 3.0/5 | 1.0/0 | 0.0/1 | 0.0/0 | MIN |
+| Nickeil Alexander-Walker | ATL | 36.7/32 | 17.0/19 | 3.0/4 | 3.0/7 | 1.0/1 | 0.0/0 | AST |
+| Ace Bailey | UTA | 29.0/27 | 11.0/19 | 4.0/8 | 1.0/3 | 0.0/1 | 0.0/0 | all |
+| Cameron Boozer | MEM | 28.2/28 | 14.0/18 | 7.0/8 | 4.0/5 | 0.0/4 | 0.0/1 | STL |
+| Taylor Hendricks | MEM | 17.9/21 | 8.0/18 | 3.0/6 | 1.0/2 | 0.0/0 | 0.0/2 | PTS,BLK |
+| Josh Giddey | CHI | 24.7/28 | 10.0/18 | 5.0/14 | 6.0/9 | 0.0/1 | 0.0/0 | REB |
+| Ja'Kobe Walter | TOR | 32.8/38 | 13.0/18 | 4.0/7 | 2.0/6 | 1.0/2 | 0.0/0 | MIN,AST |
+| Javonte Green | DET | 18.9/35 | 6.0/18 | 2.0/7 | 1.0/0 | 1.0/2 | 0.0/1 | MIN,PTS,REB |
+| Jared McCain | OKC | 26.0/33 | 13.0/18 | 3.0/3 | 2.0/1 | 1.0/1 | 0.0/0 | MIN |
+| DeMar DeRozan | DEN | 19.0/25 | 9.0/18 | 1.0/2 | 2.0/2 | 0.0/0 | 0.0/0 | MIN |
+| Zach LaVine | SAC | 26.6/32 | 14.0/18 | 2.0/5 | 2.0/2 | 0.0/1 | 0.0/0 | all |
+| Jalen Green | PHX | 23.1/30 | 13.0/18 | 3.0/7 | 3.0/7 | 1.0/1 | 0.0/0 | MIN,REB,AST |
+| Jalen Suggs | ORL | 25.2/31 | 10.0/18 | 3.0/8 | 4.0/4 | 1.0/2 | 0.0/1 | REB |
+| Anfernee Simons | PHI | 27.6/38 | 13.0/18 | 2.0/2 | 2.0/2 | 0.0/0 | 0.0/0 | MIN |
+| Kelly Oubre Jr. | IND | 23.1/23 | 9.0/17 | 3.0/4 | 1.0/0 | 1.0/0 | 0.0/1 | all |
+| Jabari Smith Jr. | HOU | 29.5/26 | 12.0/17 | 5.0/4 | 1.0/2 | 0.0/0 | 0.0/1 | all |
+| Julius Randle | BKN | 27.7/27 | 16.0/17 | 6.0/0 | 4.0/4 | 1.0/1 | 0.0/0 | REB |
+| Norman Powell | CHI | 25.6/26 | 16.0/17 | 2.0/2 | 1.0/5 | 1.0/1 | 0.0/0 | AST |
+| Daniss Jenkins | DET | 36.3/36 | 16.0/17 | 3.0/4 | 6.0/9 | 1.0/0 | 0.0/0 | all |
+| Paul Reed | DET | 31.4/20 | 13.0/17 | 9.0/7 | 2.0/1 | 1.0/0 | 1.0/2 | MIN |
+| Neemias Queta | BOS | 19.8/27 | 7.0/17 | 5.0/10 | 1.0/3 | 0.0/2 | 1.0/0 | MIN,PTS |
+| Kyrie Irving | DAL | 27.4/29 | 16.0/17 | 3.0/6 | 3.0/5 | 1.0/2 | 0.0/0 | all |
+| Mario Hezonja | CLE | 21.1/28 | 9.0/16 | 5.0/7 | 2.0/5 | 1.0/1 | 0.0/0 | MIN,AST |
+| Jeremiah Fears | NOP | 29.6/31 | 14.0/16 | 4.0/5 | 4.0/4 | 1.0/1 | 0.0/1 | all |
+| Jalen Johnson | ATL | 39.2/34 | 19.0/16 | 10.0/12 | 6.0/11 | 1.0/0 | 0.0/1 | all |
+| Luguentz Dort | ATL | 24.6/31 | 7.0/16 | 3.0/3 | 1.0/0 | 1.0/2 | 0.0/0 | MIN |
+| Quenton Jackson | IND | 22.0/22 | 10.0/15 | 3.0/2 | 3.0/3 | 1.0/3 | 0.0/0 | STL |
+| Amen Thompson | HOU | 23.2/31 | 6.0/15 | 3.0/9 | 2.0/3 | 0.0/1 | 0.0/1 | all |
+| Fred VanVleet | HOU | 27.4/27 | 11.0/15 | 2.0/2 | 4.0/6 | 1.0/1 | 0.0/0 | all |
+| Mikel Brown Jr. | BKN | 18.4/27 | 8.0/15 | 1.0/1 | 3.0/4 | 0.0/0 | 0.0/0 | MIN |
+| Jamal Shead | TOR | 26.1/24 | 8.0/15 | 2.0/1 | 6.0/6 | 1.0/0 | 0.0/0 | all |
+| Christian Braun | DEN | 30.0/35 | 10.0/15 | 4.0/5 | 2.0/3 | 1.0/2 | 0.0/0 | MIN |
+| Payton Pritchard | BOS | 24.7/30 | 11.0/15 | 2.0/1 | 3.0/2 | 0.0/0 | 0.0/0 | all |
+| Svi Mykhailiuk | UTA | 16.1/34 | 5.0/15 | 1.0/3 | 1.0/5 | 0.0/2 | 0.0/0 | MIN,PTS,AST,STL |
+| Desmond Bane | ORL | 33.1/38 | 18.0/15 | 4.0/3 | 4.0/3 | 1.0/1 | 0.0/0 | MIN |
+| Anthony Black | ORL | 27.9/37 | 12.0/15 | 3.0/2 | 4.0/6 | 1.0/1 | 0.0/1 | MIN |
+| Wendell Carter Jr. | ORL | 27.1/32 | 10.0/15 | 7.0/8 | 2.0/3 | 0.0/0 | 0.0/1 | all |
+| James Harden | CLE | 32.8/36 | 17.0/14 | 4.0/6 | 6.0/9 | 1.0/0 | 0.0/1 | all |
+| Meleek Thomas | CLE | 26.9/22 | 13.0/14 | 2.0/2 | 1.0/2 | 1.0/1 | 0.0/0 | all |
+| T.J. McConnell | IND | 15.0/18 | 6.0/14 | 2.0/2 | 4.0/5 | 1.0/2 | 0.0/0 | all |
+| Jalen Smith | CHI | 22.5/21 | 11.0/14 | 8.0/6 | 2.0/3 | 0.0/1 | 1.0/0 | all |
+| Nic Claxton | CHI | 18.7/22 | 6.0/14 | 5.0/4 | 2.0/1 | 0.0/1 | 1.0/0 | all |
+| Aaron Wiggins | ATL | 26.8/26 | 12.0/14 | 4.0/3 | 2.0/1 | 1.0/1 | 0.0/0 | all |
+| Klay Thompson | MIA | 22.0/23 | 13.0/13 | 2.0/1 | 1.0/1 | 0.0/0 | 0.0/1 | all |
+| Ryan Conwell | MIA | 20.9/26 | 8.0/13 | 2.0/3 | 2.0/1 | 1.0/1 | 0.0/1 | all |
+| Nolan Traore | BKN | 21.8/23 | 10.0/13 | 1.0/1 | 3.0/4 | 1.0/0 | 0.0/0 | all |
+| Alex Sarr | WAS | 25.8/22 | 11.0/13 | 6.0/2 | 1.0/3 | 1.0/0 | 0.0/3 | BLK |
+| Ajay Mitchell | OKC | 25.3/34 | 13.0/13 | 3.0/6 | 3.0/6 | 1.0/0 | 0.0/2 | MIN,BLK |
+| Aaron Gordon | DEN | 26.1/31 | 10.0/13 | 4.0/8 | 2.0/2 | 0.0/1 | 0.0/0 | MIN,REB |
+| Yaxel Lendeborg | GSW | 34.9/30 | 21.0/13 | 7.0/5 | 3.0/4 | 1.0/2 | 0.0/0 | all |
+| Miles Bridges | PHX | 24.9/29 | 12.0/13 | 5.0/6 | 2.0/5 | 0.0/1 | 0.0/1 | all |
+| Isaac Okoro | CHI | 23.6/25 | 7.0/12 | 2.0/3 | 2.0/4 | 1.0/1 | 0.0/0 | all |
+| Derrick White | BOS | 26.7/35 | 11.0/12 | 3.0/3 | 5.0/8 | 1.0/0 | 0.0/1 | MIN |
+| Naji Marshall | DAL | 21.6/27 | 9.0/12 | 3.0/5 | 3.0/2 | 1.0/2 | 0.0/0 | all |
+| Collin Sexton | LAL | 18.8/20 | 12.0/12 | 1.0/0 | 3.0/1 | 1.0/0 | 0.0/0 | all |
+| Keegan Murray | SAC | 22.3/31 | 8.0/12 | 4.0/7 | 1.0/3 | 0.0/1 | 0.0/0 | MIN |
+| Tristan da Silva | ORL | 26.8/27 | 10.0/12 | 4.0/2 | 2.0/0 | 0.0/0 | 0.0/0 | all |
+| Zach Edey | MEM | 20.8/21 | 9.0/11 | 8.0/2 | 1.0/1 | 0.0/2 | 1.0/0 | REB,STL |
+| Tari Eason | HOU | 25.4/25 | 9.0/11 | 5.0/4 | 1.0/3 | 1.0/2 | 0.0/0 | all |
+| Andrew Wiggins | MIA | 24.5/26 | 8.0/11 | 2.0/2 | 1.0/2 | 0.0/1 | 0.0/0 | all |
+| Kel'el Ware | MIL | 19.3/17 | 9.0/11 | 9.0/3 | 1.0/1 | 0.0/1 | 1.0/0 | REB |
+| AJ Green | MIL | 14.3/14 | 5.0/11 | 1.0/0 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Moritz Wagner | BKN | 15.6/20 | 9.0/11 | 4.0/2 | 1.0/3 | 0.0/1 | 0.0/0 | MIN |
+| Buddy Hield | CHI | 14.4/19 | 6.0/11 | 2.0/1 | 1.0/2 | 0.0/1 | 0.0/0 | all |
+| Trae Young | WAS | 29.7/32 | 15.0/11 | 2.0/1 | 7.0/8 | 1.0/1 | 0.0/0 | all |
+| Kevin Huerter | DET | 31.8/36 | 13.0/11 | 3.0/1 | 3.0/7 | 1.0/1 | 1.0/1 | AST |
+| Isaiah Joe | DET | 9.1/16 | 3.0/11 | 1.0/2 | 0.0/2 | 0.0/1 | 0.0/0 | all |
+| Georges Niang | GSW | 20.8/14 | 8.0/11 | 3.0/1 | 1.0/1 | 0.0/0 | 0.0/0 | MIN |
+| Darryn Peterson | UTA | 29.6/19 | 13.0/11 | 3.0/1 | 3.0/3 | 1.0/0 | 0.0/0 | MIN |
+| Josh Green | UTA | 19.8/28 | 5.0/11 | 2.0/2 | 1.0/2 | 0.0/2 | 0.0/1 | MIN |
+| Jaime Jaquez Jr. | MIL | 27.3/23 | 12.0/10 | 5.0/2 | 3.0/5 | 1.0/0 | 0.0/0 | MIN |
+| Tre Jones | CHI | 18.8/16 | 8.0/10 | 2.0/2 | 4.0/6 | 1.0/0 | 0.0/0 | all |
+| Saddiq Bey | NOP | 30.5/42 | 15.0/10 | 4.0/8 | 2.0/6 | 1.0/1 | 0.0/0 | MIN,REB,AST |
+| Ausar Thompson | DET | 31.6/34 | 11.0/10 | 7.0/7 | 4.0/4 | 2.0/2 | 1.0/0 | all |
+| Kenrich Williams | OKC | 22.0/23 | 8.0/10 | 4.0/5 | 2.0/1 | 1.0/1 | 0.0/2 | BLK |
+| Aday Mara | OKC | 21.8/27 | 10.0/10 | 7.0/6 | 1.0/8 | 0.0/0 | 1.0/1 | MIN,AST |
+| Dyson Daniels | ATL | 32.7/37 | 10.0/10 | 7.0/10 | 5.0/4 | 2.0/2 | 0.0/0 | MIN |
+| Paul George | BOS | 26.9/23 | 15.0/10 | 4.0/4 | 3.0/1 | 1.0/3 | 0.0/1 | all |
+| Brandin Podziemski | GSW | 33.0/29 | 15.0/10 | 5.0/3 | 4.0/4 | 1.0/0 | 0.0/0 | all |
+| Charles Bassey | GSW | 18.5/22 | 8.0/10 | 6.0/8 | 1.0/0 | 0.0/1 | 1.0/1 | all |
+| Walker Kessler | LAL | 29.7/31 | 10.0/10 | 10.0/11 | 2.0/1 | 1.0/0 | 1.0/0 | all |
+| Khaman Maluach | PHX | 15.0/21 | 5.0/10 | 5.0/2 | 1.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Labaron Philon Jr. | PHI | 6.7/17 | 3.0/10 | 0.0/1 | 0.0/2 | 0.0/0 | 0.0/0 | MIN |
+| Bobby Portis Jr. | MIA | 17.8/17 | 9.0/9 | 6.0/3 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Allen Graves | TOR | 15.7/31 | 6.0/9 | 3.0/4 | 1.0/0 | 0.0/0 | 0.0/1 | MIN |
+| Herbert Jones | NOP | 24.5/32 | 6.0/9 | 2.0/1 | 2.0/3 | 1.0/0 | 0.0/1 | MIN |
+| Derik Queen | NOP | 20.9/19 | 10.0/9 | 5.0/5 | 3.0/0 | 1.0/1 | 1.0/1 | AST |
+| Chaz Lanier | DET | 4.0/16 | 0.0/9 | 0.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | MIN,PTS |
+| Sam Hauser | BOS | 19.6/17 | 8.0/9 | 2.0/2 | 1.0/2 | 0.0/1 | 0.0/1 | all |
+| LJ Cryer | GSW | 17.3/19 | 9.0/9 | 1.0/0 | 2.0/2 | 0.0/0 | 0.0/0 | all |
+| Collin Gillespie | PHX | 23.0/17 | 9.0/9 | 3.0/3 | 4.0/1 | 1.0/1 | 0.0/0 | MIN,AST |
+| Tyrese Proctor | CLE | 26.0/26 | 11.0/8 | 3.0/1 | 3.0/1 | 1.0/0 | 0.0/0 | all |
+| Jerami Grant | MEM | 22.0/20 | 12.0/8 | 1.0/0 | 1.0/1 | 0.0/0 | 0.0/1 | all |
+| Braden Smith | IND | 18.4/18 | 5.0/8 | 1.0/5 | 3.0/3 | 1.0/2 | 0.0/0 | REB |
+| Tyler Herro | MIL | 27.9/24 | 15.0/8 | 3.0/2 | 3.0/4 | 0.0/1 | 0.0/0 | all |
+| Caris LeVert | MIL | 14.9/8 | 6.0/8 | 2.0/3 | 2.0/2 | 0.0/0 | 0.0/0 | all |
+| Jakob Poeltl | TOR | 24.1/29 | 11.0/8 | 9.0/9 | 2.0/5 | 1.0/3 | 0.0/1 | AST,STL |
+| Khris Middleton | WAS | 17.7/20 | 8.0/8 | 3.0/4 | 2.0/1 | 0.0/0 | 0.0/0 | all |
+| DeAndre Jordan | NOP | 15.3/10 | 4.0/8 | 6.0/2 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Corey Kispert | ATL | 12.4/17 | 5.0/8 | 1.0/1 | 1.0/2 | 0.0/0 | 0.0/2 | BLK |
+| Cameron Johnson | DEN | 26.6/26 | 10.0/8 | 3.0/5 | 2.0/1 | 1.0/1 | 0.0/0 | all |
+| Caleb Martin | DAL | 21.2/20 | 5.0/8 | 3.0/5 | 2.0/3 | 1.0/2 | 0.0/0 | all |
+| Walter Clayton Jr. | DAL | 17.6/27 | 6.0/8 | 2.0/2 | 3.0/7 | 0.0/0 | 0.0/0 | MIN,AST |
+| Gary Payton II | GSW | 13.1/16 | 4.0/8 | 2.0/8 | 1.0/2 | 0.0/1 | 0.0/0 | REB |
+| Brice Sensabaugh | UTA | 20.0/14 | 11.0/8 | 3.0/3 | 1.0/2 | 0.0/0 | 0.0/0 | MIN |
+| Domantas Sabonis | SAC | 26.2/24 | 10.0/8 | 10.0/13 | 5.0/8 | 0.0/1 | 0.0/0 | all |
+| Malik Monk | SAC | 17.5/20 | 9.0/8 | 1.0/1 | 3.0/2 | 0.0/1 | 0.0/0 | all |
+| Goga Bitadze | ORL | 13.4/20 | 4.0/8 | 4.0/3 | 1.0/1 | 0.0/1 | 0.0/1 | all |
+| Kentavious Caldwell-Pope | PHI | 30.9/32 | 8.0/8 | 3.0/8 | 2.0/1 | 1.0/2 | 0.0/0 | REB |
+| Sam Merrill | CLE | 15.3/23 | 3.0/7 | 1.0/2 | 1.0/3 | 0.0/2 | 0.0/0 | STL |
+| Alperen Sengun | HOU | 30.4/14 | 16.0/7 | 8.0/7 | 5.0/1 | 1.0/0 | 0.0/0 | MIN,AST |
+| Nate Ament | MIL | 18.6/17 | 8.0/7 | 3.0/4 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Noah Clowney | BKN | 20.2/19 | 8.0/7 | 4.0/3 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Jaron Pierre Jr. | NOP | 13.7/17 | 6.0/7 | 2.0/1 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Nique Clifford | OKC | 14.7/13 | 4.0/7 | 2.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Ziaire Williams | LAL | 20.4/18 | 8.0/7 | 2.0/2 | 1.0/0 | 1.0/0 | 0.0/0 | all |
+| De'Andre Hunter | SAC | 32.3/35 | 15.0/7 | 4.0/1 | 1.0/4 | 1.0/1 | 0.0/0 | all |
+| Oso Ighodaro | PHX | 22.8/21 | 6.0/7 | 5.0/4 | 3.0/2 | 0.0/2 | 1.0/0 | all |
+| Obi Toppin | IND | 16.3/17 | 7.0/6 | 3.0/1 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Simone Fontecchio | MIA | 8.0/18 | 3.0/6 | 2.0/5 | 0.0/1 | 0.0/1 | 0.0/0 | MIN |
+| Day'Ron Sharpe | BKN | 21.7/22 | 8.0/6 | 8.0/5 | 3.0/1 | 1.0/0 | 1.0/1 | all |
+| Danny Wolf | BKN | 18.3/23 | 7.0/6 | 4.0/6 | 2.0/2 | 0.0/0 | 0.0/0 | all |
+| Elijah Harkless | DET | 17.1/14 | 5.0/6 | 1.0/2 | 2.0/4 | 1.0/1 | 0.0/0 | all |
+| Isaiah Hartenstein | OKC | 22.9/27 | 8.0/6 | 12.0/17 | 4.0/6 | 1.0/0 | 0.0/1 | all |
+| Bennett Stirtz | OKC | 17.9/17 | 7.0/6 | 1.0/0 | 1.0/2 | 1.0/0 | 0.0/0 | all |
+| Mitchell Robinson | BOS | 15.5/16 | 4.0/6 | 5.0/4 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Chris Cenac Jr. | BOS | 2.0/17 | 0.0/6 | 0.0/6 | 0.0/0 | 0.0/0 | 0.0/1 | MIN,PTS,REB,BLK |
+| Daniel Gafford | DAL | 19.2/24 | 8.0/6 | 5.0/6 | 2.0/2 | 0.0/0 | 1.0/2 | all |
+| Gui Santos | GSW | 19.6/17 | 6.0/6 | 3.0/6 | 2.0/6 | 0.0/1 | 0.0/0 | AST |
+| Sandro Mamukelashvili | LAL | 22.7/21 | 10.0/6 | 4.0/3 | 2.0/0 | 1.0/0 | 0.0/0 | all |
+| Jaxson Hayes | UTA | 14.7/25 | 4.0/6 | 3.0/7 | 0.0/2 | 0.0/2 | 0.0/2 | MIN,STL |
+| Mo Bamba | UTA | 20.4/23 | 9.0/6 | 7.0/16 | 1.0/0 | 0.0/1 | 1.0/2 | REB |
+| Dylan Cardwell | SAC | 14.7/12 | 4.0/6 | 5.0/4 | 1.0/0 | 0.0/0 | 1.0/0 | all |
+| Emanuel Sharp | SAC | 6.4/14 | 0.0/6 | 0.0/2 | 0.0/1 | 0.0/2 | 0.0/0 | MIN,PTS,REB,STL |
+| Ryan Dunn | PHX | 18.9/13 | 6.0/6 | 4.0/5 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| Jevon Carter | ORL | 4.2/16 | 0.0/6 | 0.0/2 | 1.0/3 | 0.0/0 | 0.0/0 | MIN,PTS,REB |
+| Jabari Walker | PHI | 21.2/13 | 7.0/6 | 6.0/5 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| Thomas Bryant | CLE | 17.9/12 | 8.0/5 | 4.0/4 | 1.0/0 | 0.0/0 | 0.0/1 | all |
+| Jaylen Wells | MEM | 25.1/26 | 12.0/5 | 2.0/4 | 1.0/2 | 1.0/0 | 0.0/0 | all |
+| Olivier-Maxence Prosper | MEM | 18.2/16 | 9.0/5 | 3.0/2 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Kris Murray | MEM | 11.3/6 | 2.0/5 | 1.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Jalen Slawson | IND | 18.1/12 | 5.0/5 | 4.0/4 | 1.0/2 | 1.0/1 | 1.0/0 | all |
+| Jay Huff | IND | 14.8/15 | 6.0/5 | 2.0/3 | 1.0/0 | 0.0/0 | 0.0/2 | all |
+| Michael Porter Jr. | BKN | 29.0/27 | 16.0/5 | 6.0/3 | 2.0/1 | 1.0/1 | 0.0/0 | all |
+| Noa Essengue | CHI | 12.1/15 | 5.0/5 | 2.0/3 | 0.0/0 | 0.0/1 | 0.0/0 | all |
+| Alex Caruso | OKC | 18.7/9 | 7.0/5 | 3.0/0 | 2.0/1 | 1.0/1 | 0.0/0 | all |
+| Max Christie | DAL | 6.0/8 | 0.0/5 | 0.0/1 | 0.0/2 | 0.0/0 | 0.0/0 | all |
+| Cameron Carr | LAL | 2.5/2 | 0.0/5 | 0.0/0 | 0.0/1 | 0.0/0 | 0.0/0 | AST |
+| Ivica Zubac | IND | 20.6/24 | 9.0/4 | 8.0/3 | 1.0/4 | 0.0/0 | 0.0/1 | AST |
+| Marcus Smart | HOU | 18.3/18 | 7.0/4 | 1.0/2 | 2.0/4 | 1.0/1 | 0.0/1 | all |
+| Steven Adams | HOU | 17.2/16 | 5.0/4 | 7.0/5 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| Oscar Tshiebwe | HOU | 2.9/11 | 0.0/4 | 1.0/4 | 0.0/3 | 0.0/1 | 0.0/0 | MIN,PTS,AST |
+| Pelle Larsson | MIA | 26.0/15 | 10.0/4 | 3.0/2 | 3.0/2 | 1.0/1 | 0.0/0 | MIN |
+| Nikola Jović | MIA | 17.3/14 | 6.0/4 | 3.0/1 | 2.0/4 | 0.0/0 | 0.0/1 | all |
+| Myles Turner | MIL | 25.7/21 | 8.0/4 | 5.0/5 | 1.0/4 | 0.0/0 | 1.0/3 | AST,BLK |
+| Jericho Sims | MIL | 10.3/18 | 2.0/4 | 2.0/6 | 0.0/2 | 0.0/0 | 0.0/0 | MIN,AST |
+| Leonard Miller | CHI | 17.9/7 | 7.0/4 | 4.0/2 | 1.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Yves Missi | NOP | 21.7/17 | 6.0/4 | 7.0/5 | 1.0/2 | 0.0/0 | 1.0/0 | all |
+| Marvin Bagley III | DEN | 12.8/9 | 5.0/4 | 4.0/3 | 0.0/0 | 0.0/0 | 0.0/1 | MIN |
+| Jake LaRavia | LAL | 25.8/30 | 7.0/4 | 3.0/6 | 2.0/2 | 1.0/3 | 0.0/0 | STL |
+| Jahmai Mashack | MEM | 16.0/13 | 4.0/3 | 1.0/2 | 2.0/2 | 1.0/0 | 0.0/1 | all |
+| Quinten Post | MEM | 9.0/6 | 3.0/3 | 1.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Larry Nance Jr. | IND | 11.8/9 | 3.0/3 | 2.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Keon Ellis | BKN | 16.1/6 | 4.0/3 | 1.0/1 | 1.0/0 | 1.0/0 | 0.0/0 | all |
+| Zach Collins | CHI | 12.7/11 | 4.0/3 | 3.0/2 | 1.0/0 | 0.0/0 | 0.0/1 | all |
+| Trayce Jackson-Davis | TOR | 7.3/17 | 4.0/3 | 3.0/7 | 0.0/1 | 0.0/1 | 0.0/1 | MIN |
+| Bilal Coulibaly | WAS | 20.8/26 | 7.0/3 | 3.0/8 | 1.0/2 | 1.0/0 | 0.0/1 | REB |
+| Tolu Smith | DET | 6.2/3 | 3.0/3 | 2.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Jaylin Williams | OKC | 13.1/16 | 2.0/3 | 2.0/1 | 1.0/1 | 0.0/0 | 0.0/1 | all |
+| Zuby Ejiofor | ATL | 11.3/12 | 4.0/3 | 2.0/3 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| RayJ Dennis | ATL | 9.1/10 | 3.0/3 | 1.0/3 | 1.0/5 | 0.0/1 | 0.0/0 | AST |
+| Zaccharie Risacher | DAL | 19.2/18 | 7.0/3 | 3.0/3 | 1.0/0 | 1.0/0 | 0.0/2 | BLK |
+| Morez Johnson Jr. | DAL | 16.8/15 | 6.0/3 | 4.0/1 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Draymond Green | GSW | 19.3/23 | 2.0/3 | 2.0/1 | 4.0/2 | 0.0/1 | 0.0/2 | BLK |
+| Josh Okogie | UTA | 21.0/15 | 5.0/3 | 3.0/0 | 1.0/0 | 1.0/1 | 0.0/0 | REB |
+| Leaky Black | SAC | 18.6/17 | 4.0/3 | 3.0/0 | 1.0/2 | 1.0/0 | 0.0/1 | all |
+| Daeqwon Plowden | SAC | 15.5/4 | 6.0/3 | 1.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Luke Kennard | PHX | 17.3/17 | 7.0/3 | 2.0/3 | 2.0/1 | 0.0/0 | 0.0/0 | all |
+| Caleb Love | PHI | 0.9/6 | 0.0/3 | 0.0/1 | 0.0/1 | 0.0/1 | 0.0/0 | STL |
+| Craig Porter Jr. | CLE | 15.4/12 | 3.0/2 | 2.0/3 | 3.0/1 | 0.0/0 | 0.0/2 | BLK |
+| Norchad Omier | CLE | 9.9/16 | 3.0/2 | 3.0/7 | 1.0/0 | 0.0/1 | 0.0/1 | all |
+| Javon Small | MEM | 22.5/21 | 10.0/2 | 3.0/4 | 5.0/5 | 0.0/1 | 0.0/0 | PTS |
+| Aaron Nesmith | IND | 26.1/29 | 9.0/2 | 2.0/3 | 1.0/3 | 0.0/1 | 0.0/1 | all |
+| Chaney Johnson | BKN | 12.5/6 | 3.0/2 | 2.0/2 | 1.0/1 | 0.0/0 | 0.0/2 | MIN,BLK |
+| Patrick Williams | CHI | 19.0/13 | 7.0/2 | 3.0/1 | 1.0/2 | 0.0/0 | 0.0/1 | all |
+| Dailyn Swain | CHI | 3.4/6 | 0.0/2 | 1.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Alijah Martin | TOR | 16.0/17 | 8.0/2 | 2.0/2 | 1.0/0 | 1.0/0 | 0.0/0 | all |
+| Spencer Jones | DEN | 17.8/17 | 3.0/2 | 2.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Hugo González | BOS | 12.4/16 | 5.0/2 | 1.0/6 | 0.0/0 | 0.0/0 | 0.0/1 | REB |
+| Graham Ike | GSW | 8.3/15 | 4.0/2 | 2.0/2 | 0.0/2 | 0.0/1 | 0.0/3 | BLK |
+| Malevy Leons | GSW | 6.2/7 | 2.0/2 | 1.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Matisse Thybulle | LAL | 23.7/21 | 7.0/2 | 2.0/1 | 1.0/3 | 2.0/4 | 1.0/1 | all |
+| Carson Cooper | LAL | 2.5/2 | 0.0/2 | 1.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Jordan Goodwin | PHX | 18.0/17 | 6.0/2 | 4.0/5 | 2.0/3 | 1.0/1 | 0.0/0 | all |
+| Koa Peat | PHX | 3.0/4 | 0.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/1 | BLK |
+| Justin Edwards | PHI | 22.9/13 | 8.0/2 | 4.0/1 | 1.0/0 | 1.0/0 | 0.0/0 | MIN |
+| Tacko Fall | PHI | 3.1/10 | 0.0/2 | 1.0/3 | 0.0/0 | 0.0/0 | 0.0/3 | MIN,BLK |
+| Jarace Walker | IND | 15.9/17 | 5.0/1 | 3.0/3 | 1.0/1 | 0.0/1 | 0.0/0 | all |
+| Bogdan Bogdanović | HOU | 16.2/11 | 8.0/1 | 2.0/3 | 2.0/0 | 0.0/0 | 0.0/0 | PTS |
+| Gary Trent Jr. | MIL | 19.5/16 | 8.0/1 | 1.0/1 | 1.0/0 | 1.0/2 | 0.0/0 | PTS |
+| Collin Murray-Boyles | TOR | 29.8/5 | 12.0/1 | 7.0/2 | 2.0/1 | 1.0/0 | 0.0/0 | MIN,PTS |
+| Kobe Brown | IND | 18.0/2 | 5.0/0 | 3.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | MIN,REB |
+| Isaiah Crawford | HOU | 8.2/2 | 3.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Jae'Sean Tate | HOU | 2.2/1 | 0.0/0 | 0.0/0 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Bruce Thornton | HOU | 2.1/1 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Tre Donaldson | MIA | 4.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Nick Richards | MIA | 2.3/1 | 0.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Terance Mann | BKN | 18.1/5 | 5.0/0 | 2.0/1 | 2.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Josh Minott | BKN | 5.4/4 | 2.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/1 | all |
+| Malachi Smith | TOR | 14.0/8 | 5.0/0 | 2.0/1 | 2.0/3 | 0.0/0 | 0.0/0 | all |
+| Kyle Anderson | TOR | 7.2/4 | 2.0/0 | 1.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Tre Johnson | WAS | 21.6/8 | 9.0/0 | 2.0/2 | 1.0/0 | 0.0/0 | 0.0/0 | MIN,PTS |
+| Deandre Ayton | WAS | 12.5/9 | 4.0/0 | 4.0/3 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Will Riley | WAS | 3.0/10 | 0.0/0 | 0.0/3 | 0.0/0 | 0.0/0 | 0.0/0 | MIN,REB |
+| Karlo Matković | NOP | 19.0/10 | 6.0/0 | 4.0/2 | 1.0/0 | 0.0/1 | 1.0/0 | MIN,PTS |
+| Nikola Topić | OKC | 3.7/5 | 0.0/0 | 0.0/0 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Dorian Finney-Smith | ATL | 0.4/5 | 0.0/0 | 0.0/2 | 0.0/0 | 0.0/1 | 0.0/0 | STL |
+| Trevon Brazile | DEN | 18.7/11 | 5.0/0 | 4.0/6 | 0.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Tyus Jones | DEN | 11.5/9 | 3.0/0 | 0.0/0 | 2.0/0 | 0.0/0 | 0.0/0 | all |
+| Baylor Scheierman | BOS | 18.0/13 | 5.0/0 | 3.0/1 | 1.0/1 | 1.0/2 | 0.0/0 | all |
+| Jordan Walsh | BOS | 16.7/4 | 5.0/0 | 3.0/0 | 1.0/0 | 0.0/1 | 0.0/0 | MIN,REB |
+| Luka Garza | BOS | 14.9/5 | 7.0/0 | 3.0/1 | 1.0/1 | 0.0/0 | 0.0/0 | MIN,PTS |
+| Santi Aldama | DAL | 15.0/6 | 6.0/0 | 3.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Marcus Sasser | DAL | 9.7/4 | 3.0/0 | 0.0/2 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Moussa Cissé | DAL | 3.3/4 | 0.0/0 | 0.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| De'Anthony Melton | GSW | 24.2/19 | 11.0/0 | 3.0/2 | 2.0/2 | 1.0/3 | 0.0/0 | PTS |
+| Jarred Vanderbilt | LAL | 11.2/12 | 4.0/0 | 3.0/5 | 1.0/3 | 0.0/1 | 0.0/0 | all |
+| Adou Thiero | LAL | 7.9/6 | 3.0/0 | 2.0/1 | 0.0/1 | 0.0/1 | 0.0/0 | all |
+| Jaden Hardy | LAL | 2.8/2 | 0.0/0 | 0.0/0 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Bronny James | LAL | 2.1/2 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Isaiah Collier | UTA | 18.6/10 | 8.0/0 | 2.0/1 | 4.0/2 | 0.0/1 | 0.0/0 | MIN,PTS |
+| Kyle Filipowski | UTA | 17.1/6 | 8.0/0 | 4.0/3 | 1.0/0 | 0.0/0 | 0.0/0 | MIN,PTS |
+| Precious Achiuwa | SAC | 19.5/8 | 7.0/0 | 5.0/0 | 1.0/0 | 1.0/0 | 0.0/0 | MIN,PTS,REB |
+| Alex Karaban | SAC | 13.1/4 | 2.0/0 | 1.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Mason Plumlee | SAC | 0.0/4 | 0.0/0 | 0.0/2 | 0.0/1 | 0.0/1 | 0.0/0 | MIN,AST,STL |
+| Rasheer Fleming | PHX | 6.4/4 | 2.0/0 | 1.0/1 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Jamaree Bouyea | PHX | 1.5/4 | 0.0/0 | 0.0/1 | 0.0/1 | 0.0/1 | 0.0/0 | STL |
+| Jamal Cain | ORL | 18.9/4 | 6.0/0 | 3.0/1 | 1.0/0 | 0.0/0 | 0.0/0 | MIN |
+
+## 2026-11-20
+
+| Metric | Value |
+| --- | ---: |
+| Games graded | 9 |
+| Winner accuracy | 55.6% |
+| Spread MAE | 7.89 |
+| Total MAE | 18.94 |
+| MIN MAE | 4.73 |
+| PTS MAE | 5.26 |
+| REB MAE | 1.85 |
+| AST MAE | 1.36 |
+| 10–90 coverage | 88.2% |
+| Top picks hit rate | 75.0% (6/8) |
+| Top picks avg claimed confidence | 70.4% |
+| Double-double hit rate | 25.0% (2/8) |
+| Double-double avg claimed P(DD) | 43.8% |
+
+### Games
+
+| Matchup | Pred winner | Actual | Hit | Pred score | Actual score | Pred margin | Act margin | Pred total | Act total |
+| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| CHA@ATL | ATL (61%) | ATL | Y | CHA 108 – ATL 113 | CHA 97 – ATL 111 | +7.0 | +14.0 | 220.5 | 208.0 |
+| ORL@BKN | BKN (55%) | ORL | N | ORL 110 – BKN 113 | ORL 113 – BKN 111 | +4.0 | -2.0 | 223.0 | 224.0 |
+| IND@CLE | CLE (73%) | CLE | Y | IND 110 – CLE 123 | IND 119 – CLE 128 | +13.0 | +9.0 | 232.0 | 247.0 |
+| TOR@DET | DET (62%) | TOR | N | TOR 108 – DET 115 | TOR 105 – DET 102 | +7.0 | -3.0 | 223.0 | 207.0 |
+| WAS@CHI | CHI (59%) | WAS | N | WAS 114 – CHI 120 | WAS 98 – CHI 94 | +6.0 | -4.0 | 234.0 | 192.0 |
+| NOP@OKC | OKC (69%) | OKC | Y | NOP 110 – OKC 118 | NOP 120 – OKC 126 | +10.0 | +6.0 | 227.0 | 246.0 |
+| PHX@UTA | PHX (62%) | PHX | Y | PHX 118 – UTA 111 | PHX 111 – UTA 101 | -7.0 | -10.0 | 228.0 | 212.0 |
+| HOU@DEN | HOU (55%) | DEN | N | HOU 116 – DEN 113 | HOU 124 – DEN 133 | -3.0 | +9.0 | 229.0 | 257.0 |
+| SAC@LAL | LAL (78%) | LAL | Y | SAC 108 – LAL 124 | SAC 104 – LAL 106 | +17.0 | +2.0 | 231.0 | 210.0 |
+
+### Top confident picks
+
+| Player | Matchup | Stat | Range | Actual | Hit |
+| --- | --- | --- | --- | ---: | --- |
+| Shai Gilgeous-Alexander | OKC vs NOP | AST | 2-6 | 8 | N |
+| Julius Randle | BKN vs ORL | AST | 2-6 | 6 | Y |
+| Sion James | CHA vs ATL | AST | 2-6 | 2 | Y |
+| Devin Booker | PHX vs UTA | AST | 2-6 | 3 | Y |
+| Dyson Daniels | ATL vs CHA | AST | 3-7 | 10 | N |
+| Matas Buzelis | CHI vs WAS | REB | 3-7 | 5 | Y |
+| Kyshawn George | WAS vs CHI | AST | 3-7 | 5 | Y |
+| Donovan Mitchell | CLE vs IND | AST | 3-7 | 3 | Y |
+
+### Double-doubles
+
+| Player | Matchup | Pair | Claimed | Hit |
+| --- | --- | --- | ---: | --- |
+| Jalen Johnson | ATL vs CHA | PTS+REB | 64.1% | N |
+| Nikola Jokić | DEN vs HOU | PTS+REB | 55.7% | Y |
+| Anthony Davis | WAS vs CHI | PTS+REB | 46.7% | Y |
+| Cade Cunningham | DET vs TOR | PTS+AST | 43.1% | N |
+| Scottie Barnes | TOR vs DET | PTS+REB | 37.9% | N |
+| Franz Wagner | ORL vs BKN | PTS+AST | 34.4% | N |
+| Walker Kessler | LAL vs SAC | PTS+REB | 34.4% | N |
+| Onyeka Okongwu | ATL vs CHA | PTS+REB | 33.9% | N |
+
+### Player grades (MIN / PTS / REB / AST / STL / BLK)
+
+| Player | Team | MIN pred/act | PTS | REB | AST | STL | BLK | in 10–90 (any miss listed) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| James Harden | CLE | 32.5/40 | 14.0/51 | 4.0/6 | 6.0/6 | 1.0/1 | 0.0/0 | MIN,PTS |
+| Shai Gilgeous-Alexander | OKC | 34.3/37 | 31.0/40 | 3.0/3 | 4.0/8 | 1.0/0 | 0.0/1 | AST |
+| Anthony Davis | WAS | 30.9/34 | 22.0/36 | 9.0/11 | 2.0/3 | 1.0/0 | 1.0/0 | all |
+| Franz Wagner | ORL | 36.4/36 | 25.0/35 | 6.0/5 | 7.0/7 | 1.0/0 | 0.0/1 | all |
+| De'Andre Hunter | SAC | 28.4/37 | 5.0/30 | 2.0/6 | 0.0/2 | 0.0/0 | 0.0/1 | PTS |
+| Scottie Barnes | TOR | 38.2/37 | 19.0/29 | 8.0/5 | 5.0/5 | 1.0/1 | 0.0/0 | all |
+| Alperen Sengun | HOU | 20.7/36 | 9.0/28 | 4.0/11 | 3.0/10 | 0.0/1 | 0.0/1 | MIN,AST |
+| Julius Randle | BKN | 28.6/39 | 18.0/27 | 5.0/9 | 4.0/6 | 1.0/3 | 0.0/0 | MIN,REB,STL |
+| Jalen Johnson | ATL | 39.7/36 | 22.0/26 | 10.0/6 | 8.0/6 | 1.0/4 | 0.0/1 | STL |
+| Nikola Jokić | DEN | 35.6/38 | 23.0/26 | 9.0/7 | 7.0/11 | 1.0/0 | 0.0/0 | all |
+| Fred VanVleet | HOU | 26.8/33 | 9.0/25 | 2.0/1 | 4.0/9 | 1.0/1 | 0.0/0 | MIN,PTS,AST |
+| Luka Dončić | LAL | 36.7/36 | 39.0/25 | 6.0/4 | 5.0/8 | 1.0/2 | 0.0/0 | all |
+| Cade Cunningham | DET | 38.3/36 | 29.0/23 | 6.0/5 | 9.0/9 | 1.0/1 | 1.0/0 | all |
+| Devin Booker | PHX | 30.4/38 | 23.0/23 | 2.0/2 | 4.0/3 | 1.0/0 | 0.0/0 | MIN |
+| Aday Mara | OKC | 24.2/29 | 8.0/22 | 6.0/16 | 2.0/2 | 0.0/0 | 1.0/2 | PTS,REB |
+| Zion Williamson | NOP | 30.6/37 | 16.0/22 | 5.0/6 | 2.0/7 | 1.0/2 | 0.0/0 | MIN,AST |
+| Jeremiah Fears | NOP | 30.5/38 | 15.0/22 | 5.0/6 | 5.0/5 | 1.0/0 | 0.0/0 | MIN |
+| Amen Thompson | HOU | 30.8/26 | 13.0/22 | 6.0/6 | 3.0/0 | 1.0/1 | 0.0/0 | AST |
+| Moussa Diabaté | CHA | 28.5/30 | 7.0/21 | 10.0/15 | 3.0/2 | 1.0/1 | 0.0/0 | PTS |
+| Desmond Bane | ORL | 34.1/31 | 16.0/21 | 4.0/2 | 2.0/3 | 1.0/5 | 0.0/1 | STL |
+| Pascal Siakam | IND | 28.4/30 | 19.0/21 | 5.0/7 | 3.0/2 | 1.0/0 | 0.0/0 | all |
+| Ivica Zubac | IND | 19.8/27 | 8.0/21 | 7.0/10 | 1.0/2 | 0.0/0 | 0.0/3 | MIN,PTS,BLK |
+| Saddiq Bey | NOP | 33.7/37 | 15.0/21 | 4.0/6 | 2.0/3 | 1.0/0 | 0.0/1 | all |
+| Jabari Smith Jr. | HOU | 30.1/32 | 12.0/21 | 5.0/4 | 2.0/3 | 0.0/0 | 0.0/0 | all |
+| Danny Wolf | BKN | 18.4/26 | 6.0/20 | 4.0/5 | 1.0/2 | 0.0/1 | 0.0/0 | MIN,PTS |
+| Donovan Mitchell | CLE | 34.9/29 | 26.0/20 | 4.0/3 | 5.0/3 | 1.0/0 | 0.0/0 | all |
+| Kevin Huerter | DET | 29.3/36 | 11.0/20 | 2.0/3 | 3.0/3 | 1.0/1 | 0.0/0 | all |
+| Allen Graves | TOR | 21.0/33 | 6.0/20 | 4.0/10 | 1.0/1 | 0.0/3 | 0.0/1 | MIN,PTS,REB,STL |
+| AJ Dybantsa | WAS | 32.5/37 | 14.0/20 | 6.0/10 | 2.0/6 | 1.0/2 | 0.0/1 | AST |
+| Darryn Peterson | UTA | 25.8/32 | 15.0/20 | 3.0/10 | 3.0/8 | 1.0/2 | 0.0/1 | REB,AST |
+| Aaron Wiggins | ATL | 27.8/34 | 12.0/19 | 4.0/2 | 2.0/3 | 1.0/1 | 0.0/0 | MIN |
+| Brandon Miller | CHA | 27.4/33 | 19.0/19 | 4.0/8 | 2.0/3 | 1.0/1 | 0.0/0 | REB |
+| Christian Braun | DEN | 30.4/31 | 10.0/19 | 3.0/5 | 2.0/3 | 1.0/4 | 0.0/1 | STL |
+| Cameron Johnson | DEN | 25.7/28 | 9.0/19 | 3.0/3 | 1.0/6 | 1.0/2 | 0.0/0 | PTS,AST |
+| Zach LaVine | SAC | 31.9/39 | 18.0/19 | 3.0/7 | 2.0/4 | 1.0/2 | 0.0/1 | MIN,REB |
+| Domantas Sabonis | SAC | 29.5/38 | 8.0/19 | 10.0/16 | 5.0/1 | 0.0/0 | 0.0/0 | MIN,PTS |
+| Mikel Brown Jr. | BKN | 21.8/24 | 12.0/18 | 1.0/1 | 4.0/0 | 0.0/0 | 0.0/0 | AST |
+| Immanuel Quickley | TOR | 37.5/33 | 23.0/18 | 4.0/3 | 6.0/10 | 1.0/0 | 0.0/0 | all |
+| Jared McCain | OKC | 28.9/30 | 15.0/18 | 3.0/3 | 2.0/0 | 1.0/1 | 0.0/1 | all |
+| Bennett Stirtz | OKC | 19.2/25 | 7.0/18 | 1.0/2 | 1.0/2 | 1.0/1 | 0.0/0 | PTS |
+| Jaxson Hayes | UTA | 21.2/28 | 7.0/18 | 6.0/14 | 1.0/0 | 1.0/0 | 1.0/0 | MIN,PTS,REB |
+| Brice Sensabaugh | UTA | 17.4/26 | 8.0/18 | 3.0/3 | 1.0/1 | 0.0/0 | 0.0/0 | MIN |
+| Dillon Brooks | PHX | 26.3/25 | 12.0/18 | 3.0/3 | 2.0/3 | 0.0/0 | 0.0/0 | all |
+| Miles Bridges | PHX | 25.9/25 | 11.0/18 | 6.0/9 | 3.0/4 | 1.0/1 | 0.0/1 | all |
+| Aaron Gordon | DEN | 26.6/31 | 9.0/18 | 4.0/3 | 2.0/2 | 1.0/0 | 0.0/0 | MIN,PTS |
+| Darius Acuff Jr. | SAC | 37.5/36 | 24.0/18 | 3.0/1 | 5.0/12 | 1.0/1 | 0.0/0 | AST |
+| Nickeil Alexander-Walker | ATL | 37.0/32 | 25.0/17 | 4.0/4 | 3.0/3 | 1.0/0 | 0.0/0 | MIN |
+| Day'Ron Sharpe | BKN | 22.5/26 | 7.0/17 | 8.0/11 | 4.0/2 | 1.0/1 | 1.0/1 | PTS |
+| Kelly Oubre Jr. | IND | 20.6/23 | 8.0/17 | 2.0/6 | 1.0/0 | 0.0/0 | 0.0/2 | REB |
+| Obi Toppin | IND | 16.4/26 | 8.0/17 | 3.0/3 | 1.0/2 | 0.0/0 | 0.0/0 | MIN |
+| Trey Murphy III | NOP | 26.4/29 | 7.0/17 | 2.0/4 | 1.0/1 | 0.0/2 | 0.0/1 | all |
+| Onyeka Okongwu | ATL | 36.0/34 | 14.0/16 | 9.0/7 | 2.0/1 | 1.0/1 | 0.0/0 | all |
+| Michael Porter Jr. | BKN | 29.8/34 | 19.0/16 | 6.0/4 | 1.0/5 | 1.0/2 | 0.0/0 | AST |
+| Norman Powell | CHI | 27.7/33 | 22.0/16 | 2.0/3 | 2.0/2 | 1.0/1 | 0.0/0 | all |
+| Trae Young | WAS | 30.6/35 | 14.0/16 | 2.0/2 | 8.0/5 | 1.0/3 | 0.0/0 | STL |
+| Collin Gillespie | PHX | 21.5/27 | 8.0/16 | 2.0/4 | 4.0/5 | 1.0/0 | 0.0/0 | MIN |
+| Kevin Durant | HOU | 30.8/35 | 19.0/16 | 4.0/4 | 3.0/4 | 0.0/0 | 0.0/0 | all |
+| Nikola Vučević | ORL | 1.6/23 | 0.0/15 | 0.0/8 | 0.0/1 | 0.0/0 | 0.0/0 | MIN,PTS,REB |
+| Peyton Watson | CLE | 18.9/29 | 3.0/15 | 1.0/4 | 0.0/3 | 0.0/2 | 0.0/1 | STL |
+| Buddy Hield | CHI | 15.8/23 | 6.0/15 | 2.0/4 | 1.0/0 | 0.0/0 | 0.0/0 | MIN |
+| DeMar DeRozan | DEN | 20.2/22 | 8.0/15 | 1.0/2 | 2.0/2 | 0.0/1 | 0.0/0 | all |
+| Walker Kessler | LAL | 29.7/30 | 11.0/15 | 9.0/7 | 2.0/2 | 1.0/1 | 0.0/3 | BLK |
+| Daniss Jenkins | DET | 32.8/39 | 13.0/14 | 3.0/4 | 5.0/1 | 1.0/2 | 0.0/0 | AST |
+| Herbert Jones | NOP | 26.9/33 | 6.0/14 | 2.0/2 | 1.0/3 | 1.0/1 | 0.0/0 | PTS |
+| Keyonte George | UTA | 35.0/36 | 23.0/14 | 4.0/2 | 7.0/6 | 1.0/1 | 0.0/0 | all |
+| Jalen Green | PHX | 24.8/25 | 12.0/14 | 3.0/4 | 3.0/3 | 1.0/0 | 0.0/0 | all |
+| Jamal Murray | DEN | 35.0/36 | 24.0/14 | 4.0/2 | 5.0/7 | 1.0/0 | 0.0/0 | all |
+| Matisse Thybulle | LAL | 23.0/27 | 6.0/14 | 2.0/1 | 1.0/1 | 2.0/1 | 1.0/1 | MIN |
+| Anthony Black | ORL | 32.0/37 | 14.0/13 | 4.0/7 | 5.0/6 | 1.0/3 | 0.0/2 | BLK |
+| Ausar Thompson | DET | 30.0/33 | 9.0/13 | 9.0/6 | 6.0/3 | 1.0/2 | 0.0/0 | all |
+| Quentin Grimes | LAL | 26.3/35 | 8.0/13 | 2.0/5 | 2.0/7 | 0.0/0 | 0.0/0 | MIN,AST |
+| Keegan Murray | SAC | 24.9/40 | 6.0/13 | 3.0/7 | 1.0/4 | 0.0/1 | 0.0/0 | MIN,AST |
+| Naz Reid | CHA | 31.9/39 | 20.0/12 | 8.0/10 | 2.0/3 | 1.0/0 | 0.0/0 | MIN |
+| Andrew Nembhard | IND | 28.5/26 | 11.0/12 | 1.0/3 | 5.0/8 | 0.0/1 | 0.0/0 | all |
+| Javonte Green | DET | 21.9/23 | 6.0/12 | 2.0/1 | 0.0/0 | 1.0/0 | 0.0/0 | all |
+| Tre Jones | CHI | 21.0/25 | 11.0/12 | 2.0/1 | 4.0/7 | 1.0/1 | 0.0/0 | all |
+| Dyson Daniels | ATL | 35.1/35 | 9.0/11 | 8.0/8 | 5.0/10 | 2.0/4 | 0.0/0 | AST |
+| Coby White | CHA | 21.1/26 | 14.0/11 | 2.0/4 | 5.0/9 | 0.0/1 | 0.0/1 | all |
+| Nic Claxton | CHI | 20.2/29 | 7.0/11 | 5.0/7 | 1.0/1 | 0.0/0 | 0.0/2 | MIN |
+| Kyshawn George | WAS | 33.3/35 | 15.0/11 | 4.0/7 | 5.0/5 | 1.0/1 | 1.0/2 | all |
+| Derik Queen | NOP | 22.0/18 | 11.0/11 | 7.0/7 | 2.0/3 | 1.0/0 | 1.0/1 | all |
+| Svi Mykhailiuk | UTA | 19.5/28 | 5.0/11 | 1.0/7 | 2.0/2 | 1.0/0 | 0.0/0 | MIN,REB |
+| Mario Hezonja | CLE | 23.1/20 | 11.0/10 | 6.0/10 | 2.0/3 | 1.0/0 | 0.0/0 | all |
+| Jakob Poeltl | TOR | 24.5/32 | 7.0/10 | 7.0/9 | 1.0/3 | 1.0/0 | 0.0/2 | all |
+| Jamison Battle | TOR | 24.6/20 | 11.0/10 | 2.0/5 | 0.0/0 | 0.0/0 | 0.0/0 | REB |
+| Marvin Bagley III | DEN | 12.3/10 | 7.0/10 | 5.0/6 | 0.0/0 | 0.0/2 | 0.0/1 | STL |
+| Collin Sexton | LAL | 18.7/18 | 11.0/10 | 1.0/1 | 3.0/4 | 0.0/2 | 0.0/0 | all |
+| Sion James | CHA | 31.4/32 | 6.0/9 | 4.0/1 | 4.0/2 | 1.0/1 | 0.0/0 | all |
+| Royce O'Neale | CHA | 23.1/21 | 6.0/9 | 3.0/1 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Thomas Bryant | CLE | 16.2/16 | 9.0/9 | 3.0/6 | 1.0/0 | 0.0/1 | 0.0/0 | all |
+| Isaiah Joe | DET | 8.4/18 | 0.0/9 | 0.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Matas Buzelis | CHI | 27.8/25 | 14.0/9 | 5.0/5 | 2.0/1 | 0.0/1 | 0.0/0 | all |
+| Isaac Okoro | CHI | 25.2/29 | 7.0/9 | 2.0/7 | 2.0/1 | 1.0/1 | 0.0/0 | REB |
+| Khaman Maluach | PHX | 16.7/18 | 6.0/9 | 5.0/6 | 1.0/1 | 0.0/0 | 0.0/1 | all |
+| Sandro Mamukelashvili | LAL | 22.1/20 | 9.0/9 | 4.0/9 | 1.0/2 | 1.0/1 | 0.0/1 | REB |
+| RayJ Dennis | ATL | 8.8/13 | 2.0/8 | 1.0/4 | 1.0/2 | 0.0/2 | 0.0/0 | STL |
+| Wendell Carter Jr. | ORL | 29.1/35 | 10.0/8 | 8.0/8 | 3.0/2 | 1.0/0 | 0.0/2 | MIN,BLK |
+| Jalen Suggs | ORL | 23.4/30 | 6.0/8 | 2.0/6 | 3.0/2 | 1.0/1 | 0.0/0 | all |
+| Jarace Walker | IND | 16.8/11 | 5.0/8 | 3.0/1 | 1.0/3 | 0.0/0 | 0.0/0 | all |
+| Paul Reed | DET | 26.5/28 | 11.0/8 | 8.0/7 | 2.0/3 | 1.0/3 | 1.0/1 | STL |
+| Ja'Kobe Walter | TOR | 36.2/33 | 12.0/8 | 5.0/3 | 2.0/3 | 1.0/1 | 0.0/0 | all |
+| Trayce Jackson-Davis | TOR | 11.2/16 | 2.0/8 | 5.0/2 | 0.0/1 | 1.0/1 | 0.0/1 | all |
+| Noa Essengue | CHI | 13.9/15 | 5.0/8 | 3.0/4 | 0.0/0 | 0.0/1 | 0.0/0 | all |
+| Ajay Mitchell | OKC | 29.0/30 | 18.0/8 | 3.0/2 | 3.0/4 | 1.0/0 | 0.0/0 | all |
+| Josh Green | UTA | 19.7/29 | 4.0/8 | 1.0/4 | 1.0/0 | 0.0/2 | 0.0/0 | MIN,REB |
+| Corey Kispert | ATL | 15.0/16 | 5.0/7 | 1.0/3 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Larry Nance Jr. | IND | 5.4/11 | 0.0/7 | 0.0/2 | 0.0/0 | 0.0/0 | 0.0/2 | MIN,PTS,BLK |
+| Ace Bailey | UTA | 27.1/24 | 11.0/7 | 5.0/7 | 2.0/1 | 0.0/0 | 0.0/1 | all |
+| Tari Eason | HOU | 26.2/23 | 10.0/7 | 6.0/6 | 1.0/1 | 1.0/0 | 0.0/1 | all |
+| Ryan Kalkbrenner | CHA | 22.3/17 | 6.0/6 | 6.0/6 | 2.0/0 | 0.0/0 | 1.0/0 | all |
+| Egor Dëmin | BKN | 20.4/21 | 5.0/6 | 2.0/3 | 2.0/2 | 0.0/0 | 0.0/0 | all |
+| Tristan da Silva | ORL | 25.9/24 | 9.0/6 | 3.0/1 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| Jarrett Allen | CLE | 25.6/31 | 10.0/6 | 8.0/8 | 1.0/4 | 0.0/0 | 0.0/2 | all |
+| Sam Merrill | CLE | 19.0/25 | 4.0/6 | 1.0/1 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Patrick Williams | CHI | 20.3/23 | 6.0/6 | 2.0/3 | 1.0/1 | 0.0/1 | 0.0/1 | all |
+| Zach Collins | CHI | 12.5/15 | 4.0/6 | 3.0/2 | 1.0/4 | 0.0/1 | 0.0/2 | AST,BLK |
+| Kenrich Williams | OKC | 23.6/28 | 8.0/6 | 4.0/2 | 2.0/4 | 0.0/3 | 0.0/1 | STL |
+| Jordan Poole | NOP | 22.1/13 | 9.0/6 | 1.0/0 | 3.0/1 | 0.0/0 | 0.0/0 | all |
+| Jake LaRavia | LAL | 26.3/24 | 5.0/6 | 3.0/3 | 2.0/0 | 1.0/0 | 0.0/0 | all |
+| Zuby Ejiofor | ATL | 13.5/14 | 4.0/5 | 3.0/2 | 1.0/2 | 0.0/0 | 0.0/1 | all |
+| Tyrese Proctor | CLE | 25.2/24 | 10.0/5 | 3.0/1 | 3.0/2 | 0.0/0 | 0.0/0 | all |
+| Braden Smith | IND | 17.8/11 | 4.0/5 | 1.0/3 | 3.0/5 | 1.0/1 | 0.0/0 | all |
+| Khris Middleton | WAS | 14.9/28 | 5.0/5 | 1.0/2 | 1.0/3 | 0.0/0 | 0.0/0 | MIN |
+| Isaiah Hartenstein | OKC | 25.5/28 | 7.0/5 | 11.0/8 | 4.0/4 | 1.0/1 | 0.0/2 | BLK |
+| Jordan Goodwin | PHX | 16.6/28 | 5.0/5 | 3.0/9 | 2.0/4 | 1.0/2 | 0.0/0 | MIN,REB |
+| Luke Kennard | PHX | 17.1/15 | 8.0/5 | 2.0/0 | 2.0/0 | 0.0/0 | 0.0/0 | all |
+| Tyus Jones | DEN | 11.4/14 | 3.0/5 | 0.0/3 | 2.0/4 | 0.0/0 | 0.0/0 | REB |
+| Ziaire Williams | LAL | 19.1/28 | 6.0/5 | 1.0/0 | 1.0/1 | 1.0/0 | 0.0/0 | MIN |
+| Cameron Carr | LAL | 4.9/12 | 0.0/5 | 0.0/1 | 0.0/0 | 0.0/1 | 0.0/0 | MIN |
+| Christian Anderson | CHA | 17.8/21 | 6.0/4 | 1.0/1 | 2.0/2 | 0.0/0 | 0.0/0 | all |
+| Tidjane Salaün | CHA | 15.9/13 | 6.0/4 | 3.0/2 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Nolan Traore | BKN | 22.9/18 | 14.0/4 | 2.0/0 | 3.0/2 | 1.0/0 | 0.0/0 | MIN,PTS |
+| Goga Bitadze | ORL | 15.3/15 | 5.0/4 | 4.0/4 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Meleek Thomas | CLE | 25.2/20 | 12.0/4 | 2.0/1 | 1.0/4 | 1.0/4 | 0.0/0 | AST,STL |
+| Jalen Slawson | IND | 18.5/14 | 5.0/4 | 4.0/2 | 1.0/2 | 1.0/2 | 1.0/1 | all |
+| Nique Clifford | OKC | 14.0/15 | 3.0/4 | 1.0/5 | 0.0/1 | 0.0/1 | 0.0/0 | REB |
+| Yves Missi | NOP | 18.3/23 | 3.0/4 | 7.0/8 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Trevon Brazile | DEN | 17.2/11 | 4.0/4 | 4.0/4 | 0.0/0 | 0.0/0 | 0.0/2 | BLK |
+| Jarred Vanderbilt | LAL | 11.8/10 | 2.0/4 | 3.0/4 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| Moritz Wagner | BKN | 17.5/22 | 9.0/3 | 3.0/5 | 2.0/2 | 0.0/2 | 0.0/0 | all |
+| Jevon Carter | ORL | 4.1/10 | 0.0/3 | 0.0/0 | 1.0/0 | 0.0/1 | 0.0/0 | all |
+| Quenton Jackson | IND | 21.8/18 | 9.0/3 | 3.0/2 | 3.0/2 | 1.0/2 | 0.0/0 | all |
+| John Collins | DET | 27.1/20 | 11.0/3 | 6.0/6 | 1.0/1 | 0.0/0 | 0.0/0 | MIN,PTS |
+| Alex Sarr | WAS | 25.0/20 | 9.0/3 | 6.0/3 | 1.0/0 | 1.0/1 | 0.0/1 | all |
+| Bub Carrington | WAS | 19.8/6 | 5.0/3 | 1.0/0 | 2.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Jaylin Williams | OKC | 16.5/9 | 3.0/3 | 3.0/1 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Jaron Pierre Jr. | NOP | 13.8/4 | 5.0/3 | 1.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Josh Okogie | UTA | 19.1/17 | 4.0/3 | 3.0/2 | 1.0/2 | 1.0/1 | 0.0/0 | all |
+| Oso Ighodaro | PHX | 22.2/27 | 6.0/3 | 5.0/7 | 3.0/3 | 0.0/2 | 0.0/0 | STL |
+| Spencer Jones | DEN | 16.6/18 | 2.0/3 | 2.0/1 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Marcus Smart | HOU | 18.9/23 | 5.0/3 | 2.0/2 | 1.0/2 | 1.0/1 | 0.0/2 | BLK |
+| Emanuel Sharp | SAC | 18.7/10 | 5.0/3 | 1.0/0 | 1.0/1 | 1.0/0 | 0.0/0 | MIN |
+| Luguentz Dort | ATL | 28.0/23 | 9.0/2 | 3.0/1 | 1.0/0 | 1.0/0 | 0.0/1 | all |
+| Liam McNeeley | CHA | 9.9/7 | 2.0/2 | 1.0/1 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Norchad Omier | CLE | 11.1/6 | 2.0/2 | 4.0/1 | 0.0/0 | 0.0/1 | 0.0/0 | all |
+| Aaron Nesmith | IND | 25.9/29 | 10.0/2 | 2.0/10 | 1.0/7 | 0.0/0 | 0.0/2 | REB,AST,BLK |
+| T.J. McConnell | IND | 15.4/11 | 7.0/2 | 2.0/1 | 4.0/2 | 1.0/0 | 0.0/0 | all |
+| Malachi Smith | TOR | 10.3/5 | 2.0/2 | 1.0/0 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Josh Giddey | CHI | 27.3/23 | 9.0/2 | 6.0/6 | 8.0/7 | 0.0/0 | 0.0/0 | PTS |
+| Bilal Coulibaly | WAS | 22.4/24 | 6.0/2 | 4.0/5 | 1.0/0 | 1.0/2 | 1.0/2 | all |
+| Tre Johnson | WAS | 20.5/4 | 8.0/2 | 2.0/1 | 1.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Micah Peavy | OKC | 15.6/9 | 3.0/2 | 2.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Mo Bamba | UTA | 19.0/20 | 7.0/2 | 6.0/2 | 1.0/0 | 0.0/0 | 1.0/1 | all |
+| Steven Adams | HOU | 11.3/12 | 0.0/2 | 3.0/2 | 0.0/2 | 0.0/0 | 0.0/0 | all |
+| Malik Monk | SAC | 21.1/12 | 12.0/2 | 1.0/0 | 4.0/3 | 1.0/0 | 0.0/1 | MIN,PTS |
+| Dorian Finney-Smith | ATL | 4.5/3 | 0.0/0 | 0.0/0 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Noah Clowney | BKN | 20.7/22 | 6.0/0 | 4.0/2 | 1.0/2 | 0.0/1 | 0.0/1 | PTS |
+| Keon Ellis | BKN | 5.6/8 | 0.0/0 | 0.0/1 | 0.0/1 | 0.0/0 | 0.0/1 | all |
+| Jay Huff | IND | 6.2/1 | 0.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Chaz Lanier | DET | 7.7/6 | 3.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Jamal Shead | TOR | 27.2/15 | 8.0/0 | 2.0/1 | 6.0/4 | 1.0/0 | 0.0/0 | MIN,PTS |
+| Alijah Martin | TOR | 17.5/16 | 7.0/0 | 2.0/2 | 1.0/1 | 1.0/0 | 0.0/0 | all |
+| Deandre Ayton | WAS | 13.0/11 | 4.0/0 | 4.0/4 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Will Riley | WAS | 2.8/6 | 0.0/0 | 0.0/1 | 0.0/1 | 0.0/0 | 0.0/0 | AST |
+| Karlo Matković | NOP | 18.2/8 | 5.0/0 | 4.0/2 | 1.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Ryan Dunn | PHX | 19.2/8 | 5.0/0 | 4.0/5 | 1.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Koa Peat | PHX | 4.8/3 | 2.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Reed Sheppard | HOU | 21.5/14 | 9.0/0 | 1.0/2 | 3.0/0 | 1.0/1 | 0.0/0 | all |
+| Bogdan Bogdanović | HOU | 16.0/5 | 6.0/0 | 1.0/1 | 2.0/0 | 0.0/1 | 0.0/0 | MIN |
+| Leaky Black | SAC | 20.3/19 | 3.0/0 | 3.0/3 | 1.0/1 | 1.0/2 | 0.0/0 | all |
+| Dylan Cardwell | SAC | 16.1/10 | 4.0/0 | 6.0/4 | 1.0/0 | 0.0/0 | 1.0/1 | all |
+
+## 2026-11-21
+
+| Metric | Value |
+| --- | ---: |
+| Games graded | 5 |
+| Winner accuracy | 40.0% |
+| Spread MAE | 12.40 |
+| Total MAE | 27.10 |
+| MIN MAE | 4.55 |
+| PTS MAE | 4.81 |
+| REB MAE | 2.03 |
+| AST MAE | 1.10 |
+| 10–90 coverage | 88.4% |
+| Top picks hit rate | 62.5% (5/8) |
+| Top picks avg claimed confidence | 70.3% |
+| Double-double hit rate | 25.0% (2/8) |
+| Double-double avg claimed P(DD) | 26.9% |
+
+### Games
+
+| Matchup | Pred winner | Actual | Hit | Pred score | Actual score | Pred margin | Act margin | Pred total | Act total |
+| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| POR@NYK | POR (70%) | NYK | N | POR 118 – NYK 106 | POR 96 – NYK 97 | -12.0 | +1.0 | 223.0 | 193.0 |
+| LAC@DAL | DAL (62%) | DAL | Y | LAC 112 – DAL 118 | LAC 100 – DAL 110 | +7.0 | +10.0 | 229.0 | 210.0 |
+| MEM@MIN | MEM (61%) | MIN | N | MEM 123 – MIN 117 | MEM 95 – MIN 104 | -7.0 | +9.0 | 239.5 | 199.0 |
+| NOP@SAS | SAS (69%) | SAS | Y | NOP 110 – SAS 119 | NOP 91 – SAS 114 | +10.0 | +23.0 | 228.0 | 205.0 |
+| BOS@SAC | BOS (76%) | SAC | N | BOS 116 – SAC 101 | BOS 96 – SAC 97 | -16.0 | +1.0 | 216.0 | 193.0 |
+
+### Top confident picks
+
+| Player | Matchup | Stat | Range | Actual | Hit |
+| --- | --- | --- | --- | ---: | --- |
+| Cedric Coward | MEM vs MIN | AST | 2-6 | 2 | Y |
+| Jaden McDaniels | MIN vs MEM | AST | 2-6 | 4 | Y |
+| Cooper Flagg | DAL vs LAC | STL | 1-3 | 0 | N |
+| Naji Marshall | DAL vs LAC | AST | 2-6 | 1 | N |
+| Kyrie Irving | DAL vs LAC | AST | 3-7 | 4 | Y |
+| Deni Avdija | POR vs NYK | AST | 3-7 | 5 | Y |
+| Payton Pritchard | BOS vs SAC | AST | 2-6 | 8 | N |
+| Jonathan Kuminga | MIN vs MEM | REB | 3-7 | 4 | Y |
+
+### Double-doubles
+
+| Player | Matchup | Pair | Claimed | Hit |
+| --- | --- | --- | ---: | --- |
+| Victor Wembanyama | SAS vs NOP | PTS+REB | 47.1% | Y |
+| Cooper Flagg | DAL vs LAC | PTS+REB | 36.0% | N |
+| Domantas Sabonis | SAC vs BOS | PTS+REB | 30.9% | Y |
+| Rudy Gobert | MIN vs MEM | PTS+REB | 24.3% | N |
+| Cedric Coward | MEM vs MIN | PTS+REB | 22.4% | N |
+| Neemias Queta | BOS vs SAC | PTS+REB | 19.3% | N |
+| Cam Spencer | MEM vs MIN | PTS+AST | 18.0% | N |
+| Paul George | BOS vs SAC | PTS+REB | 17.0% | N |
+
+### Player grades (MIN / PTS / REB / AST / STL / BLK)
+
+| Player | Team | MIN pred/act | PTS | REB | AST | STL | BLK | in 10–90 (any miss listed) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Victor Wembanyama | SAS | 31.1/32 | 26.0/50 | 9.0/18 | 2.0/1 | 1.0/4 | 1.0/5 | PTS,REB,STL,BLK |
+| Jalen Brunson | NYK | 41.4/36 | 34.0/30 | 2.0/7 | 6.0/5 | 1.0/0 | 0.0/0 | MIN,REB |
+| Jeremiah Fears | NOP | 35.8/34 | 16.0/29 | 4.0/5 | 5.0/4 | 1.0/2 | 0.0/0 | all |
+| Kyrie Irving | DAL | 35.0/35 | 26.0/25 | 4.0/6 | 5.0/4 | 1.0/0 | 0.0/0 | all |
+| Jaden McDaniels | MIN | 34.9/36 | 15.0/25 | 5.0/5 | 4.0/4 | 1.0/1 | 0.0/0 | all |
+| Jordan Poole | NOP | 21.1/31 | 9.0/25 | 1.0/3 | 3.0/2 | 0.0/0 | 0.0/0 | MIN,PTS |
+| Cedric Coward | MEM | 30.3/30 | 14.0/23 | 8.0/7 | 4.0/2 | 1.0/4 | 0.0/0 | STL |
+| Donovan Clingan | POR | 25.0/31 | 9.0/22 | 13.0/13 | 2.0/4 | 0.0/1 | 1.0/1 | PTS |
+| Cooper Flagg | DAL | 36.8/36 | 26.0/22 | 7.0/6 | 7.0/8 | 2.0/0 | 0.0/1 | all |
+| Brook Lopez | LAC | 25.2/25 | 13.0/21 | 5.0/6 | 2.0/0 | 0.0/0 | 0.0/1 | all |
+| Darius Acuff Jr. | SAC | 35.7/40 | 18.0/21 | 2.0/6 | 4.0/8 | 1.0/0 | 0.0/0 | MIN,REB |
+| Landry Shamet | NYK | 32.4/36 | 11.0/20 | 1.0/1 | 2.0/3 | 0.0/0 | 0.0/0 | all |
+| Deni Avdija | POR | 30.9/36 | 22.0/20 | 6.0/9 | 5.0/5 | 1.0/0 | 0.0/2 | BLK |
+| De'Andre Hunter | SAC | 31.8/41 | 8.0/20 | 3.0/6 | 1.0/2 | 0.0/0 | 0.0/1 | MIN |
+| Rui Hachimura | LAC | 25.8/29 | 10.0/19 | 5.0/8 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Ayo Dosunmu | MIN | 31.5/34 | 16.0/19 | 4.0/2 | 3.0/2 | 1.0/3 | 0.0/0 | all |
+| Stephon Castle | SAS | 31.4/29 | 17.0/19 | 4.0/3 | 5.0/6 | 1.0/0 | 0.0/0 | all |
+| Paul George | BOS | 37.3/37 | 21.0/19 | 6.0/8 | 3.0/5 | 1.0/4 | 0.0/1 | STL |
+| Mike Conley | BOS | 9.6/18 | 0.0/19 | 1.0/4 | 1.0/2 | 0.0/3 | 0.0/0 | MIN,PTS,STL |
+| Ty Jerome | MEM | 35.4/27 | 28.0/18 | 3.0/4 | 6.0/6 | 1.0/2 | 0.0/0 | MIN |
+| Walter Clayton Jr. | DAL | 16.7/25 | 2.0/16 | 1.0/5 | 2.0/1 | 0.0/1 | 0.0/0 | PTS |
+| Darius Garland | LAC | 31.8/32 | 21.0/16 | 2.0/1 | 6.0/2 | 0.5/0 | 0.0/2 | AST,BLK |
+| Jonathan Kuminga | MIN | 31.1/37 | 12.0/16 | 5.0/4 | 3.0/2 | 1.0/0 | 0.0/1 | all |
+| Damian Lillard | POR | 29.2/33 | 21.0/15 | 3.0/3 | 3.0/3 | 0.0/0 | 0.0/1 | all |
+| Terrence Shannon Jr | MIN | 22.5/26 | 11.0/15 | 3.0/5 | 3.0/2 | 0.0/1 | 0.0/0 | all |
+| Derik Queen | NOP | 23.4/35 | 13.0/15 | 7.0/15 | 3.0/0 | 1.0/1 | 1.0/0 | MIN,REB,AST |
+| Domantas Sabonis | SAC | 30.0/32 | 8.0/15 | 10.0/17 | 4.0/4 | 0.0/0 | 0.0/1 | all |
+| Keegan Murray | SAC | 26.5/40 | 8.0/15 | 4.0/12 | 1.0/0 | 0.0/1 | 0.0/0 | MIN,REB |
+| Neemias Queta | BOS | 28.9/30 | 9.0/15 | 7.0/7 | 2.0/1 | 0.0/0 | 0.0/2 | BLK |
+| Sam Hauser | BOS | 25.6/31 | 8.0/14 | 2.0/6 | 1.0/2 | 0.0/0 | 0.0/0 | REB |
+| Jrue Holiday | POR | 26.6/31 | 10.0/13 | 3.0/9 | 3.0/7 | 1.0/2 | 0.0/0 | REB,AST |
+| Max Christie | DAL | 11.7/24 | 3.0/13 | 1.0/4 | 1.0/0 | 0.0/3 | 0.0/1 | MIN,PTS,STL |
+| Zach LaVine | SAC | 32.2/30 | 15.0/13 | 3.0/3 | 2.0/0 | 1.0/1 | 0.0/1 | all |
+| Mikal Bridges | NYK | 32.0/28 | 8.0/12 | 4.0/2 | 3.0/3 | 1.0/1 | 0.0/0 | all |
+| LaMelo Ball | MIN | 29.2/32 | 19.0/12 | 4.0/5 | 5.0/7 | 1.0/1 | 0.0/1 | all |
+| Sidy Cissoko | POR | 25.1/23 | 7.0/11 | 3.0/2 | 2.0/1 | 0.0/1 | 0.0/0 | all |
+| Zaccharie Risacher | DAL | 22.5/29 | 7.0/11 | 5.0/7 | 1.0/1 | 1.0/1 | 1.0/0 | MIN |
+| Daniel Gafford | DAL | 23.4/31 | 8.0/10 | 6.0/10 | 2.0/3 | 0.0/2 | 1.0/1 | MIN |
+| Isaiah Stewart | MEM | 19.6/21 | 10.0/10 | 3.0/2 | 1.0/1 | 0.0/0 | 1.0/3 | BLK |
+| Devin Vassell | SAS | 28.4/26 | 8.0/10 | 3.0/4 | 2.0/2 | 1.0/0 | 0.0/2 | BLK |
+| Keldon Johnson | SAS | 27.5/23 | 8.0/10 | 4.0/4 | 2.0/4 | 1.0/0 | 0.0/0 | MIN |
+| Morez Johnson Jr. | DAL | 19.2/17 | 6.0/9 | 5.0/7 | 1.0/2 | 0.0/2 | 0.0/0 | all |
+| Kobe Sanders | LAC | 20.3/19 | 6.0/9 | 2.0/3 | 2.0/1 | 0.0/0 | 0.0/0 | all |
+| Cam Spencer | MEM | 28.3/30 | 11.0/9 | 3.0/5 | 8.0/5 | 1.0/2 | 0.0/0 | all |
+| Julian Champagnie | SAS | 27.2/25 | 8.0/9 | 2.0/3 | 1.0/3 | 0.0/0 | 0.0/1 | all |
+| Yves Missi | NOP | 20.6/35 | 4.0/9 | 7.0/14 | 1.0/1 | 0.0/2 | 1.0/1 | MIN |
+| Payton Pritchard | BOS | 34.7/34 | 14.0/9 | 2.0/6 | 4.0/8 | 1.0/0 | 0.0/0 | REB,AST |
+| Jose Alvarado | NYK | 11.3/15 | 2.0/8 | 1.0/2 | 1.0/2 | 0.0/0 | 0.0/1 | all |
+| Jaylen Wells | MEM | 27.9/25 | 10.0/8 | 3.0/1 | 2.0/0 | 1.0/1 | 0.0/0 | all |
+| Zach Edey | MEM | 22.7/23 | 8.0/8 | 8.0/2 | 2.0/0 | 0.0/2 | 0.0/0 | STL |
+| Carter Bryant | SAS | 12.8/20 | 4.5/8 | 0.0/3 | 0.0/0 | 0.0/0 | 0.0/0 | MIN,REB |
+| Tyler Kolek | NYK | 17.8/13 | 4.0/7 | 3.0/3 | 7.0/0 | 0.0/1 | 0.0/0 | AST |
+| Andre Drummond | NYK | 16.9/23 | 4.0/7 | 10.0/13 | 1.0/1 | 0.0/1 | 0.0/3 | MIN,BLK |
+| Keaton Wagler | LAC | 20.8/19 | 12.0/7 | 3.0/7 | 3.0/3 | 1.0/1 | 0.0/0 | REB |
+| Rudy Gobert | MIN | 29.7/32 | 7.0/7 | 10.0/11 | 2.0/2 | 0.0/1 | 0.0/3 | BLK |
+| Bones Hyland | MIN | 16.4/16 | 10.0/7 | 1.0/0 | 3.0/4 | 1.0/0 | 0.0/0 | all |
+| Olivier-Maxence Prosper | MEM | 21.2/23 | 11.0/7 | 4.0/6 | 1.0/0 | 0.0/1 | 0.0/0 | all |
+| Kris Murray | MEM | 10.3/12 | 2.0/7 | 1.0/0 | 0.0/0 | 0.0/1 | 0.0/0 | all |
+| Toumani Camara | POR | 30.0/34 | 10.0/6 | 3.0/5 | 1.0/0 | 1.0/0 | 0.0/1 | all |
+| Gradey Dick | LAC | 16.0/16 | 7.0/6 | 3.0/5 | 0.0/2 | 0.0/1 | 0.0/0 | all |
+| Yanic Konan Niederhäuser | LAC | 7.2/16 | 0.0/6 | 1.0/6 | 0.0/1 | 0.0/1 | 0.0/2 | BLK |
+| Jaron Pierre Jr. | NOP | 12.2/25 | 5.0/6 | 1.0/5 | 0.0/0 | 0.0/0 | 0.0/0 | MIN |
+| James Wiseman | NYK | 6.0/25 | 2.0/5 | 1.0/6 | 0.0/2 | 0.0/0 | 0.0/3 | MIN,REB,AST,BLK |
+| Pacôme Dadiet | NYK | 5.5/11 | 0.0/5 | 1.0/0 | 0.0/2 | 0.0/1 | 0.0/0 | AST |
+| Max Strus | LAC | 23.2/29 | 7.0/5 | 4.0/6 | 2.0/3 | 0.0/0 | 0.0/0 | MIN |
+| Taylor Hendricks | MEM | 20.9/27 | 11.0/5 | 5.0/7 | 1.0/2 | 1.0/0 | 0.0/0 | MIN |
+| De'Aaron Fox | SAS | 28.3/26 | 10.0/5 | 2.0/2 | 4.0/10 | 1.0/0 | 0.0/0 | AST |
+| Precious Achiuwa | SAC | 14.8/22 | 2.0/5 | 3.0/7 | 0.0/1 | 0.0/0 | 0.0/1 | all |
+| Hugo González | BOS | 17.9/17 | 7.0/5 | 3.0/4 | 1.0/1 | 1.0/0 | 0.0/1 | all |
+| Luka Garza | BOS | 17.2/17 | 10.0/5 | 5.0/5 | 2.0/1 | 0.0/0 | 0.0/0 | all |
+| Robert Williams III | POR | 15.5/17 | 4.0/4 | 5.0/3 | 0.0/0 | 0.0/1 | 0.0/1 | all |
+| Naji Marshall | DAL | 26.6/14 | 10.0/4 | 3.0/3 | 4.0/1 | 1.0/1 | 0.0/0 | MIN |
+| Derrick Jones Jr. | LAC | 26.4/26 | 8.0/4 | 4.0/7 | 1.0/1 | 1.0/0 | 0.0/0 | all |
+| Baylor Scheierman | BOS | 22.7/18 | 8.0/4 | 4.0/3 | 2.0/1 | 1.0/0 | 0.0/0 | all |
+| Miles McBride | NYK | 19.9/14 | 6.0/3 | 1.0/0 | 1.0/1 | 1.0/0 | 0.0/1 | all |
+| Scoot Henderson | POR | 25.0/23 | 10.0/3 | 2.0/1 | 1.0/1 | 0.0/1 | 0.0/0 | all |
+| Kris Dunn | LAC | 23.4/19 | 6.0/3 | 3.0/4 | 4.0/5 | 1.0/3 | 0.0/0 | all |
+| Cam Christie | LAC | 5.2/3 | 0.0/3 | 0.0/0 | 0.0/1 | 0.0/0 | 0.0/1 | BLK |
+| Trey Lyles | MIN | 19.7/12 | 7.0/3 | 3.0/3 | 1.0/1 | 0.0/0 | 0.0/0 | MIN |
+| Harrison Barnes | SAS | 21.0/21 | 9.0/3 | 1.0/5 | 1.0/2 | 1.0/0 | 0.0/0 | REB |
+| Karlo Matković | NOP | 17.5/15 | 5.0/3 | 4.0/3 | 1.0/0 | 0.0/0 | 0.0/1 | all |
+| Malik Monk | SAC | 18.5/10 | 10.0/3 | 1.0/0 | 4.0/1 | 0.0/0 | 0.0/1 | MIN,AST |
+| Emanuel Sharp | SAC | 16.5/16 | 5.0/3 | 1.0/0 | 0.0/0 | 1.0/1 | 0.0/0 | all |
+| Ron Harper Jr. | BOS | 10.0/13 | 4.0/3 | 1.0/0 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Branden Carlson | POR | 8.9/9 | 3.0/2 | 2.0/1 | 0.0/0 | 0.0/0 | 0.0/1 | all |
+| Saddiq Bey | NOP | 36.0/32 | 14.0/2 | 4.0/4 | 2.0/2 | 1.0/0 | 0.0/0 | PTS |
+| Herbert Jones | NOP | 29.9/25 | 6.0/2 | 2.0/4 | 1.0/2 | 1.0/3 | 0.0/0 | STL |
+| Leaky Black | SAC | 20.1/4 | 3.0/2 | 3.0/0 | 1.0/0 | 1.0/1 | 0.0/0 | MIN |
+| Chris Cenac Jr. | BOS | 10.7/12 | 4.0/2 | 4.0/3 | 0.0/0 | 0.0/1 | 0.0/0 | all |
+| Baba Miller | LAC | 8.5/3 | 3.0/1 | 1.0/0 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Jordan Walsh | BOS | 18.8/8 | 7.0/1 | 4.0/4 | 1.0/0 | 1.0/0 | 0.0/0 | MIN,PTS |
+| Josh Hart | NYK | 32.0/35 | 6.0/0 | 6.0/8 | 3.0/6 | 1.0/2 | 0.0/0 | all |
+| Dalton Knecht | NYK | 8.1/3 | 2.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Jayson Kent | POR | 8.6/3 | 2.0/0 | 1.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Caleb Martin | DAL | 24.3/20 | 5.0/0 | 3.0/4 | 2.0/3 | 1.0/0 | 0.0/0 | all |
+| Santi Aldama | DAL | 14.9/9 | 5.0/0 | 3.0/1 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Isaiah Jackson | LAC | 15.6/4 | 6.0/0 | 4.0/0 | 1.0/0 | 1.0/0 | 0.0/1 | all |
+| Joan Beringer | MIN | 16.1/16 | 6.0/0 | 5.0/4 | 0.0/0 | 0.0/1 | 1.0/3 | PTS,BLK |
+| Jahmai Mashack | MEM | 17.2/22 | 3.0/0 | 2.0/2 | 2.0/1 | 0.0/1 | 0.0/1 | all |
+| Luke Kornet | SAS | 17.0/10 | 5.0/0 | 4.0/3 | 1.0/0 | 0.0/0 | 1.0/0 | MIN |
+| Jordan McLaughlin | SAS | 11.6/18 | 3.0/0 | 2.0/3 | 2.0/2 | 1.0/1 | 0.0/1 | all |
+| Tarris Reed Jr. | SAS | 8.1/6 | 4.0/0 | 6.0/4 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| David Jones Garcia | SAS | 4.2/4 | 2.0/0 | 0.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| AJ Johnson | NOP | 6.9/8 | 2.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Dylan Cardwell | SAC | 13.3/6 | 4.0/0 | 6.0/1 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Devin Carter | BOS | 17.7/4 | 4.0/0 | 2.0/2 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+
+## 2026-11-22
+
+| Metric | Value |
+| --- | ---: |
+| Games graded | 7 |
+| Winner accuracy | 42.9% |
+| Spread MAE | 13.00 |
+| Total MAE | 21.43 |
+| MIN MAE | 5.62 |
+| PTS MAE | 5.40 |
+| REB MAE | 1.93 |
+| AST MAE | 1.52 |
+| 10–90 coverage | 85.7% |
+| Top picks hit rate | 62.5% (5/8) |
+| Top picks avg claimed confidence | 70.1% |
+| Double-double hit rate | 37.5% (3/8) |
+| Double-double avg claimed P(DD) | 40.0% |
+
+### Games
+
+| Matchup | Pred winner | Actual | Hit | Pred score | Actual score | Pred margin | Act margin | Pred total | Act total |
+| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| DET@ATL | DET (57%) | ATL | N | DET 114 – ATL 110 | DET 97 – ATL 107 | -5.0 | +10.0 | 224.0 | 204.0 |
+| OKC@MIA | OKC (60%) | MIA | N | OKC 118 – MIA 113 | OKC 113 – MIA 123 | -6.0 | +10.0 | 231.0 | 236.0 |
+| ORL@WAS | ORL (61%) | WAS | N | ORL 112 – WAS 107 | ORL 96 – WAS 116 | -6.0 | +20.0 | 219.0 | 212.0 |
+| DEN@CHI | DEN (70%) | DEN | Y | DEN 121 – CHI 112 | DEN 151 – CHI 145 | -11.0 | -6.0 | 233.0 | 296.0 |
+| DAL@UTA | DAL (71%) | DAL | Y | DAL 119 – UTA 108 | DAL 116 – UTA 114 | -13.0 | -2.0 | 227.0 | 230.0 |
+| IND@NYK | NYK (67%) | NYK | Y | IND 106 – NYK 116 | IND 106 – NYK 113 | +10.0 | +7.0 | 221.0 | 219.0 |
+| BOS@GSW | BOS (74%) | GSW | N | BOS 120 – GSW 106 | BOS 87 – GSW 88 | -14.0 | +1.0 | 225.0 | 175.0 |
+
+### Top confident picks
+
+| Player | Matchup | Stat | Range | Actual | Hit |
+| --- | --- | --- | --- | ---: | --- |
+| Ajay Mitchell | OKC vs MIA | AST | 2-6 | 3 | Y |
+| Naji Marshall | DAL vs UTA | AST | 2-6 | 4 | Y |
+| Cooper Flagg | DAL vs UTA | STL | 1-3 | 1 | Y |
+| Kyrie Irving | DAL vs UTA | AST | 2-6 | 8 | N |
+| Anthony Black | ORL vs WAS | REB | 3-7 | 5 | Y |
+| Dyson Daniels | ATL vs DET | STL | 1-3 | 5 | N |
+| Isaiah Hartenstein | OKC vs MIA | AST | 3-7 | 4 | Y |
+| Dyson Daniels | ATL vs DET | AST | 3-7 | 8 | N |
+
+### Double-doubles
+
+| Player | Matchup | Pair | Claimed | Hit |
+| --- | --- | --- | ---: | --- |
+| Nikola Jokić | DEN vs CHI | PTS+REB | 58.8% | Y |
+| Jalen Johnson | ATL vs DET | PTS+REB | 49.2% | Y |
+| Anthony Davis | WAS vs ORL | PTS+REB | 41.3% | N |
+| Isaiah Hartenstein | OKC vs MIA | PTS+REB | 38.8% | N |
+| Cade Cunningham | DET vs ATL | PTS+AST | 38.4% | N |
+| Franz Wagner | ORL vs WAS | PTS+AST | 34.4% | N |
+| Cooper Flagg | DAL vs UTA | PTS+REB | 31.6% | N |
+| Ausar Thompson | DET vs ATL | PTS+REB | 27.8% | Y |
+
+### Player grades (MIN / PTS / REB / AST / STL / BLK)
+
+| Player | Team | MIN pred/act | PTS | REB | AST | STL | BLK | in 10–90 (any miss listed) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Jamal Murray | DEN | 34.7/45 | 24.0/45 | 4.0/5 | 5.0/7 | 1.0/3 | 0.0/2 | MIN,PTS,STL |
+| Svi Mykhailiuk | UTA | 20.5/32 | 6.0/39 | 2.0/5 | 2.0/3 | 0.0/0 | 0.0/0 | MIN,PTS,REB |
+| Nikola Jokić | DEN | 35.5/42 | 24.0/37 | 9.0/18 | 8.0/11 | 1.0/1 | 0.0/1 | MIN,REB |
+| Buddy Hield | CHI | 18.1/40 | 7.0/33 | 2.0/7 | 1.0/6 | 0.0/1 | 0.0/0 | MIN,PTS,REB,AST |
+| Karl-Anthony Towns | NYK | 33.0/29 | 14.0/30 | 13.0/13 | 3.0/5 | 0.0/3 | 0.0/2 | STL |
+| Cooper Flagg | DAL | 36.6/31 | 26.0/28 | 7.0/3 | 6.0/4 | 2.0/1 | 0.0/0 | all |
+| Nickeil Alexander-Walker | ATL | 32.2/28 | 21.0/27 | 3.0/2 | 3.0/1 | 1.0/0 | 0.0/0 | MIN |
+| Jayson Tatum | BOS | 32.3/38 | 24.0/27 | 6.0/10 | 5.0/6 | 1.0/1 | 0.0/0 | MIN,REB |
+| Jalen Smith | CHI | 24.1/34 | 11.0/26 | 8.0/4 | 2.0/1 | 0.0/2 | 0.0/2 | MIN,PTS |
+| Pascal Siakam | IND | 24.9/33 | 12.0/25 | 3.0/6 | 1.0/1 | 0.0/2 | 0.0/0 | MIN |
+| Bam Adebayo | MIA | 28.6/37 | 15.0/24 | 7.0/15 | 2.0/12 | 1.0/2 | 0.0/2 | MIN,REB,AST,BLK |
+| Kyshawn George | WAS | 33.1/36 | 14.0/24 | 4.0/3 | 5.0/4 | 1.0/0 | 0.0/1 | all |
+| Josh Giddey | CHI | 28.0/41 | 9.0/23 | 5.0/14 | 8.0/22 | 0.0/0 | 0.0/1 | MIN,PTS,REB,AST |
+| Anthony Davis | WAS | 30.3/33 | 21.0/22 | 9.0/7 | 2.0/1 | 1.0/2 | 0.0/1 | all |
+| Jalen Brunson | NYK | 40.3/32 | 33.0/22 | 2.0/3 | 6.0/7 | 1.0/1 | 0.0/0 | MIN |
+| Pelle Larsson | MIA | 23.1/30 | 7.0/21 | 2.0/3 | 2.0/5 | 1.0/3 | 0.0/0 | PTS,STL |
+| Bennett Stirtz | OKC | 23.1/32 | 8.0/21 | 1.0/3 | 1.0/5 | 1.0/0 | 0.0/0 | MIN,PTS,AST |
+| Matas Buzelis | CHI | 28.5/38 | 16.0/21 | 4.0/5 | 2.0/3 | 0.0/0 | 0.0/2 | MIN |
+| Christian Braun | DEN | 29.9/38 | 10.0/21 | 3.0/8 | 2.0/3 | 1.0/1 | 0.0/0 | MIN,PTS,REB |
+| Jared McCain | OKC | 31.8/29 | 18.0/20 | 4.0/2 | 2.0/3 | 1.0/0 | 0.0/0 | all |
+| Isaiah Joe | DET | 10.2/26 | 2.0/19 | 0.0/2 | 0.0/3 | 0.0/3 | 0.0/0 | MIN,PTS,AST,STL |
+| Corey Kispert | ATL | 14.1/19 | 6.0/18 | 1.0/4 | 1.0/3 | 0.0/1 | 0.0/0 | PTS |
+| Ausar Thompson | DET | 29.2/38 | 9.0/18 | 9.0/12 | 5.0/5 | 1.0/1 | 0.0/2 | MIN |
+| John Collins | DET | 24.2/22 | 9.0/18 | 6.0/6 | 1.0/0 | 0.0/1 | 1.0/1 | all |
+| Tristan da Silva | ORL | 24.2/27 | 9.0/18 | 3.0/3 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Aaron Gordon | DEN | 27.0/33 | 9.0/18 | 4.0/8 | 2.0/5 | 0.0/2 | 0.0/1 | MIN,REB,AST |
+| Brandin Podziemski | GSW | 31.1/38 | 13.0/18 | 4.0/7 | 3.0/2 | 1.0/0 | 0.0/0 | MIN |
+| Ajay Mitchell | OKC | 32.3/22 | 21.0/17 | 4.0/3 | 4.0/3 | 1.0/2 | 0.0/0 | MIN |
+| Desmond Bane | ORL | 30.7/33 | 14.0/17 | 3.0/1 | 2.0/5 | 1.0/1 | 0.0/0 | all |
+| Landry Shamet | NYK | 29.4/32 | 10.0/17 | 1.0/2 | 2.0/3 | 0.0/1 | 0.0/0 | all |
+| Luguentz Dort | ATL | 25.3/31 | 8.0/16 | 3.0/7 | 1.0/1 | 1.0/3 | 0.0/0 | REB |
+| Paul Reed | DET | 26.1/26 | 10.0/16 | 8.0/5 | 2.0/2 | 1.0/1 | 1.0/1 | all |
+| AJ Dybantsa | WAS | 32.9/33 | 13.0/16 | 6.0/8 | 2.0/6 | 1.0/1 | 0.0/0 | AST |
+| Franz Wagner | ORL | 36.1/32 | 26.0/16 | 6.0/8 | 7.0/6 | 1.0/2 | 0.0/0 | MIN |
+| Cameron Johnson | DEN | 26.1/36 | 10.0/16 | 3.0/2 | 2.0/5 | 1.0/2 | 0.0/0 | MIN,AST |
+| Ace Bailey | UTA | 26.0/33 | 10.0/16 | 5.0/5 | 1.0/2 | 0.0/3 | 0.0/0 | MIN,STL |
+| Kyrie Irving | DAL | 34.7/27 | 25.0/16 | 4.0/1 | 4.0/8 | 1.0/1 | 0.0/0 | MIN |
+| Andrew Nembhard | IND | 29.1/32 | 11.0/16 | 1.0/2 | 5.0/8 | 0.0/0 | 0.0/0 | all |
+| Nikola Jović | MIA | 16.1/19 | 4.0/15 | 2.0/8 | 1.0/3 | 0.0/1 | 0.0/1 | PTS,REB |
+| Keyonte George | UTA | 35.2/26 | 22.0/15 | 4.0/5 | 7.0/7 | 1.0/0 | 0.0/0 | MIN |
+| Zaccharie Risacher | DAL | 22.3/28 | 7.0/15 | 5.0/8 | 1.0/2 | 1.0/0 | 1.0/0 | all |
+| Kelly Oubre Jr. | IND | 21.9/27 | 9.0/15 | 3.0/5 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Davion Mitchell | MIA | 32.4/34 | 13.0/14 | 2.0/4 | 8.0/3 | 1.0/1 | 0.0/0 | AST |
+| Anthony Black | ORL | 32.2/35 | 14.0/14 | 5.0/5 | 5.0/2 | 1.0/2 | 0.0/0 | all |
+| Derrick White | BOS | 28.5/32 | 10.0/14 | 2.0/3 | 6.0/5 | 1.0/1 | 0.0/0 | all |
+| Josh Dix | OKC | 15.0/32 | 2.0/13 | 1.0/5 | 0.0/4 | 0.0/0 | 0.0/0 | MIN,PTS,REB,AST |
+| Caleb Martin | DAL | 24.2/29 | 5.0/13 | 3.0/6 | 2.0/4 | 1.0/4 | 0.0/0 | PTS,STL |
+| Gui Santos | GSW | 18.6/23 | 5.0/13 | 3.0/5 | 1.0/3 | 0.0/1 | 0.0/0 | all |
+| Charles Bassey | GSW | 20.2/26 | 10.0/13 | 7.0/9 | 1.0/3 | 0.0/3 | 1.0/0 | MIN,AST,STL |
+| Jalen Johnson | ATL | 36.6/30 | 20.0/12 | 9.0/11 | 7.0/0 | 1.0/1 | 0.0/0 | MIN,AST |
+| Kenrich Williams | OKC | 27.3/26 | 8.0/12 | 4.0/4 | 2.0/2 | 1.0/1 | 0.0/0 | all |
+| Bilal Coulibaly | WAS | 22.2/25 | 5.0/12 | 4.0/3 | 1.0/1 | 1.0/0 | 1.0/1 | all |
+| Yaxel Lendeborg | GSW | 31.1/34 | 20.0/12 | 6.0/8 | 3.0/3 | 1.0/0 | 0.0/0 | all |
+| Daniss Jenkins | DET | 32.1/38 | 13.0/11 | 3.0/4 | 5.0/3 | 1.0/1 | 0.0/0 | all |
+| Simone Fontecchio | MIA | 11.3/15 | 5.0/11 | 4.0/0 | 1.0/0 | 0.0/0 | 0.0/1 | all |
+| Nique Clifford | OKC | 16.6/26 | 4.0/11 | 2.0/3 | 1.0/0 | 0.0/2 | 0.0/0 | MIN,STL |
+| Trae Young | WAS | 30.6/28 | 13.0/11 | 2.0/4 | 7.0/11 | 1.0/1 | 0.0/0 | all |
+| Tre Johnson | WAS | 20.2/15 | 7.0/11 | 1.0/2 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Isaac Okoro | CHI | 27.2/42 | 8.0/11 | 2.0/1 | 2.0/2 | 1.0/1 | 0.0/1 | MIN |
+| Jose Alvarado | NYK | 10.1/22 | 3.0/11 | 1.0/1 | 1.0/3 | 0.0/0 | 0.0/1 | MIN |
+| Kingston Flemings | ATL | 20.7/26 | 5.0/10 | 2.0/5 | 3.0/6 | 0.0/1 | 0.0/0 | REB |
+| Ryan Conwell | MIA | 22.2/29 | 8.0/10 | 2.0/1 | 1.0/1 | 1.0/1 | 0.0/0 | MIN |
+| Bobby Portis Jr. | MIA | 18.4/21 | 7.0/10 | 5.0/8 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Alex Sarr | WAS | 23.4/26 | 8.0/10 | 6.0/9 | 1.0/2 | 1.0/2 | 1.0/1 | all |
+| Brice Sensabaugh | UTA | 18.6/17 | 9.0/10 | 3.0/3 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| Isaiah Collier | UTA | 16.7/13 | 6.0/10 | 3.0/2 | 3.0/7 | 0.0/1 | 0.0/1 | all |
+| Daniel Gafford | DAL | 23.2/28 | 8.0/10 | 7.0/4 | 3.0/4 | 0.0/2 | 1.0/0 | all |
+| Josh Hart | NYK | 28.6/39 | 5.0/10 | 5.0/11 | 3.0/10 | 1.0/1 | 0.0/0 | MIN,REB,AST |
+| Ivica Zubac | IND | 21.7/31 | 8.0/10 | 8.0/14 | 1.0/1 | 0.0/0 | 0.0/0 | MIN |
+| Luka Garza | BOS | 13.0/17 | 5.0/10 | 3.0/5 | 2.0/0 | 0.0/0 | 0.0/0 | all |
+| Aaron Wiggins | ATL | 27.4/19 | 12.0/9 | 3.0/6 | 2.0/1 | 1.0/1 | 0.0/0 | MIN |
+| Klay Thompson | MIA | 23.0/23 | 13.0/9 | 1.0/6 | 1.0/4 | 0.0/1 | 1.0/1 | REB |
+| Micah Peavy | OKC | 15.6/31 | 2.0/9 | 3.0/6 | 0.0/1 | 0.0/2 | 0.0/0 | MIN |
+| Wendell Carter Jr. | ORL | 29.5/26 | 10.0/9 | 8.0/6 | 3.0/3 | 0.0/1 | 0.0/1 | all |
+| Jalen Suggs | ORL | 24.0/22 | 8.0/9 | 3.0/4 | 3.0/2 | 1.0/0 | 0.0/0 | all |
+| Tre Jones | CHI | 22.8/12 | 14.0/9 | 2.0/2 | 4.0/4 | 1.0/0 | 0.0/0 | MIN |
+| Noa Essengue | CHI | 15.9/11 | 6.0/9 | 3.0/4 | 0.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Walter Clayton Jr. | DAL | 16.2/21 | 2.0/9 | 1.0/0 | 2.0/3 | 0.0/0 | 0.0/0 | all |
+| Santi Aldama | DAL | 14.8/16 | 5.0/9 | 3.0/4 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Aaron Nesmith | IND | 27.9/32 | 10.0/9 | 3.0/2 | 2.0/2 | 0.0/1 | 0.0/0 | all |
+| Obi Toppin | IND | 19.2/22 | 9.0/9 | 3.0/5 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Draymond Green | GSW | 23.0/27 | 2.0/9 | 4.0/6 | 6.0/3 | 0.0/0 | 0.0/0 | PTS |
+| Brooks Barnhizer | OKC | 6.3/19 | 0.0/8 | 1.0/4 | 0.0/2 | 0.0/0 | 0.0/0 | MIN,PTS |
+| Trevon Brazile | DEN | 16.1/15 | 5.0/8 | 4.0/0 | 0.0/0 | 0.0/0 | 0.0/1 | REB |
+| Jaxson Hayes | UTA | 22.3/12 | 8.0/8 | 6.0/3 | 1.0/1 | 1.0/0 | 1.0/0 | MIN |
+| Mikal Bridges | NYK | 28.6/31 | 7.0/8 | 3.0/3 | 3.0/1 | 1.0/1 | 0.0/0 | all |
+| Tyler Kolek | NYK | 16.2/11 | 4.0/8 | 3.0/3 | 6.0/0 | 0.0/0 | 0.0/0 | AST |
+| Gary Payton II | GSW | 15.8/13 | 4.0/8 | 1.0/1 | 0.0/0 | 1.0/1 | 0.0/0 | all |
+| Morez Johnson Jr. | DAL | 19.2/20 | 6.0/7 | 5.0/6 | 1.0/2 | 0.0/2 | 0.0/0 | all |
+| Jalen Slawson | IND | 20.4/14 | 5.0/7 | 4.0/3 | 1.0/0 | 1.0/1 | 1.0/3 | BLK |
+| Al Horford | GSW | 16.3/18 | 3.0/7 | 3.0/3 | 1.0/2 | 0.0/0 | 0.0/1 | all |
+| Onyeka Okongwu | ATL | 32.8/29 | 13.0/6 | 8.0/9 | 2.0/2 | 1.0/0 | 0.0/1 | all |
+| Javonte Green | DET | 21.0/18 | 6.0/6 | 2.0/3 | 0.0/1 | 1.0/1 | 0.0/0 | all |
+| Khris Middleton | WAS | 15.2/20 | 4.0/6 | 2.0/2 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| Jordan Hawkins | CHI | 10.8/14 | 4.0/6 | 1.0/1 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Darryn Peterson | UTA | 26.6/25 | 15.0/6 | 3.0/3 | 3.0/5 | 1.0/0 | 0.0/0 | all |
+| Mo Bamba | UTA | 18.3/23 | 6.0/6 | 6.0/10 | 1.0/1 | 0.0/0 | 1.0/1 | all |
+| Naji Marshall | DAL | 26.5/25 | 10.0/6 | 3.0/0 | 4.0/4 | 1.0/5 | 0.0/0 | STL |
+| Braden Smith | IND | 19.5/18 | 5.0/6 | 1.0/1 | 3.0/4 | 1.0/0 | 0.0/0 | all |
+| Neemias Queta | BOS | 21.2/30 | 8.0/6 | 6.0/10 | 2.0/4 | 0.0/0 | 1.0/0 | MIN |
+| Hugo González | BOS | 13.5/22 | 4.0/6 | 2.0/2 | 0.0/0 | 0.0/1 | 0.0/0 | MIN |
+| Mike Conley | BOS | 0.0/16 | 0.0/6 | 0.0/2 | 0.0/4 | 0.0/1 | 0.0/0 | MIN,PTS,REB,AST,STL |
+| Dyson Daniels | ATL | 32.5/39 | 8.0/5 | 7.0/14 | 5.0/8 | 2.0/5 | 0.0/2 | MIN,REB,STL,BLK |
+| Cade Cunningham | DET | 36.2/33 | 28.0/5 | 5.0/4 | 8.0/15 | 1.0/1 | 1.0/1 | PTS,AST |
+| Andrew Wiggins | MIA | 25.1/22 | 8.0/5 | 2.0/2 | 1.0/1 | 0.0/0 | 0.0/1 | all |
+| Nikola Vučević | ORL | 12.8/16 | 4.0/5 | 3.0/3 | 1.0/3 | 0.0/2 | 0.0/0 | STL |
+| Zach Collins | CHI | 14.5/17 | 4.0/5 | 3.0/1 | 1.0/0 | 0.0/0 | 0.0/1 | all |
+| Pacôme Dadiet | NYK | 4.9/17 | 0.0/5 | 0.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Larry Nance Jr. | IND | 13.3/11 | 3.0/5 | 2.0/3 | 0.0/0 | 0.0/1 | 0.0/0 | all |
+| Payton Pritchard | BOS | 25.8/28 | 11.0/5 | 2.0/1 | 3.0/4 | 0.0/3 | 0.0/1 | STL |
+| Ron Harper Jr. | BOS | 0.3/6 | 0.0/5 | 0.0/1 | 0.0/0 | 0.0/1 | 0.0/0 | MIN,PTS,REB,STL |
+| Zuby Ejiofor | ATL | 12.4/19 | 3.0/4 | 3.0/4 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Myron Gardner | MIA | 13.8/11 | 3.0/4 | 4.0/1 | 1.0/0 | 0.0/0 | 0.0/1 | all |
+| Will Riley | WAS | 8.3/9 | 3.0/4 | 0.0/3 | 0.0/1 | 0.0/0 | 0.0/0 | REB |
+| DeMar DeRozan | DEN | 20.2/18 | 8.0/4 | 1.0/0 | 2.0/1 | 0.0/0 | 0.0/0 | all |
+| Jevon Carter | ORL | 4.2/14 | 0.0/3 | 0.0/2 | 1.0/2 | 0.0/0 | 0.0/0 | MIN |
+| Max Christie | DAL | 11.8/16 | 3.0/3 | 2.0/2 | 1.0/0 | 0.0/1 | 0.0/0 | all |
+| Will Richard | GSW | 23.9/17 | 8.0/3 | 2.0/2 | 1.0/2 | 1.0/1 | 0.0/0 | MIN |
+| LJ Cryer | GSW | 14.4/11 | 7.0/3 | 0.0/0 | 2.0/2 | 0.0/0 | 0.0/0 | all |
+| Sam Hauser | BOS | 19.1/22 | 7.0/3 | 3.0/1 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| Baylor Scheierman | BOS | 17.2/15 | 5.0/3 | 3.0/4 | 1.0/1 | 1.0/0 | 0.0/0 | all |
+| Kevin Huerter | DET | 28.4/30 | 11.0/2 | 2.0/3 | 3.0/1 | 1.0/1 | 0.0/0 | PTS |
+| Ronald Holland II | DET | 16.1/10 | 4.0/2 | 3.0/4 | 1.0/0 | 0.0/0 | 0.0/1 | all |
+| Isaiah Hartenstein | OKC | 28.9/23 | 8.0/2 | 13.0/8 | 5.0/4 | 1.0/1 | 0.0/0 | MIN |
+| Jase Richardson | ORL | 19.4/6 | 4.0/2 | 1.0/1 | 2.0/1 | 0.0/0 | 0.0/0 | all |
+| Jamal Cain | ORL | 18.5/9 | 5.0/2 | 3.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Patrick Williams | CHI | 21.8/16 | 7.0/2 | 2.0/2 | 1.0/0 | 0.0/1 | 0.0/0 | all |
+| Marvin Bagley III | DEN | 12.1/11 | 8.0/2 | 7.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | REB |
+| Kyle Filipowski | UTA | 15.4/9 | 5.0/2 | 3.0/4 | 0.0/3 | 0.0/0 | 0.0/0 | AST |
+| Andre Drummond | NYK | 15.3/19 | 4.0/2 | 9.0/10 | 1.0/1 | 0.0/0 | 0.0/1 | all |
+| Quenton Jackson | IND | 22.5/17 | 9.0/2 | 3.0/1 | 3.0/3 | 1.0/2 | 0.0/0 | all |
+| Jay Huff | IND | 13.6/1 | 5.0/2 | 2.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| De'Anthony Melton | GSW | 23.0/27 | 9.0/2 | 4.0/3 | 3.0/7 | 1.0/2 | 0.0/0 | PTS,AST |
+| Jordan Walsh | BOS | 14.3/9 | 4.0/2 | 2.0/0 | 0.0/0 | 0.0/1 | 0.0/0 | all |
+| Goga Bitadze | ORL | 14.3/15 | 5.0/1 | 4.0/4 | 1.0/1 | 0.0/0 | 0.0/1 | all |
+| Josh Okogie | UTA | 18.6/14 | 4.0/1 | 2.0/4 | 1.0/0 | 1.0/1 | 0.0/0 | all |
+| Tony Bradley | UTA | 8.4/13 | 2.0/1 | 2.0/5 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Bub Carrington | WAS | 13.0/3 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Deandre Ayton | WAS | 7.4/5 | 0.0/0 | 1.0/2 | 0.0/2 | 0.0/0 | 0.0/0 | AST |
+| Anthony Gill | WAS | 4.4/3 | 0.0/0 | 0.0/2 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Tre Mann | WAS | 4.7/3 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Alex Morales | ORL | 12.4/5 | 2.0/0 | 2.0/1 | 0.0/2 | 0.0/0 | 0.0/0 | all |
+| Spencer Jones | DEN | 16.8/20 | 3.0/0 | 2.0/4 | 0.0/0 | 0.0/0 | 0.0/2 | BLK |
+| Tyus Jones | DEN | 12.2/8 | 4.0/0 | 0.0/0 | 2.0/1 | 0.0/0 | 0.0/0 | MIN |
+| Josh Green | UTA | 21.2/23 | 4.0/0 | 1.0/1 | 1.0/0 | 0.0/1 | 0.0/0 | all |
+| Mohamed Diawara | NYK | 12.9/8 | 3.0/0 | 1.0/2 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Jarace Walker | IND | 17.2/1 | 5.0/0 | 4.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Georges Niang | GSW | 18.4/8 | 6.0/0 | 3.0/1 | 1.0/0 | 0.0/0 | 0.0/0 | MIN,PTS |
+| Chris Cenac Jr. | BOS | 7.0/5 | 2.0/0 | 2.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+
+## 2026-11-23
+
+| Metric | Value |
+| --- | ---: |
+| Games graded | 10 |
+| Winner accuracy | 60.0% |
+| Spread MAE | 11.90 |
+| Total MAE | 11.60 |
+| MIN MAE | 4.71 |
+| PTS MAE | 4.43 |
+| REB MAE | 1.80 |
+| AST MAE | 1.35 |
+| 10–90 coverage | 87.5% |
+| Top picks hit rate | 62.5% (10/16) |
+| Top picks avg claimed confidence | 61.6% |
+| Double-double hit rate | 31.2% (5/16) |
+| Double-double avg claimed P(DD) | 23.5% |
+
+### Games
+
+| Matchup | Pred winner | Actual | Hit | Pred score | Actual score | Pred margin | Act margin | Pred total | Act total |
+| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| MEM@CHA | MEM (67%) | MEM | Y | MEM 117 – CHA 108 | MEM 117 – CHA 111 | -10.0 | -6.0 | 225.0 | 228.0 |
+| POR@PHI | POR (52%) | POR | Y | POR 118 – PHI 117 | POR 128 – PHI 111 | -2.0 | -17.0 | 234.0 | 239.0 |
+| OKC@IND | OKC (68%) | IND | N | OKC 114 – IND 106 | OKC 120 – IND 125 | -10.0 | +5.0 | 220.0 | 245.0 |
+| MIL@TOR | TOR (68%) | MIL | N | MIL 108 – TOR 118 | MIL 116 – TOR 111 | +11.0 | -5.0 | 226.0 | 227.0 |
+| BKN@MIN | MIN (52%) | MIN | Y | BKN 113 – MIN 116 | BKN 116 – MIN 142 | +2.0 | +26.0 | 229.0 | 258.0 |
+| CLE@CHI | CLE (65%) | CHI | N | CLE 121 – CHI 113 | CLE 108 – CHI 122 | -9.0 | +14.0 | 234.0 | 230.0 |
+| PHX@NOP | NOP (55%) | PHX | N | PHX 117 – NOP 120 | PHX 123 – NOP 119 | +3.0 | -4.0 | 236.0 | 242.0 |
+| LAC@HOU | HOU (75%) | HOU | Y | LAC 109 – HOU 122 | LAC 104 – HOU 116 | +14.0 | +12.0 | 230.0 | 220.0 |
+| UTA@LAL | LAL (86%) | LAL | Y | UTA 104 – LAL 124 | UTA 94 – LAL 109 | +21.0 | +15.0 | 228.0 | 203.0 |
+| SAS@SAC | SAS (63%) | SAS | Y | SAS 116 – SAC 108 | SAS 123 – SAC 107 | -9.0 | -16.0 | 222.0 | 230.0 |
+
+### Top confident picks
+
+| Player | Matchup | Stat | Range | Actual | Hit |
+| --- | --- | --- | --- | ---: | --- |
+| Jrue Holiday | POR vs PHI | AST | 2-6 | 5 | Y |
+| Ajay Mitchell | OKC vs IND | AST | 2-6 | 3 | Y |
+| VJ Edgecombe | PHI vs POR | AST | 2-6 | 7 | N |
+| Donovan Mitchell | CLE vs CHI | AST | 2-6 | 5 | Y |
+| Shai Gilgeous-Alexander | OKC vs IND | AST | 2-6 | 7 | N |
+| Isaiah Hartenstein | OKC vs IND | AST | 2-6 | 3 | Y |
+| Ty Jerome | MEM vs CHA | AST | 2-6 | 3 | Y |
+| Tyler Herro | MIL vs TOR | AST | 2-6 | 8 | N |
+| Domantas Sabonis | SAC vs SAS | AST | 2-6 | 8 | N |
+| Stephon Castle | SAS vs SAC | AST | 5-9 | 11 | N |
+| Stephon Castle | SAS vs SAC | REB | 4-8 | 8 | Y |
+| Keldon Johnson | SAS vs SAC | REB | 5-9 | 4 | N |
+| Darius Acuff Jr. | SAC vs SAS | AST | 4-8 | 4 | Y |
+| Harrison Barnes | SAS vs SAC | PTS | 7-13 | 9 | Y |
+| Keldon Johnson | SAS vs SAC | PTS | 10-16 | 12 | Y |
+| Domantas Sabonis | SAC vs SAS | REB | 9-13 | 12 | Y |
+
+### Double-doubles
+
+| Player | Matchup | Pair | Claimed | Hit |
+| --- | --- | --- | ---: | --- |
+| Josh Giddey | CHI vs CLE | PTS+AST | 38.4% | N |
+| Walker Kessler | LAL vs UTA | PTS+REB | 35.0% | Y |
+| Ivica Zubac | IND vs OKC | PTS+REB | 34.8% | Y |
+| Naz Reid | CHA vs MEM | PTS+REB | 33.1% | N |
+| Donovan Clingan | POR vs PHI | PTS+REB | 32.2% | Y |
+| Alperen Sengun | HOU vs LAC | PTS+REB | 32.2% | N |
+| Scottie Barnes | TOR vs MIL | PTS+REB | 31.6% | N |
+| LeBron James | PHI vs POR | PTS+AST | 26.3% | N |
+| Domantas Sabonis | SAC vs SAS | PTS+REB | 35.5% | Y |
+| Stephon Castle | SAS vs SAC | PTS+AST | 31.6% | Y |
+| Darius Acuff Jr. | SAC vs SAS | PTS+AST | 17.6% | N |
+| Keldon Johnson | SAS vs SAC | PTS+REB | 17.2% | N |
+| Keegan Murray | SAC vs SAS | PTS+REB | 3.8% | N |
+| Julian Champagnie | SAS vs SAC | PTS+REB | 2.7% | N |
+| De'Andre Hunter | SAC vs SAS | PTS+REB | 2.2% | N |
+| Devin Vassell | SAS vs SAC | PTS+REB | 1.9% | N |
+
+### Player grades (MIN / PTS / REB / AST / STL / BLK)
+
+| Player | Team | MIN pred/act | PTS | REB | AST | STL | BLK | in 10–90 (any miss listed) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Shai Gilgeous-Alexander | OKC | 39.4/38 | 35.0/38 | 4.0/5 | 4.0/7 | 1.0/0 | 0.0/1 | all |
+| Jaden McDaniels | MIN | 34.9/34 | 15.0/34 | 6.0/10 | 3.0/6 | 1.0/2 | 0.0/0 | PTS,REB |
+| Tyler Herro | MIL | 31.4/37 | 22.0/32 | 4.0/6 | 4.0/8 | 1.0/1 | 0.0/1 | AST |
+| Kevin Durant | HOU | 29.0/33 | 18.0/32 | 4.0/9 | 3.0/4 | 0.0/0 | 0.0/1 | MIN,PTS,REB |
+| Deni Avdija | POR | 31.8/30 | 23.0/31 | 6.0/3 | 5.0/7 | 1.0/1 | 0.0/0 | all |
+| Scottie Barnes | TOR | 34.8/38 | 24.0/31 | 7.0/5 | 4.0/8 | 1.0/2 | 0.0/4 | BLK |
+| Ty Jerome | MEM | 29.1/29 | 24.0/29 | 3.0/4 | 4.0/3 | 1.0/2 | 0.0/0 | all |
+| Julius Randle | BKN | 35.9/35 | 22.0/29 | 6.0/4 | 4.0/4 | 1.0/0 | 0.0/0 | all |
+| Donovan Mitchell | CLE | 30.9/37 | 23.0/28 | 4.0/3 | 4.0/5 | 1.0/1 | 0.0/2 | MIN,BLK |
+| Jordan Poole | NOP | 20.1/27 | 9.0/28 | 1.0/0 | 3.0/3 | 0.0/1 | 0.0/0 | PTS |
+| Luka Dončić | LAL | 36.4/33 | 37.0/28 | 6.0/4 | 5.0/8 | 1.0/1 | 0.0/0 | MIN |
+| Stephon Castle | SAS | 41.4/37 | 27.0/28 | 6.0/8 | 7.0/11 | 1.0/0 | 0.0/0 | MIN |
+| Myles Turner | MIL | 24.0/28 | 5.0/27 | 5.0/11 | 2.0/1 | 0.0/0 | 1.0/2 | PTS,REB |
+| Darius Garland | LAC | 31.5/34 | 19.0/26 | 1.0/1 | 6.0/8 | 0.0/0 | 0.0/0 | all |
+| Christian Anderson | CHA | 18.7/25 | 6.0/25 | 1.0/2 | 2.0/3 | 0.0/1 | 0.0/1 | MIN,PTS |
+| Zion Williamson | NOP | 30.9/40 | 21.0/25 | 5.0/4 | 2.0/0 | 1.0/1 | 0.0/0 | MIN,AST |
+| Jalen Green | PHX | 24.1/37 | 16.0/25 | 4.0/3 | 4.0/0 | 1.0/2 | 0.0/0 | MIN,AST |
+| Naz Reid | CHA | 34.8/38 | 20.0/24 | 8.0/6 | 2.0/3 | 1.0/2 | 0.0/0 | all |
+| Cam Spencer | MEM | 27.0/21 | 10.0/24 | 3.0/1 | 6.0/5 | 1.0/0 | 0.0/0 | PTS |
+| LeBron James | PHI | 29.1/30 | 14.0/23 | 6.0/6 | 7.0/3 | 1.0/0 | 0.0/0 | all |
+| Ayo Dosunmu | MIN | 31.8/30 | 15.0/23 | 4.0/3 | 3.0/5 | 1.0/0 | 0.0/0 | all |
+| Tyrese Maxey | PHI | 35.8/35 | 27.0/22 | 3.0/2 | 6.0/5 | 1.0/0 | 0.0/0 | all |
+| Devin Booker | PHX | 32.8/42 | 24.0/22 | 2.0/5 | 5.0/8 | 1.0/3 | 0.0/1 | MIN,REB,STL |
+| Julian Champagnie | SAS | 34.9/30 | 14.0/22 | 4.0/7 | 2.0/3 | 1.0/0 | 0.0/1 | all |
+| Coby White | CHA | 21.8/28 | 14.0/21 | 2.0/3 | 6.0/2 | 0.0/0 | 0.0/1 | MIN,AST |
+| James Harden | CLE | 34.0/37 | 16.0/21 | 4.0/6 | 6.0/5 | 1.0/0 | 0.0/0 | all |
+| Saddiq Bey | NOP | 32.2/40 | 15.0/21 | 5.0/4 | 3.0/3 | 1.0/2 | 0.0/0 | MIN |
+| Kyle Filipowski | UTA | 17.6/24 | 6.0/21 | 3.0/12 | 1.0/4 | 0.0/1 | 0.0/0 | PTS,REB,AST |
+| Brandon Miller | CHA | 28.4/35 | 19.0/20 | 4.0/3 | 2.0/5 | 1.0/0 | 0.0/3 | BLK |
+| Jaylen Brown | PHI | 31.6/29 | 22.0/20 | 6.0/2 | 3.0/4 | 1.0/2 | 0.0/0 | REB |
+| Pascal Siakam | IND | 33.2/35 | 16.0/20 | 3.0/8 | 2.0/5 | 0.0/0 | 0.0/0 | all |
+| Kelly Oubre Jr. | IND | 25.3/28 | 10.0/20 | 3.0/4 | 1.0/2 | 0.0/0 | 0.0/2 | BLK |
+| Kenrich Williams | OKC | 27.2/26 | 7.0/20 | 4.0/9 | 2.0/2 | 1.0/1 | 0.0/1 | PTS,REB |
+| Alperen Sengun | HOU | 28.0/31 | 17.0/20 | 7.0/8 | 6.0/7 | 1.0/0 | 0.0/2 | all |
+| Amen Thompson | HOU | 27.0/28 | 11.0/20 | 5.0/4 | 2.0/5 | 1.0/0 | 0.0/1 | all |
+| Domantas Sabonis | SAC | 27.9/30 | 8.0/20 | 11.0/12 | 4.0/8 | 0.0/0 | 0.0/0 | PTS |
+| Jordan Hawkins | CHI | 10.8/18 | 4.0/19 | 1.0/1 | 0.0/2 | 0.0/0 | 0.0/0 | MIN,PTS,AST |
+| Rui Hachimura | LAC | 27.5/29 | 11.0/19 | 5.0/3 | 1.0/3 | 1.0/0 | 0.0/1 | all |
+| Damian Lillard | POR | 29.8/29 | 22.0/18 | 3.0/3 | 3.0/5 | 0.0/1 | 0.0/0 | all |
+| Jrue Holiday | POR | 27.4/28 | 11.0/18 | 3.0/2 | 4.0/5 | 1.0/2 | 0.0/0 | all |
+| Isaiah Hartenstein | OKC | 27.5/30 | 7.0/18 | 12.0/9 | 4.0/3 | 1.0/0 | 0.0/1 | PTS |
+| Kyle Kuzma | MIL | 28.0/32 | 10.0/18 | 5.0/5 | 2.0/3 | 1.0/0 | 0.0/0 | all |
+| Collin Gillespie | PHX | 22.1/30 | 8.0/18 | 2.0/3 | 4.0/3 | 1.0/0 | 0.0/0 | MIN,PTS |
+| Ace Bailey | UTA | 30.1/33 | 10.0/18 | 5.0/5 | 1.0/1 | 1.0/2 | 0.0/1 | all |
+| Zach LaVine | SAC | 28.2/30 | 15.0/18 | 3.0/6 | 2.0/2 | 1.0/0 | 0.0/1 | all |
+| Luke Kornet | SAS | 20.4/29 | 6.0/18 | 6.0/11 | 1.0/3 | 0.0/0 | 1.0/0 | MIN,PTS |
+| Scoot Henderson | POR | 24.1/26 | 9.0/17 | 2.0/3 | 1.0/3 | 0.0/0 | 0.0/1 | all |
+| Obi Toppin | IND | 23.1/24 | 11.0/17 | 4.0/6 | 1.0/4 | 0.0/0 | 0.0/0 | AST |
+| LaMelo Ball | MIN | 29.4/30 | 19.0/17 | 4.0/2 | 5.0/3 | 1.0/1 | 0.0/1 | all |
+| Terrence Shannon Jr | MIN | 22.8/24 | 11.0/17 | 3.0/1 | 3.0/5 | 0.0/0 | 0.0/0 | all |
+| Mikel Brown Jr. | BKN | 24.6/29 | 11.0/17 | 1.0/5 | 3.0/7 | 0.0/1 | 0.0/0 | REB,AST |
+| Buddy Hield | CHI | 21.5/27 | 9.0/17 | 2.0/5 | 2.0/0 | 0.0/2 | 0.0/0 | all |
+| Cedric Coward | MEM | 28.7/30 | 12.0/16 | 7.0/9 | 3.0/3 | 1.0/1 | 0.0/0 | all |
+| Jalen Slawson | IND | 23.1/20 | 6.0/16 | 5.0/10 | 1.0/2 | 1.0/1 | 1.0/4 | PTS,REB,BLK |
+| Tre Jones | CHI | 21.7/27 | 13.0/16 | 2.0/4 | 4.0/9 | 1.0/2 | 0.0/0 | AST |
+| Jarrett Allen | CLE | 25.0/29 | 10.0/16 | 8.0/4 | 1.0/0 | 0.0/0 | 0.0/1 | all |
+| Dillon Brooks | PHX | 25.2/34 | 11.0/16 | 3.0/5 | 2.0/7 | 0.0/1 | 0.0/0 | MIN,AST |
+| Brandon Ingram | LAC | 0.0/27 | 0.0/16 | 0.0/7 | 0.0/4 | 0.0/0 | 0.0/0 | MIN,PTS,REB,AST |
+| Devin Vassell | SAS | 36.0/34 | 12.0/16 | 3.0/6 | 3.0/2 | 1.0/1 | 0.0/0 | all |
+| Donovan Clingan | POR | 26.2/29 | 9.0/15 | 11.0/18 | 2.0/5 | 0.0/0 | 1.0/2 | REB,AST |
+| Andrew Nembhard | IND | 33.2/38 | 12.0/15 | 2.0/2 | 6.0/6 | 0.0/2 | 0.0/0 | STL |
+| Ja'Kobe Walter | TOR | 31.4/36 | 11.0/15 | 4.0/6 | 2.0/2 | 1.0/1 | 0.0/1 | all |
+| Jakob Poeltl | TOR | 23.7/28 | 7.0/15 | 7.0/10 | 1.0/3 | 0.0/1 | 0.0/1 | all |
+| Jonathan Kuminga | MIN | 32.1/26 | 12.0/15 | 5.0/5 | 3.0/4 | 1.0/1 | 0.0/0 | MIN |
+| Matas Buzelis | CHI | 29.6/27 | 16.0/15 | 5.0/6 | 2.0/0 | 0.0/1 | 0.0/0 | all |
+| Jake LaRavia | LAL | 25.0/37 | 5.0/15 | 3.0/10 | 2.0/1 | 1.0/2 | 0.0/0 | MIN,PTS,REB |
+| De'Andre Hunter | SAC | 31.9/38 | 10.0/15 | 3.0/7 | 1.0/8 | 0.0/1 | 0.0/0 | MIN,AST |
+| Malik Monk | SAC | 15.6/16 | 7.0/15 | 1.0/3 | 4.0/4 | 0.0/1 | 0.0/0 | all |
+| Ivica Zubac | IND | 27.8/26 | 10.0/14 | 9.0/15 | 2.0/1 | 0.0/0 | 0.0/0 | all |
+| Brayden Burries | MIL | 26.2/29 | 11.0/14 | 6.0/10 | 2.0/4 | 1.0/3 | 0.0/1 | STL |
+| Bones Hyland | MIN | 16.3/16 | 10.0/14 | 1.0/2 | 3.0/6 | 1.0/1 | 0.0/0 | all |
+| Miles Bridges | PHX | 25.2/35 | 11.0/14 | 6.0/11 | 2.0/5 | 1.0/3 | 0.0/0 | MIN,REB,STL |
+| Matisse Thybulle | LAL | 23.7/27 | 6.0/14 | 2.0/4 | 1.0/0 | 2.0/2 | 0.0/2 | all |
+| Keyonte George | UTA | 32.2/33 | 18.0/14 | 3.0/4 | 5.0/2 | 0.0/2 | 0.0/0 | all |
+| Keegan Murray | SAC | 28.5/39 | 7.0/14 | 4.0/2 | 1.0/1 | 0.0/0 | 0.0/1 | MIN |
+| Jared McCain | OKC | 31.1/36 | 16.0/13 | 3.0/5 | 2.0/0 | 1.0/1 | 0.0/1 | all |
+| Immanuel Quickley | TOR | 31.5/32 | 20.0/13 | 4.0/3 | 6.0/6 | 1.0/0 | 0.0/0 | all |
+| Jamison Battle | TOR | 21.6/13 | 10.0/13 | 2.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Noah Clowney | BKN | 23.1/26 | 7.0/13 | 4.0/2 | 1.0/1 | 0.0/0 | 1.0/1 | all |
+| Meleek Thomas | CLE | 23.2/21 | 11.0/13 | 2.0/3 | 1.0/2 | 1.0/1 | 0.0/0 | all |
+| Jabari Smith Jr. | HOU | 28.1/28 | 11.0/13 | 5.0/6 | 2.0/2 | 0.0/0 | 0.0/0 | all |
+| Darryn Peterson | UTA | 28.6/28 | 14.0/13 | 3.0/6 | 3.0/5 | 1.0/1 | 0.0/0 | all |
+| VJ Edgecombe | PHI | 33.8/35 | 12.0/12 | 6.0/7 | 4.0/7 | 1.0/2 | 0.0/0 | all |
+| Ajay Mitchell | OKC | 29.9/35 | 17.0/12 | 3.0/4 | 4.0/3 | 1.0/0 | 0.0/0 | all |
+| Isaac Okoro | CHI | 28.6/27 | 8.0/12 | 3.0/4 | 2.0/3 | 1.0/1 | 0.0/0 | all |
+| Sam Merrill | CLE | 19.1/25 | 4.0/12 | 1.0/3 | 1.0/2 | 0.0/2 | 0.0/1 | all |
+| Collin Sexton | LAL | 18.3/23 | 11.0/12 | 1.0/2 | 3.0/4 | 0.0/1 | 0.0/1 | all |
+| Darius Acuff Jr. | SAC | 35.8/33 | 23.0/12 | 3.0/1 | 6.0/4 | 1.0/0 | 0.0/0 | all |
+| Keldon Johnson | SAS | 34.8/26 | 13.0/12 | 7.0/4 | 3.0/5 | 1.0/1 | 0.0/0 | MIN |
+| Isaiah Stewart | MEM | 17.6/21 | 8.0/11 | 3.0/4 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Jamal Shead | TOR | 22.5/26 | 7.0/11 | 2.0/2 | 6.0/6 | 1.0/0 | 0.0/1 | all |
+| Michael Porter Jr. | BKN | 35.5/31 | 22.0/11 | 7.0/6 | 1.0/2 | 1.0/1 | 0.0/0 | all |
+| Danny Wolf | BKN | 21.5/25 | 7.0/11 | 4.0/5 | 1.0/4 | 0.0/0 | 0.0/1 | AST |
+| Moritz Wagner | BKN | 20.6/14 | 10.0/11 | 4.0/0 | 2.0/1 | 1.0/2 | 0.0/0 | MIN,REB |
+| Jalen Smith | CHI | 24.8/25 | 12.0/11 | 8.0/6 | 2.0/4 | 0.0/0 | 0.0/0 | all |
+| Derik Queen | NOP | 23.3/21 | 14.0/11 | 8.0/9 | 2.0/2 | 1.0/1 | 1.0/1 | all |
+| Moussa Diabaté | CHA | 28.0/35 | 8.0/10 | 9.0/10 | 3.0/3 | 1.0/2 | 0.0/2 | MIN |
+| Jabari Walker | PHI | 4.0/20 | 0.0/10 | 2.0/5 | 0.0/2 | 0.0/1 | 0.0/0 | MIN,PTS,AST |
+| Egor Dëmin | BKN | 22.1/25 | 7.0/10 | 2.0/3 | 2.0/4 | 0.0/2 | 0.0/0 | all |
+| Tari Eason | HOU | 23.2/22 | 9.0/10 | 5.0/4 | 1.0/4 | 1.0/2 | 1.0/0 | AST |
+| Walker Kessler | LAL | 29.3/36 | 12.0/10 | 9.0/12 | 2.0/0 | 1.0/1 | 1.0/2 | MIN |
+| Kris Murray | MEM | 11.6/32 | 2.0/9 | 1.0/3 | 0.0/1 | 0.0/4 | 0.0/1 | MIN,PTS,STL |
+| Jayson Kent | POR | 7.6/14 | 2.0/9 | 0.0/2 | 0.0/1 | 0.0/0 | 0.0/0 | MIN,PTS |
+| Quenton Jackson | IND | 24.0/20 | 8.0/9 | 3.0/3 | 2.0/0 | 1.0/0 | 0.0/0 | all |
+| Kel'el Ware | MIL | 20.8/23 | 9.0/9 | 7.0/3 | 1.0/0 | 1.0/0 | 1.0/3 | BLK |
+| Trey Lyles | MIN | 18.3/24 | 6.0/9 | 3.0/3 | 1.0/2 | 0.0/2 | 0.0/0 | MIN,STL |
+| Jaylin Sellers | CHI | 0.0/22 | 0.0/9 | 0.0/2 | 0.0/4 | 0.0/2 | 0.0/0 | MIN,PTS,REB,AST,STL |
+| Trey Murphy III | NOP | 26.6/35 | 8.0/9 | 3.0/9 | 2.0/2 | 0.0/2 | 0.0/0 | MIN,REB |
+| Kris Dunn | LAC | 23.5/23 | 6.0/9 | 3.0/5 | 4.0/4 | 2.0/0 | 0.0/0 | all |
+| Quentin Grimes | LAL | 26.8/30 | 8.0/9 | 2.0/3 | 2.0/8 | 0.0/0 | 0.0/1 | AST |
+| Ziaire Williams | LAL | 22.0/19 | 8.0/9 | 2.0/4 | 2.0/0 | 1.0/0 | 0.0/0 | all |
+| Cameron Carr | LAL | 6.5/10 | 2.0/9 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | PTS |
+| Precious Achiuwa | SAC | 19.1/10 | 6.0/9 | 5.0/3 | 0.0/0 | 0.0/1 | 0.0/0 | all |
+| Harrison Barnes | SAS | 28.1/26 | 10.0/9 | 2.0/2 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| Jaylen Wells | MEM | 25.9/20 | 8.0/8 | 3.0/2 | 1.0/0 | 1.0/0 | 0.0/1 | MIN |
+| Zach Edey | MEM | 21.4/23 | 7.0/8 | 8.0/11 | 2.0/1 | 0.0/0 | 1.0/1 | all |
+| Peyton Watson | CLE | 24.7/29 | 8.0/8 | 4.0/10 | 2.0/3 | 0.0/0 | 0.0/6 | REB,BLK |
+| Khaman Maluach | PHX | 16.7/16 | 6.0/8 | 5.0/6 | 1.0/0 | 0.0/0 | 1.0/2 | all |
+| Max Strus | LAC | 23.3/26 | 6.0/8 | 3.0/0 | 2.0/2 | 0.0/1 | 0.0/0 | all |
+| Josh Green | UTA | 23.3/19 | 4.0/8 | 2.0/2 | 1.0/1 | 1.0/0 | 0.0/0 | all |
+| Micah Peavy | OKC | 19.9/24 | 3.0/7 | 4.0/3 | 0.0/2 | 0.0/0 | 0.0/0 | AST |
+| Brooks Barnhizer | OKC | 10.0/9 | 2.0/7 | 1.0/4 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Allen Graves | TOR | 21.5/31 | 7.0/7 | 5.0/2 | 1.0/0 | 1.0/1 | 0.0/0 | MIN |
+| Nate Ament | MIL | 20.0/25 | 7.0/7 | 3.0/4 | 0.0/1 | 0.0/0 | 0.0/1 | all |
+| Rudy Gobert | MIN | 29.7/27 | 7.0/7 | 10.0/6 | 1.0/3 | 0.0/4 | 0.0/0 | STL |
+| Patrick Williams | CHI | 22.0/18 | 7.0/7 | 3.0/5 | 1.0/2 | 0.0/1 | 0.0/0 | all |
+| Jeremiah Fears | NOP | 31.3/40 | 18.0/7 | 5.0/7 | 5.0/11 | 1.0/4 | 0.0/0 | MIN,PTS,AST,STL |
+| Herbert Jones | NOP | 25.8/21 | 6.0/7 | 2.0/3 | 2.0/4 | 1.0/3 | 0.0/0 | all |
+| Oso Ighodaro | PHX | 22.4/30 | 6.0/7 | 5.0/4 | 3.0/1 | 0.0/2 | 0.0/2 | MIN,STL |
+| Derrick Jones Jr. | LAC | 26.2/23 | 8.0/7 | 4.0/4 | 1.0/3 | 1.0/2 | 0.0/1 | all |
+| Tarris Reed Jr. | SAS | 10.7/15 | 6.0/7 | 10.0/7 | 1.0/1 | 0.0/0 | 0.0/2 | BLK |
+| Olivier-Maxence Prosper | MEM | 19.9/19 | 10.0/6 | 4.0/3 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Dominick Barlow | PHI | 3.6/16 | 0.0/6 | 1.0/2 | 0.0/0 | 0.0/1 | 0.0/2 | MIN,PTS,BLK |
+| Robert Williams III | POR | 15.7/16 | 4.0/6 | 5.0/6 | 0.0/1 | 0.0/0 | 1.0/2 | all |
+| Braden Smith | IND | 18.1/24 | 4.0/6 | 1.0/2 | 3.0/6 | 1.0/1 | 0.0/0 | all |
+| Collin Murray-Boyles | TOR | 21.5/24 | 8.0/6 | 5.0/10 | 1.0/1 | 1.0/3 | 1.0/0 | REB,STL |
+| Ryan Rollins | MIL | 22.4/22 | 8.0/6 | 4.0/1 | 3.0/3 | 1.0/0 | 0.0/1 | all |
+| Day'Ron Sharpe | BKN | 25.9/26 | 8.0/6 | 8.0/5 | 4.0/7 | 1.0/1 | 0.0/0 | all |
+| Keon Ellis | BKN | 15.2/16 | 3.0/6 | 1.0/0 | 1.0/0 | 1.0/0 | 0.0/0 | all |
+| Nic Claxton | CHI | 19.0/23 | 4.0/6 | 3.0/6 | 1.0/0 | 0.0/2 | 0.0/0 | STL |
+| Noa Essengue | CHI | 14.9/4 | 6.0/6 | 3.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Jordan Goodwin | PHX | 17.9/18 | 5.0/6 | 3.0/2 | 2.0/2 | 1.0/2 | 0.0/0 | all |
+| Fred VanVleet | HOU | 26.6/31 | 11.0/6 | 2.0/2 | 5.0/4 | 1.0/1 | 0.0/1 | MIN |
+| Kobe Sanders | LAC | 20.3/12 | 7.0/6 | 2.0/0 | 2.0/0 | 0.0/1 | 0.0/0 | MIN |
+| Isaiah Jackson | LAC | 13.0/18 | 4.0/6 | 3.0/6 | 1.0/2 | 1.0/1 | 0.0/0 | all |
+| Mo Bamba | UTA | 20.9/29 | 7.0/6 | 6.0/7 | 1.0/2 | 0.0/0 | 1.0/2 | MIN |
+| Brice Sensabaugh | UTA | 19.8/17 | 10.0/6 | 4.0/4 | 1.0/1 | 0.0/2 | 0.0/1 | STL |
+| Jordan McLaughlin | SAS | 18.8/14 | 6.0/6 | 3.0/2 | 3.0/0 | 1.0/0 | 0.0/0 | all |
+| Sion James | CHA | 30.1/28 | 6.0/5 | 3.0/4 | 4.0/4 | 1.0/2 | 0.0/0 | all |
+| Justin Edwards | PHI | 14.5/3 | 3.0/5 | 1.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Toumani Camara | POR | 30.4/29 | 10.0/5 | 3.0/5 | 1.0/3 | 1.0/0 | 0.0/0 | all |
+| Sidy Cissoko | POR | 24.2/24 | 6.0/5 | 3.0/4 | 2.0/0 | 0.0/1 | 0.0/1 | all |
+| Bennett Stirtz | OKC | 25.7/19 | 9.0/5 | 1.0/9 | 2.0/3 | 1.0/1 | 0.0/2 | REB,BLK |
+| Karlo Matković | NOP | 16.4/13 | 5.0/5 | 3.0/4 | 1.0/1 | 0.0/1 | 0.0/0 | all |
+| Reed Sheppard | HOU | 18.5/17 | 8.0/5 | 1.0/3 | 3.0/5 | 1.0/0 | 0.0/1 | all |
+| Adem Bona | PHI | 0.9/5 | 0.0/4 | 0.0/2 | 0.0/0 | 0.0/1 | 0.0/1 | MIN,PTS,REB,STL,BLK |
+| Kobe Brown | IND | 19.2/7 | 4.0/4 | 2.0/0 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Jarace Walker | IND | 15.9/14 | 5.0/4 | 3.0/8 | 1.0/3 | 0.0/0 | 0.0/1 | REB |
+| Zyon Pullin | MIN | 3.5/2 | 0.0/4 | 0.0/2 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Josh Giddey | CHI | 30.1/22 | 11.0/4 | 6.0/2 | 9.0/11 | 0.0/1 | 0.0/1 | MIN,REB |
+| Tyrese Proctor | CLE | 23.3/21 | 9.0/4 | 3.0/2 | 3.0/2 | 0.0/0 | 0.0/0 | all |
+| Mario Hezonja | CLE | 21.5/12 | 9.0/4 | 6.0/5 | 2.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Yves Missi | NOP | 22.0/22 | 5.0/4 | 9.0/8 | 1.0/0 | 0.0/0 | 0.0/2 | all |
+| Luke Kennard | PHX | 16.2/14 | 7.0/4 | 1.0/1 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| Marcus Smart | HOU | 18.0/25 | 5.0/4 | 2.0/3 | 1.0/3 | 1.0/1 | 0.0/0 | MIN |
+| Steven Adams | HOU | 12.5/16 | 2.0/4 | 4.0/6 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Svi Mykhailiuk | UTA | 24.8/25 | 7.0/4 | 2.0/3 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| Isaiah Collier | UTA | 18.8/18 | 7.0/4 | 3.0/2 | 4.0/1 | 0.0/0 | 0.0/0 | all |
+| Hannes Steinbach | CHA | 13.4/4 | 2.0/3 | 3.0/1 | 0.0/0 | 0.0/1 | 0.0/0 | all |
+| Liam McNeeley | CHA | 9.7/9 | 4.0/3 | 1.0/2 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Javon Small | MEM | 21.8/19 | 7.0/3 | 3.0/3 | 4.0/5 | 0.0/1 | 0.0/0 | all |
+| Taylor Hendricks | MEM | 19.8/24 | 9.0/3 | 5.0/4 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Anfernee Simons | PHI | 24.4/18 | 9.0/3 | 1.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Jaime Jaquez Jr. | MIL | 25.6/25 | 11.0/3 | 4.0/4 | 2.0/2 | 0.0/0 | 0.0/0 | PTS |
+| Ryan Dunn | PHX | 19.0/9 | 4.0/3 | 4.0/2 | 1.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Brook Lopez | LAC | 24.7/21 | 12.0/3 | 5.0/4 | 2.0/1 | 0.0/0 | 0.0/0 | PTS |
+| Leaky Black | SAC | 16.3/13 | 3.0/3 | 3.0/3 | 1.0/3 | 1.0/1 | 0.0/0 | all |
+| Ja'Kobi Gillespie | SAS | 0.0/15 | 0.0/3 | 0.0/2 | 0.0/4 | 0.0/1 | 0.0/0 | MIN,PTS,REB,AST,STL |
+| Dean Wade | PHI | 25.6/28 | 3.0/2 | 4.0/2 | 1.0/2 | 1.0/0 | 0.0/0 | all |
+| Kentavious Caldwell-Pope | PHI | 26.2/17 | 6.0/2 | 3.0/3 | 2.0/1 | 1.0/0 | 0.0/1 | MIN |
+| Labaron Philon Jr. | PHI | 2.3/3 | 0.0/2 | 0.0/1 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Yang Hansen | POR | 8.8/3 | 2.0/2 | 2.0/0 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| John Tonje | POR | 4.6/3 | 0.0/2 | 0.0/0 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Isaiah Evans | MIN | 3.8/2 | 0.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Grant Nelson | BKN | 0.0/8 | 0.0/2 | 0.0/1 | 0.0/2 | 0.0/0 | 0.0/1 | MIN,PTS,REB,AST,BLK |
+| Norchad Omier | CLE | 1.9/8 | 0.0/2 | 0.0/4 | 0.0/2 | 0.0/0 | 0.0/0 | MIN,AST |
+| Bryce McGowens | NOP | 10.9/6 | 2.0/2 | 0.0/1 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Bogdan Bogdanović | HOU | 11.7/9 | 6.0/2 | 1.0/1 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| Keaton Wagler | LAC | 20.4/17 | 10.0/2 | 3.0/1 | 3.0/2 | 1.0/1 | 0.0/0 | PTS |
+| Yanic Konan Niederhäuser | LAC | 9.4/8 | 2.0/2 | 2.0/1 | 0.0/1 | 0.0/0 | 0.0/1 | all |
+| Sandro Mamukelashvili | LAL | 21.5/13 | 9.0/2 | 4.0/4 | 2.0/2 | 0.0/2 | 0.0/0 | MIN |
+| David Jones Garcia | SAS | 6.1/2 | 3.0/2 | 1.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Jarred Vanderbilt | LAL | 11.5/12 | 2.0/1 | 3.0/2 | 1.0/0 | 0.0/1 | 0.0/0 | all |
+| Daeqwon Plowden | SAC | 15.1/1 | 3.0/1 | 1.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Royce O'Neale | CHA | 22.2/13 | 6.0/0 | 3.0/1 | 1.0/1 | 0.0/0 | 0.0/0 | MIN |
+| Ryan Kalkbrenner | CHA | 20.4/8 | 5.0/0 | 6.0/2 | 2.0/0 | 0.0/0 | 1.0/0 | MIN,PTS |
+| Tidjane Salaün | CHA | 15.5/17 | 6.0/0 | 3.0/5 | 0.0/1 | 0.0/2 | 0.0/1 | all |
+| Quinten Post | MEM | 10.5/3 | 4.0/0 | 0.0/0 | 0.0/0 | 0.0/1 | 0.0/0 | all |
+| Branden Carlson | POR | 8.8/6 | 2.0/0 | 2.0/3 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Micah Potter | POR | 6.4/3 | 2.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Larry Nance Jr. | IND | 14.8/4 | 4.0/0 | 2.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Nique Clifford | OKC | 20.9/6 | 5.0/0 | 3.0/0 | 1.0/0 | 1.0/0 | 0.0/0 | all |
+| Josh Dix | OKC | 18.9/16 | 2.0/0 | 1.0/1 | 1.0/1 | 0.0/1 | 0.0/0 | all |
+| Alijah Martin | TOR | 16.4/8 | 6.0/0 | 2.0/2 | 1.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Trayce Jackson-Davis | TOR | 10.7/5 | 3.0/0 | 4.0/2 | 0.0/0 | 1.0/1 | 0.0/0 | all |
+| Gary Trent Jr. | MIL | 18.3/5 | 5.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Caris LeVert | MIL | 6.0/8 | 0.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Kasparas Jakučionis | MIL | 5.2/7 | 0.0/0 | 0.0/0 | 1.0/3 | 0.0/0 | 0.0/0 | AST |
+| Joan Beringer | MIN | 16.3/19 | 6.0/0 | 5.0/4 | 0.0/0 | 0.0/4 | 1.0/4 | PTS,STL,BLK |
+| Cody Williams | MIN | 5.1/2 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Johni Broome | MIN | 0.0/2 | 0.0/0 | 0.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | MIN,REB |
+| Terance Mann | BKN | 20.7/3 | 4.0/0 | 2.0/0 | 2.0/0 | 0.0/0 | 0.0/0 | all |
+| Josh Minott | BKN | 6.7/2 | 2.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Jaylon Tyson | CLE | 23.5/12 | 8.0/0 | 4.0/2 | 2.0/0 | 0.0/0 | 0.0/0 | all |
+| Thomas Bryant | CLE | 15.3/8 | 7.0/0 | 3.0/2 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Josh Okogie | UTA | 19.5/9 | 4.0/0 | 3.0/0 | 1.0/0 | 1.0/1 | 0.0/0 | MIN,REB |
+| Jonas Aidoo | UTA | 0.0/1 | 0.0/0 | 0.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Kobe Bufkin | UTA | 0.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Harrison Ingram | UTA | 0.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Emanuel Sharp | SAC | 15.7/13 | 4.0/0 | 1.0/1 | 0.0/2 | 1.0/0 | 0.0/0 | all |
+| Dylan Cardwell | SAC | 11.7/11 | 5.0/0 | 6.0/7 | 1.0/0 | 0.0/0 | 0.0/1 | all |
+| Alex Karaban | SAC | 8.4/1 | 0.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Carter Bryant | SAS | 19.7/12 | 8.0/0 | 1.0/3 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| Maliq Brown | SAS | 0.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Gabe Vincent | SAC | 0.0/3 | 0.0/0 | —/— | —/— | —/— | —/— | MIN |
+
+## 2026-11-24
+
+| Metric | Value |
+| --- | ---: |
+| Games graded | 3 |
+| Winner accuracy | 66.7% |
+| Spread MAE | 14.33 |
+| Total MAE | 21.33 |
+| MIN MAE | 4.77 |
+| PTS MAE | 4.81 |
+| REB MAE | 1.83 |
+| AST MAE | 1.26 |
+| 10–90 coverage | 85.5% |
+| Top picks hit rate | 25.0% (2/8) |
+| Top picks avg claimed confidence | 67.9% |
+| Double-double hit rate | 37.5% (3/8) |
+| Double-double avg claimed P(DD) | 31.1% |
+
+### Games
+
+| Matchup | Pred winner | Actual | Hit | Pred score | Actual score | Pred margin | Act margin | Pred total | Act total |
+| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| DET@ORL | DET (55%) | DET | Y | DET 109 – ORL 106 | DET 104 – ORL 86 | -3.0 | -18.0 | 216.0 | 190.0 |
+| BOS@WAS | BOS (75%) | BOS | Y | BOS 118 – WAS 103 | BOS 131 – WAS 116 | -15.0 | -15.0 | 222.0 | 247.0 |
+| DAL@DEN | DEN (64%) | DAL | N | DAL 113 – DEN 121 | DAL 120 – DEN 101 | +9.0 | -19.0 | 234.0 | 221.0 |
+
+### Top confident picks
+
+| Player | Matchup | Stat | Range | Actual | Hit |
+| --- | --- | --- | --- | ---: | --- |
+| Daniss Jenkins | DET vs ORL | AST | 2-6 | 10 | N |
+| Jamal Murray | DEN vs DAL | REB | 3-7 | 2 | N |
+| Kyrie Irving | DAL vs DEN | AST | 2-6 | 6 | Y |
+| Cade Cunningham | DET vs ORL | REB | 3-7 | 0 | N |
+| Anthony Black | ORL vs DET | AST | 3-7 | 2 | N |
+| Jamal Murray | DEN vs DAL | AST | 4-8 | 3 | N |
+| Paul George | BOS vs WAS | REB | 3-7 | 4 | Y |
+| Jayson Tatum | BOS vs WAS | AST | 3-7 | 8 | N |
+
+### Double-doubles
+
+| Player | Matchup | Pair | Claimed | Hit |
+| --- | --- | --- | ---: | --- |
+| Nikola Jokić | DEN vs DAL | PTS+REB | 67.7% | Y |
+| Cade Cunningham | DET vs ORL | PTS+AST | 39.4% | N |
+| Anthony Davis | WAS vs BOS | PTS+REB | 32.0% | Y |
+| Franz Wagner | ORL vs DET | PTS+AST | 29.6% | N |
+| Ausar Thompson | DET vs ORL | PTS+REB | 27.6% | N |
+| Jayson Tatum | BOS vs WAS | PTS+REB | 21.1% | N |
+| Cooper Flagg | DAL vs DEN | PTS+AST | 15.7% | Y |
+| Wendell Carter Jr. | ORL vs DET | PTS+REB | 15.6% | N |
+
+### Player grades (MIN / PTS / REB / AST / STL / BLK)
+
+| Player | Team | MIN pred/act | PTS | REB | AST | STL | BLK | in 10–90 (any miss listed) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Jayson Tatum | BOS | 35.0/37 | 24.0/41 | 6.0/6 | 5.0/8 | 1.0/1 | 0.0/2 | BLK |
+| Anthony Davis | WAS | 28.6/37 | 17.0/33 | 8.0/13 | 1.0/1 | 1.0/2 | 0.0/1 | MIN |
+| Paul George | BOS | 26.6/33 | 16.0/28 | 5.0/4 | 3.0/9 | 1.0/1 | 0.0/0 | AST |
+| Kyshawn George | WAS | 32.6/38 | 13.0/24 | 4.0/9 | 3.0/3 | 0.0/1 | 0.0/0 | MIN,REB |
+| Cooper Flagg | DAL | 32.5/31 | 23.0/24 | 5.0/6 | 5.0/12 | 1.0/0 | 0.0/0 | AST |
+| Desmond Bane | ORL | 30.0/34 | 14.0/21 | 3.0/1 | 3.0/5 | 1.0/1 | 0.0/0 | all |
+| Isaiah Joe | DET | 13.5/30 | 3.0/21 | 1.0/4 | 0.0/0 | 0.0/1 | 0.0/0 | MIN,PTS,REB |
+| Neemias Queta | BOS | 22.6/25 | 9.0/21 | 8.0/5 | 2.0/2 | 0.0/1 | 1.0/2 | PTS |
+| Franz Wagner | ORL | 34.7/38 | 23.0/20 | 6.0/9 | 7.0/6 | 1.0/0 | 0.0/1 | all |
+| AJ Dybantsa | WAS | 31.6/41 | 12.0/20 | 6.0/11 | 2.0/7 | 1.0/0 | 0.0/0 | MIN,REB,AST |
+| Jamal Murray | DEN | 38.0/36 | 28.0/20 | 5.0/2 | 6.0/3 | 1.0/0 | 0.0/2 | all |
+| Nikola Jokić | DEN | 37.7/32 | 27.0/18 | 10.0/11 | 8.0/5 | 1.0/1 | 0.0/0 | MIN |
+| Trae Young | WAS | 28.1/35 | 11.0/17 | 2.0/0 | 6.0/12 | 1.0/2 | 0.0/0 | MIN,AST |
+| Cameron Johnson | DEN | 29.1/34 | 11.0/17 | 3.0/5 | 2.0/3 | 1.0/0 | 0.0/0 | MIN |
+| Tristan da Silva | ORL | 23.7/33 | 8.0/16 | 2.0/3 | 1.0/1 | 0.0/0 | 0.0/0 | MIN |
+| Daniss Jenkins | DET | 32.2/35 | 13.0/15 | 3.0/4 | 4.0/10 | 1.0/2 | 0.0/0 | AST |
+| Christian Braun | DEN | 32.4/29 | 11.0/15 | 4.0/2 | 2.0/4 | 1.0/1 | 0.0/1 | all |
+| Payton Pritchard | BOS | 24.9/28 | 10.0/14 | 2.0/4 | 3.0/2 | 0.0/1 | 0.0/0 | all |
+| P.J. Washington | DAL | 20.4/25 | 3.0/14 | 2.0/6 | 0.0/0 | 0.0/2 | 0.0/1 | STL |
+| Naji Marshall | DAL | 24.0/22 | 10.0/14 | 2.0/1 | 4.0/2 | 1.0/1 | 0.0/0 | all |
+| Kevin Huerter | DET | 27.4/32 | 9.0/13 | 2.0/6 | 3.0/5 | 1.0/1 | 0.0/0 | REB |
+| Ronald Holland II | DET | 14.5/17 | 3.0/13 | 3.0/3 | 1.0/1 | 0.0/1 | 0.0/0 | PTS |
+| Daniel Gafford | DAL | 24.6/27 | 8.0/13 | 5.0/6 | 2.0/3 | 1.0/1 | 1.0/2 | all |
+| Caleb Martin | DAL | 23.4/30 | 5.0/13 | 3.0/4 | 3.0/4 | 1.0/5 | 0.0/2 | STL,BLK |
+| John Collins | DET | 23.4/26 | 9.0/12 | 6.0/4 | 0.0/0 | 0.0/0 | 1.0/2 | all |
+| Zaccharie Risacher | DAL | 24.5/21 | 7.0/12 | 4.0/6 | 1.0/1 | 1.0/1 | 0.0/1 | all |
+| Kyrie Irving | DAL | 30.2/34 | 22.0/11 | 3.0/5 | 4.0/6 | 1.0/1 | 0.0/1 | all |
+| Bilal Coulibaly | WAS | 21.5/22 | 5.0/10 | 4.0/3 | 1.0/1 | 1.0/0 | 1.0/0 | all |
+| Wendell Carter Jr. | ORL | 27.8/38 | 9.0/9 | 7.0/13 | 3.0/2 | 0.0/3 | 0.0/0 | MIN,REB,STL |
+| Jevon Carter | ORL | 13.7/19 | 3.0/9 | 2.0/0 | 3.0/0 | 0.0/2 | 0.0/1 | AST,STL |
+| Paul Reed | DET | 25.8/22 | 10.0/9 | 7.0/6 | 2.0/1 | 1.0/2 | 0.0/0 | all |
+| DeMar DeRozan | DEN | 20.4/17 | 8.0/9 | 1.0/5 | 2.0/1 | 0.0/1 | 0.0/0 | REB |
+| Marvin Bagley III | DEN | 12.8/12 | 6.0/9 | 6.0/3 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Morez Johnson Jr. | DAL | 18.7/19 | 6.0/9 | 4.0/10 | 1.0/1 | 0.0/1 | 0.0/0 | REB |
+| Baylor Scheierman | BOS | 16.4/19 | 4.0/8 | 3.0/4 | 1.0/1 | 1.0/0 | 0.0/0 | all |
+| Elijah Harkless | DET | 12.1/14 | 2.0/7 | 0.0/1 | 0.0/2 | 0.0/0 | 0.0/0 | all |
+| Alex Sarr | WAS | 22.5/24 | 8.0/7 | 6.0/2 | 1.0/0 | 1.0/0 | 1.0/1 | REB |
+| Luka Garza | BOS | 14.3/18 | 6.0/7 | 4.0/4 | 2.0/0 | 0.0/1 | 0.0/0 | all |
+| Spencer Jones | DEN | 17.6/22 | 2.0/7 | 2.0/3 | 0.0/1 | 0.0/1 | 0.0/0 | all |
+| Ausar Thompson | DET | 30.5/31 | 10.0/6 | 9.0/10 | 5.0/7 | 1.0/1 | 0.0/4 | BLK |
+| Javonte Green | DET | 19.8/27 | 6.0/6 | 2.0/2 | 0.0/1 | 1.0/4 | 0.0/0 | MIN,STL |
+| Derrick White | BOS | 27.0/30 | 9.0/6 | 2.0/7 | 5.0/5 | 1.0/1 | 0.0/0 | REB |
+| Anthony Black | ORL | 31.7/28 | 13.0/5 | 4.0/4 | 5.0/2 | 1.0/0 | 0.0/1 | all |
+| Will Riley | WAS | 8.0/5 | 3.0/5 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Walter Clayton Jr. | DAL | 22.3/14 | 8.0/5 | 3.0/2 | 4.0/2 | 0.0/1 | 0.0/0 | MIN |
+| Jalen Suggs | ORL | 23.3/33 | 7.0/4 | 3.0/3 | 3.0/5 | 1.0/2 | 0.0/0 | MIN |
+| Sam Hauser | BOS | 20.4/22 | 8.0/4 | 3.0/3 | 1.0/1 | 0.0/1 | 0.0/1 | all |
+| Santi Aldama | DAL | 15.0/10 | 5.0/3 | 3.0/1 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Goga Bitadze | ORL | 13.7/13 | 4.0/2 | 4.0/8 | 1.0/1 | 0.0/0 | 0.0/1 | all |
+| Chaz Lanier | DET | 6.8/7 | 2.0/2 | 0.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | REB |
+| Ron Harper Jr. | BOS | 7.4/8 | 2.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Tyus Jones | DEN | 4.8/12 | 0.0/2 | 0.0/2 | 1.0/1 | 0.0/0 | 0.0/1 | MIN,REB |
+| Alpha Diallo | DEN | 0.0/3 | 0.0/2 | 0.0/1 | 0.0/1 | 0.0/0 | 0.0/0 | MIN,PTS,REB,AST |
+| Max Christie | DAL | 15.3/4 | 3.0/2 | 2.0/1 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Aaron Gordon | DEN | 28.9/24 | 11.0/1 | 4.0/3 | 2.0/3 | 1.0/0 | 0.0/1 | MIN,PTS |
+| Zeke Nnaji | DEN | 0.0/3 | 0.0/1 | 0.0/1 | 0.0/0 | 0.0/1 | 0.0/0 | MIN,PTS,REB,STL |
+| Jamal Cain | ORL | 18.2/1 | 5.0/0 | 3.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Jase Richardson | ORL | 15.8/1 | 3.0/0 | 1.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Alex Morales | ORL | 10.4/1 | 2.0/0 | 2.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Tre Johnson | WAS | 19.2/8 | 7.0/0 | 2.0/1 | 1.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Bub Carrington | WAS | 18.3/7 | 4.0/0 | 1.0/2 | 2.0/0 | 0.0/0 | 0.0/1 | MIN |
+| Khris Middleton | WAS | 15.0/18 | 3.0/0 | 1.0/5 | 1.0/0 | 0.0/0 | 0.0/0 | REB |
+| Deandre Ayton | WAS | 11.1/5 | 4.0/0 | 3.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Hugo González | BOS | 15.1/9 | 4.0/0 | 2.0/5 | 0.0/0 | 0.0/0 | 0.0/1 | MIN |
+| Jordan Walsh | BOS | 11.9/5 | 3.0/0 | 2.0/2 | 0.0/1 | 0.0/0 | 0.0/0 | MIN |
+| Chris Cenac Jr. | BOS | 6.1/6 | 2.0/0 | 1.0/2 | 0.0/1 | 0.0/1 | 0.0/0 | AST |
+| Trevon Brazile | DEN | 17.1/12 | 5.0/0 | 4.0/3 | 0.0/0 | 0.0/0 | 0.0/1 | all |
+| DaRon Holmes II | DEN | 0.0/3 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/1 | 0.0/0 | MIN,STL |
+| Moussa Cissé | DAL | 0.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | MIN |
+
+## 2026-11-25
+
+| Metric | Value |
+| --- | ---: |
+| Games graded | 9 |
+| Winner accuracy | 77.8% |
+| Spread MAE | 7.11 |
+| Total MAE | 13.89 |
+| MIN MAE | 4.55 |
+| PTS MAE | 4.30 |
+| REB MAE | 2.06 |
+| AST MAE | 1.15 |
+| 10–90 coverage | 88.8% |
+| Top picks hit rate | 75.0% (6/8) |
+| Top picks avg claimed confidence | 73.8% |
+| Double-double hit rate | 62.5% (5/8) |
+| Double-double avg claimed P(DD) | 46.0% |
+
+### Games
+
+| Matchup | Pred winner | Actual | Hit | Pred score | Actual score | Pred margin | Act margin | Pred total | Act total |
+| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| MIA@PHI | PHI (55%) | PHI | Y | MIA 118 – PHI 122 | MIA 104 – PHI 111 | +4.0 | +7.0 | 239.0 | 215.0 |
+| CHI@CHA | CHA (53%) | CHI | N | CHI 109 – CHA 110 | CHI 107 – CHA 105 | +2.0 | -2.0 | 219.0 | 212.0 |
+| CLE@NYK | NYK (55%) | NYK | Y | CLE 112 – NYK 114 | CLE 102 – NYK 121 | +3.0 | +19.0 | 226.0 | 223.0 |
+| MIN@OKC | OKC (63%) | MIN | N | MIN 109 – OKC 115 | MIN 113 – OKC 106 | +8.0 | -7.0 | 224.0 | 219.0 |
+| LAC@MEM | MEM (66%) | MEM | Y | LAC 114 – MEM 122 | LAC 97 – MEM 115 | +9.0 | +18.0 | 236.0 | 212.0 |
+| BKN@MIL | BKN (54%) | BKN | Y | BKN 116 – MIL 114 | BKN 104 – MIL 97 | -3.0 | -7.0 | 230.0 | 201.0 |
+| PHX@HOU | HOU (72%) | HOU | Y | PHX 110 – HOU 121 | PHX 104 – HOU 116 | +12.0 | +12.0 | 231.0 | 220.0 |
+| SAC@GSW | GSW (61%) | GSW | Y | SAC 108 – GSW 114 | SAC 110 – GSW 129 | +7.0 | +19.0 | 222.0 | 239.0 |
+| SAS@POR | POR (55%) | POR | Y | SAS 115 – POR 117 | SAS 111 – POR 116 | +4.0 | +5.0 | 232.0 | 227.0 |
+
+### Top confident picks
+
+| Player | Matchup | Stat | Range | Actual | Hit |
+| --- | --- | --- | --- | ---: | --- |
+| Jrue Holiday | POR vs SAS | AST | 2-6 | 7 | N |
+| Brandin Podziemski | GSW vs SAC | AST | 2-6 | 6 | Y |
+| Jaden McDaniels | MIN vs OKC | AST | 2-6 | 5 | Y |
+| Shai Gilgeous-Alexander | OKC vs MIN | AST | 2-6 | 5 | Y |
+| Donovan Mitchell | CLE vs NYK | AST | 2-6 | 4 | Y |
+| Isaiah Hartenstein | OKC vs MIN | AST | 2-6 | 6 | Y |
+| Giannis Antetokounmpo | MIA vs PHI | AST | 2-6 | 4 | Y |
+| Ty Jerome | MEM vs LAC | AST | 2-6 | 7 | N |
+
+### Double-doubles
+
+| Player | Matchup | Pair | Claimed | Hit |
+| --- | --- | --- | ---: | --- |
+| Karl-Anthony Towns | NYK vs CLE | PTS+REB | 80.2% | Y |
+| Giannis Antetokounmpo | MIA vs PHI | PTS+REB | 61.0% | Y |
+| Domantas Sabonis | SAC vs GSW | PTS+REB | 50.1% | Y |
+| Naz Reid | CHA vs CHI | PTS+REB | 48.9% | N |
+| Donovan Clingan | POR vs SAS | PTS+REB | 35.3% | N |
+| Alperen Sengun | HOU vs PHX | PTS+REB | 34.6% | Y |
+| Josh Giddey | CHI vs CHA | PTS+AST | 30.8% | Y |
+| Isaiah Hartenstein | OKC vs MIN | PTS+REB | 27.0% | N |
+
+### Player grades (MIN / PTS / REB / AST / STL / BLK)
+
+| Player | Team | MIN pred/act | PTS | REB | AST | STL | BLK | in 10–90 (any miss listed) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Victor Wembanyama | SAS | 24.9/35 | 18.0/44 | 7.0/16 | 1.0/3 | 0.0/1 | 0.0/2 | all |
+| Brandon Miller | CHA | 30.2/34 | 20.0/35 | 4.0/3 | 3.0/1 | 1.0/3 | 0.0/0 | STL |
+| Deni Avdija | POR | 31.3/36 | 22.0/33 | 5.0/12 | 6.0/7 | 1.0/2 | 0.0/0 | REB |
+| Giannis Antetokounmpo | MIA | 28.3/36 | 24.0/32 | 11.0/14 | 4.0/4 | 1.0/2 | 0.0/1 | MIN |
+| Shai Gilgeous-Alexander | OKC | 37.7/37 | 35.0/32 | 3.0/3 | 4.0/5 | 1.0/0 | 0.0/2 | all |
+| Jaden McDaniels | MIN | 34.4/37 | 15.0/32 | 6.0/10 | 4.0/5 | 1.0/1 | 0.0/1 | PTS |
+| Tyrese Maxey | PHI | 36.1/37 | 28.0/30 | 3.0/4 | 6.0/6 | 1.0/1 | 0.0/0 | all |
+| Donovan Mitchell | CLE | 32.0/34 | 23.0/30 | 4.0/4 | 4.0/4 | 1.0/4 | 0.0/2 | STL,BLK |
+| Damian Lillard | POR | 29.5/34 | 20.0/29 | 2.0/3 | 3.0/7 | 0.0/2 | 0.0/0 | AST |
+| James Harden | CLE | 33.9/36 | 16.0/28 | 4.0/1 | 5.0/5 | 1.0/0 | 0.0/1 | all |
+| Tyler Herro | MIL | 31.4/37 | 24.0/28 | 4.0/2 | 4.0/5 | 1.0/3 | 0.0/0 | STL |
+| Julius Randle | BKN | 34.3/39 | 22.0/28 | 6.0/9 | 4.0/3 | 1.0/0 | 0.0/0 | MIN |
+| Domantas Sabonis | SAC | 30.1/37 | 10.0/27 | 13.0/10 | 5.0/6 | 0.0/1 | 0.0/0 | MIN,PTS |
+| LeBron James | PHI | 29.4/35 | 16.0/25 | 6.0/10 | 6.0/12 | 1.0/1 | 0.0/0 | MIN,AST |
+| Ajay Mitchell | OKC | 29.8/31 | 17.0/25 | 3.0/3 | 3.0/3 | 1.0/1 | 0.0/0 | all |
+| Devin Booker | PHX | 36.3/36 | 25.0/25 | 2.0/0 | 5.0/5 | 1.0/1 | 0.0/0 | all |
+| Matas Buzelis | CHI | 28.8/34 | 17.0/24 | 5.0/5 | 2.0/0 | 0.0/0 | 0.0/0 | all |
+| De'Anthony Melton | GSW | 24.4/27 | 9.0/24 | 4.0/4 | 3.0/7 | 1.0/1 | 0.0/1 | PTS,AST |
+| Alperen Sengun | HOU | 28.5/32 | 18.0/23 | 8.0/11 | 6.0/11 | 1.0/0 | 0.0/0 | AST |
+| Gui Santos | GSW | 19.7/24 | 7.0/22 | 4.0/3 | 2.0/1 | 0.0/2 | 0.0/0 | PTS,STL |
+| Darius Acuff Jr. | SAC | 36.2/37 | 26.0/22 | 3.0/4 | 6.0/9 | 1.0/0 | 0.0/0 | all |
+| Jose Alvarado | NYK | 15.3/19 | 5.0/21 | 1.0/1 | 2.0/3 | 0.0/2 | 0.0/0 | PTS |
+| Jaime Jaquez Jr. | MIL | 24.9/34 | 11.0/21 | 4.0/5 | 2.0/4 | 0.0/2 | 0.0/0 | MIN |
+| Davion Mitchell | MIA | 33.8/40 | 14.0/20 | 2.0/4 | 8.0/10 | 1.0/0 | 0.0/0 | MIN |
+| Kevin Durant | HOU | 29.2/33 | 18.0/20 | 4.0/10 | 3.0/2 | 0.0/1 | 0.0/0 | REB |
+| Stephon Castle | SAS | 34.9/34 | 21.0/20 | 5.0/6 | 7.0/9 | 1.0/0 | 0.0/0 | all |
+| Jalen Brunson | NYK | 34.7/36 | 20.0/19 | 1.0/3 | 4.0/5 | 0.0/0 | 0.0/0 | all |
+| Mikal Bridges | NYK | 29.3/37 | 8.0/19 | 3.0/8 | 3.0/2 | 1.0/0 | 0.0/1 | MIN,PTS,REB |
+| LaMelo Ball | MIN | 29.0/29 | 18.0/19 | 4.0/7 | 5.0/8 | 1.0/1 | 0.0/0 | all |
+| Jaylen Wells | MEM | 24.2/27 | 8.0/19 | 2.0/6 | 1.0/1 | 0.0/1 | 0.0/0 | PTS,REB |
+| VJ Edgecombe | PHI | 32.5/36 | 12.0/18 | 6.0/6 | 5.0/5 | 1.0/2 | 0.0/0 | all |
+| Naz Reid | CHA | 38.3/35 | 24.0/18 | 10.0/8 | 3.0/2 | 1.0/0 | 0.0/2 | BLK |
+| Brandon Ingram | LAC | 18.2/26 | 7.0/18 | 2.0/5 | 1.0/4 | 0.0/0 | 0.0/0 | all |
+| Amen Thompson | HOU | 26.6/36 | 11.0/18 | 5.0/10 | 3.0/4 | 1.0/0 | 0.0/2 | MIN,REB,BLK |
+| Keegan Murray | SAC | 29.1/42 | 8.0/18 | 3.0/4 | 1.0/2 | 0.0/1 | 0.0/0 | MIN |
+| Devin Vassell | SAS | 29.7/38 | 9.0/18 | 3.0/3 | 2.0/1 | 1.0/2 | 0.0/1 | MIN |
+| Bam Adebayo | MIA | 29.4/35 | 15.0/17 | 7.0/11 | 3.0/3 | 1.0/1 | 0.0/0 | all |
+| Ty Jerome | MEM | 28.6/25 | 24.0/17 | 3.0/5 | 4.0/7 | 1.0/4 | 0.0/1 | STL |
+| Noah Clowney | BKN | 22.6/27 | 7.0/17 | 4.0/5 | 1.0/1 | 0.0/1 | 0.0/0 | PTS |
+| Ayo Dosunmu | MIN | 31.1/35 | 14.0/16 | 3.0/3 | 3.0/4 | 1.0/1 | 0.0/0 | all |
+| Cam Spencer | MEM | 24.6/24 | 11.0/16 | 3.0/0 | 6.0/4 | 1.0/0 | 0.0/0 | REB |
+| Jalen Green | PHX | 27.7/35 | 13.0/16 | 3.0/4 | 3.0/5 | 1.0/1 | 0.0/1 | MIN |
+| Sidy Cissoko | POR | 24.0/30 | 6.0/16 | 3.0/4 | 2.0/2 | 0.0/2 | 0.0/1 | PTS |
+| Christian Anderson | CHA | 20.7/28 | 8.0/15 | 2.0/1 | 3.0/4 | 0.0/1 | 0.0/0 | MIN |
+| Josh Hart | NYK | 32.4/36 | 6.0/15 | 6.0/7 | 5.0/11 | 1.0/3 | 0.0/1 | AST |
+| Egor Dëmin | BKN | 23.5/25 | 10.0/15 | 2.0/3 | 3.0/4 | 1.0/1 | 0.0/1 | all |
+| Yaxel Lendeborg | GSW | 25.9/31 | 12.0/15 | 4.0/8 | 2.0/2 | 0.0/3 | 0.0/1 | STL |
+| De'Andre Hunter | SAC | 32.4/39 | 11.0/15 | 4.0/7 | 2.0/3 | 0.0/1 | 0.0/0 | MIN |
+| Moussa Diabaté | CHA | 29.6/38 | 6.0/14 | 9.0/14 | 2.0/2 | 1.0/1 | 0.0/0 | MIN |
+| Cedric Coward | MEM | 28.3/26 | 14.0/14 | 8.0/10 | 3.0/1 | 1.0/1 | 0.0/1 | all |
+| Rui Hachimura | LAC | 25.8/37 | 11.0/14 | 5.0/12 | 1.0/5 | 1.0/0 | 0.0/0 | MIN,REB,AST |
+| Brandon Williams | GSW | 10.0/13 | 4.0/14 | 0.0/2 | 0.0/3 | 0.0/0 | 0.0/1 | all |
+| Kenrich Williams | OKC | 25.5/25 | 7.0/13 | 5.0/5 | 2.0/1 | 1.0/3 | 0.0/0 | STL |
+| Kyle Kuzma | MIL | 27.9/31 | 12.0/13 | 5.0/3 | 2.0/2 | 1.0/0 | 0.0/0 | all |
+| Kel'el Ware | MIL | 20.5/22 | 9.0/13 | 7.0/14 | 1.0/2 | 0.0/0 | 1.0/2 | REB |
+| Jabari Smith Jr. | HOU | 27.7/32 | 11.0/13 | 5.0/4 | 2.0/1 | 0.0/1 | 0.0/2 | BLK |
+| Fred VanVleet | HOU | 26.9/34 | 11.0/13 | 2.0/3 | 4.0/6 | 1.0/1 | 0.0/1 | MIN |
+| Oso Ighodaro | PHX | 24.6/20 | 7.0/13 | 7.0/2 | 3.0/2 | 1.0/1 | 0.0/1 | REB |
+| Brandin Podziemski | GSW | 33.0/32 | 17.0/13 | 5.0/2 | 4.0/6 | 1.0/1 | 0.0/1 | all |
+| Josh Giddey | CHI | 28.3/34 | 9.0/12 | 6.0/11 | 9.0/7 | 0.0/0 | 0.0/0 | all |
+| Karl-Anthony Towns | NYK | 36.4/33 | 26.0/12 | 14.0/10 | 4.0/7 | 1.0/1 | 0.0/3 | BLK |
+| Darius Garland | LAC | 29.5/29 | 19.0/12 | 1.0/3 | 6.0/4 | 0.0/0 | 0.0/0 | all |
+| Kris Dunn | LAC | 22.0/22 | 6.0/12 | 3.0/6 | 4.0/4 | 1.0/0 | 0.0/1 | all |
+| Keaton Wagler | LAC | 18.3/21 | 8.0/12 | 3.0/2 | 3.0/0 | 1.0/0 | 0.0/0 | AST |
+| Michael Porter Jr. | BKN | 31.3/34 | 19.0/12 | 7.0/11 | 1.0/4 | 1.0/1 | 0.0/0 | AST |
+| Dillon Brooks | PHX | 27.9/31 | 12.0/12 | 3.0/6 | 2.0/4 | 0.0/1 | 0.0/0 | all |
+| Khaman Maluach | PHX | 17.7/25 | 7.0/12 | 6.0/6 | 1.0/0 | 0.0/1 | 1.0/1 | MIN |
+| Coby White | CHA | 23.4/25 | 15.0/11 | 3.0/5 | 6.0/6 | 0.0/1 | 0.0/1 | all |
+| Patrick Williams | CHI | 22.4/15 | 6.0/11 | 3.0/1 | 1.0/0 | 1.0/0 | 0.0/1 | MIN |
+| Landry Shamet | NYK | 31.7/30 | 12.0/11 | 1.0/2 | 2.0/0 | 0.0/0 | 0.0/0 | all |
+| Alex Caruso | OKC | 17.6/26 | 5.0/11 | 3.0/2 | 2.0/2 | 1.0/2 | 0.0/4 | MIN,BLK |
+| Day'Ron Sharpe | BKN | 24.6/31 | 8.0/11 | 7.0/14 | 4.0/5 | 1.0/4 | 0.0/2 | MIN,REB,STL |
+| Jordan Goodwin | PHX | 18.6/17 | 6.0/11 | 4.0/5 | 2.0/0 | 1.0/0 | 0.0/0 | all |
+| Georges Niang | GSW | 16.7/19 | 7.0/11 | 3.0/3 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| Precious Achiuwa | SAC | 20.8/17 | 7.0/11 | 5.0/4 | 1.0/2 | 1.0/1 | 0.0/0 | all |
+| Jrue Holiday | POR | 27.3/32 | 11.0/11 | 3.0/6 | 4.0/7 | 1.0/0 | 0.0/0 | MIN,REB |
+| Julian Champagnie | SAS | 28.4/37 | 10.0/11 | 4.0/4 | 1.0/1 | 0.0/1 | 0.0/1 | MIN |
+| Isaac Okoro | CHI | 27.7/31 | 8.0/10 | 3.0/3 | 2.0/0 | 1.0/0 | 0.0/1 | all |
+| Nic Claxton | CHI | 23.7/29 | 8.0/10 | 6.0/2 | 2.0/0 | 0.0/1 | 0.0/4 | BLK |
+| Tre Jones | CHI | 21.9/20 | 14.0/10 | 2.0/4 | 4.0/8 | 1.0/1 | 0.0/0 | AST |
+| Jordan Hawkins | CHI | 12.2/21 | 4.0/10 | 1.0/3 | 0.0/2 | 0.0/0 | 0.0/0 | MIN |
+| Jarrett Allen | CLE | 25.1/32 | 9.0/10 | 7.0/5 | 1.0/1 | 0.0/2 | 0.0/0 | all |
+| Isaiah Stewart | MEM | 17.8/14 | 9.0/10 | 3.0/3 | 1.0/1 | 0.0/1 | 0.0/2 | all |
+| Charles Bassey | GSW | 21.7/22 | 12.0/10 | 8.0/7 | 1.0/1 | 0.0/0 | 1.0/2 | all |
+| Scoot Henderson | POR | 24.5/23 | 9.0/10 | 2.0/5 | 2.0/1 | 0.0/0 | 0.0/0 | REB |
+| Dominick Barlow | PHI | 8.9/16 | 2.0/9 | 1.0/8 | 0.0/0 | 0.0/0 | 0.0/1 | REB |
+| Buddy Hield | CHI | 21.6/27 | 9.0/9 | 3.0/4 | 1.0/4 | 0.0/1 | 0.0/0 | all |
+| Jared McCain | OKC | 30.4/28 | 15.0/9 | 3.0/1 | 1.0/1 | 1.0/0 | 0.0/0 | all |
+| Rudy Gobert | MIN | 28.6/32 | 7.0/9 | 11.0/7 | 1.0/0 | 0.0/1 | 0.0/0 | all |
+| Trey Lyles | MIN | 19.9/23 | 6.0/9 | 4.0/10 | 1.0/1 | 0.0/0 | 0.0/0 | REB |
+| Bones Hyland | MIN | 16.0/17 | 9.0/9 | 1.0/1 | 3.0/2 | 1.0/1 | 0.0/2 | BLK |
+| Olivier-Maxence Prosper | MEM | 19.2/19 | 9.0/9 | 3.0/4 | 0.0/2 | 0.0/0 | 0.0/0 | all |
+| Baba Miller | LAC | 6.1/5 | 2.0/9 | 1.0/1 | 0.0/1 | 0.0/0 | 0.0/1 | PTS |
+| Gary Payton II | GSW | 14.9/17 | 4.0/9 | 1.0/3 | 0.0/1 | 0.0/1 | 0.0/0 | all |
+| Emanuel Sharp | SAC | 16.7/25 | 4.0/9 | 1.0/2 | 1.0/3 | 1.0/1 | 0.0/0 | MIN,AST |
+| Pelle Larsson | MIA | 23.6/28 | 8.0/8 | 2.0/4 | 3.0/1 | 1.0/0 | 0.0/0 | all |
+| Andrew Wiggins | MIA | 23.2/24 | 7.0/8 | 2.0/2 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| Peyton Watson | CLE | 24.7/27 | 7.0/8 | 3.0/5 | 2.0/2 | 0.0/2 | 0.0/2 | all |
+| Meleek Thomas | CLE | 22.7/16 | 10.0/8 | 2.0/3 | 1.0/1 | 1.0/0 | 0.0/0 | MIN |
+| Isaiah Hartenstein | OKC | 27.0/31 | 7.0/8 | 11.0/16 | 4.0/6 | 1.0/2 | 0.0/0 | all |
+| Terrence Shannon Jr | MIN | 22.3/20 | 10.0/8 | 3.0/2 | 2.0/3 | 0.0/0 | 0.0/0 | all |
+| Javon Small | MEM | 21.8/17 | 8.0/8 | 3.0/2 | 6.0/1 | 0.0/0 | 0.0/0 | AST |
+| Kris Murray | MEM | 16.6/32 | 3.0/8 | 1.0/4 | 1.0/3 | 1.0/0 | 0.0/0 | MIN,AST |
+| Nate Ament | MIL | 20.1/21 | 7.0/8 | 3.0/3 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Luke Kennard | PHX | 16.7/19 | 7.0/8 | 1.0/1 | 2.0/2 | 0.0/1 | 0.0/0 | all |
+| Toumani Camara | POR | 29.8/31 | 9.0/8 | 3.0/4 | 1.0/2 | 1.0/1 | 0.0/0 | all |
+| Jabari Walker | PHI | 15.4/17 | 6.0/7 | 5.0/2 | 1.0/1 | 0.0/1 | 0.0/0 | all |
+| Klay Thompson | MIA | 21.9/31 | 11.0/7 | 1.0/0 | 2.0/1 | 0.0/1 | 0.0/1 | MIN |
+| Ryan Conwell | MIA | 21.9/18 | 8.0/7 | 2.0/1 | 1.0/1 | 1.0/0 | 0.0/0 | all |
+| Pacôme Dadiet | NYK | 10.0/14 | 3.0/7 | 0.0/1 | 0.0/2 | 0.0/1 | 0.0/1 | all |
+| Jonathan Kuminga | MIN | 30.1/32 | 11.0/7 | 5.0/5 | 2.0/1 | 1.0/1 | 0.0/1 | all |
+| Zach Edey | MEM | 21.2/9 | 8.0/7 | 8.0/4 | 2.0/2 | 0.0/0 | 1.0/2 | all |
+| Keon Ellis | BKN | 14.9/23 | 3.0/7 | 1.0/2 | 1.0/3 | 0.0/1 | 0.0/0 | MIN |
+| Tari Eason | HOU | 22.7/15 | 9.0/7 | 5.0/2 | 1.0/0 | 1.0/1 | 1.0/0 | MIN |
+| Reed Sheppard | HOU | 18.2/15 | 8.0/7 | 1.0/1 | 3.0/1 | 1.0/0 | 0.0/0 | all |
+| Jaylen Brown | PHI | 30.0/17 | 21.0/6 | 5.0/1 | 3.0/1 | 1.0/0 | 0.0/0 | MIN,PTS,REB |
+| Anfernee Simons | PHI | 21.9/15 | 10.0/6 | 1.0/1 | 1.0/1 | 0.0/1 | 0.0/0 | MIN |
+| Zach Collins | CHI | 14.2/19 | 4.0/6 | 2.0/3 | 1.0/2 | 0.0/0 | 0.0/1 | all |
+| James Wiseman | NYK | 10.4/6 | 2.0/6 | 2.0/7 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Jaylon Tyson | CLE | 18.4/29 | 5.0/6 | 2.0/6 | 1.0/4 | 0.0/0 | 0.0/0 | MIN,AST |
+| Bennett Stirtz | OKC | 22.9/24 | 8.0/6 | 2.0/1 | 2.0/2 | 1.0/1 | 0.0/0 | all |
+| Brook Lopez | LAC | 22.0/18 | 12.0/6 | 5.0/3 | 2.0/1 | 0.0/0 | 0.0/1 | all |
+| Mikel Brown Jr. | BKN | 24.3/23 | 13.0/6 | 2.0/2 | 3.0/2 | 0.0/1 | 0.0/0 | all |
+| Steven Adams | HOU | 13.5/16 | 2.0/6 | 4.0/7 | 0.0/1 | 0.0/2 | 0.0/1 | STL |
+| Draymond Green | GSW | 25.6/26 | 3.0/6 | 4.0/4 | 7.0/11 | 1.0/0 | 0.0/0 | all |
+| Dean Wade | PHI | 23.8/26 | 3.0/5 | 4.0/4 | 1.0/0 | 0.0/1 | 0.0/1 | all |
+| Kentavious Caldwell-Pope | PHI | 22.5/28 | 6.0/5 | 3.0/1 | 2.0/3 | 1.0/2 | 0.0/0 | all |
+| Bobby Portis Jr. | MIA | 18.4/15 | 7.0/5 | 5.0/5 | 1.0/1 | 0.0/0 | 0.0/1 | all |
+| Sion James | CHA | 29.2/26 | 5.0/5 | 3.0/5 | 4.0/2 | 1.0/0 | 0.0/0 | all |
+| Noa Essengue | CHI | 13.0/11 | 5.0/5 | 3.0/0 | 0.0/2 | 0.0/2 | 0.0/0 | REB,AST,STL |
+| Tyler Nickel | NYK | 9.9/9 | 2.0/5 | 1.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Sam Merrill | CLE | 19.7/24 | 3.0/5 | 1.0/1 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Thomas Bryant | CLE | 13.5/16 | 6.0/5 | 3.0/8 | 0.0/1 | 0.0/0 | 0.0/1 | REB |
+| Taylor Hendricks | MEM | 20.1/25 | 9.0/5 | 5.0/0 | 1.0/1 | 0.0/0 | 0.0/1 | REB |
+| Danny Wolf | BKN | 22.0/19 | 8.0/5 | 5.0/0 | 2.0/1 | 0.0/0 | 0.0/0 | REB |
+| Bogdan Bogdanović | HOU | 11.2/10 | 6.0/5 | 1.0/0 | 1.0/1 | 0.0/0 | 0.0/1 | all |
+| Collin Gillespie | PHX | 24.7/22 | 7.0/5 | 2.0/4 | 3.0/2 | 1.0/2 | 0.0/0 | all |
+| Malik Monk | SAC | 17.5/13 | 8.0/5 | 1.0/0 | 4.0/4 | 0.0/1 | 0.0/0 | all |
+| Donovan Clingan | POR | 26.7/21 | 9.0/5 | 11.0/8 | 2.0/2 | 0.0/0 | 1.0/1 | MIN |
+| Harrison Barnes | SAS | 21.9/14 | 8.0/5 | 1.0/0 | 1.0/1 | 0.0/0 | 0.0/0 | MIN |
+| Tidjane Salaün | CHA | 16.7/8 | 5.0/4 | 4.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Joan Beringer | MIN | 16.8/16 | 5.0/4 | 6.0/5 | 0.0/1 | 0.0/0 | 1.0/3 | all |
+| Derrick Jones Jr. | LAC | 23.8/23 | 8.0/4 | 4.0/2 | 1.0/1 | 1.0/0 | 0.0/0 | all |
+| Isaiah Jackson | LAC | 13.9/7 | 4.0/4 | 4.0/1 | 1.0/0 | 1.0/0 | 0.0/0 | all |
+| Yanic Konan Niederhäuser | LAC | 8.2/18 | 2.0/4 | 2.0/4 | 0.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Kasparas Jakučionis | MIL | 5.1/12 | 0.0/4 | 0.0/4 | 1.0/3 | 0.0/0 | 0.0/0 | MIN,PTS,REB,AST |
+| Marcus Smart | HOU | 19.2/18 | 5.0/4 | 2.0/3 | 2.0/3 | 1.0/0 | 0.0/0 | all |
+| Robert Williams III | POR | 15.8/21 | 4.0/4 | 5.0/3 | 0.0/0 | 0.0/1 | 1.0/1 | MIN |
+| Luke Kornet | SAS | 20.4/13 | 6.0/4 | 5.0/5 | 1.0/3 | 0.0/0 | 0.0/0 | MIN |
+| Jordan McLaughlin | SAS | 14.5/15 | 3.0/4 | 2.0/2 | 2.0/0 | 1.0/0 | 0.0/0 | all |
+| Hannes Steinbach | CHA | 11.5/8 | 2.0/3 | 3.0/3 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Andre Drummond | NYK | 18.7/9 | 5.0/3 | 10.0/2 | 1.0/0 | 0.0/0 | 1.0/0 | MIN,REB |
+| Mohamed Diawara | NYK | 12.4/4 | 3.0/3 | 1.0/1 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Brayden Burries | MIL | 25.9/22 | 11.0/3 | 6.0/3 | 3.0/3 | 1.0/0 | 0.0/0 | PTS |
+| Myles Turner | MIL | 24.1/26 | 6.0/3 | 6.0/6 | 2.0/2 | 0.0/1 | 1.0/3 | BLK |
+| Will Richard | GSW | 21.6/17 | 8.0/3 | 2.0/2 | 1.0/1 | 1.0/1 | 0.0/0 | all |
+| Leaky Black | SAC | 17.6/20 | 3.0/3 | 3.0/4 | 1.0/2 | 1.0/0 | 0.0/0 | all |
+| Keldon Johnson | SAS | 27.4/33 | 9.0/3 | 5.0/12 | 2.0/2 | 1.0/1 | 0.0/0 | MIN,REB |
+| Tyrese Proctor | CLE | 22.4/16 | 8.0/2 | 3.0/3 | 2.0/1 | 0.0/0 | 0.0/0 | MIN |
+| Micah Peavy | OKC | 19.6/25 | 3.0/2 | 3.0/7 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Karim López | MEM | 3.8/4 | 0.0/2 | 1.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Gradey Dick | LAC | 14.1/5 | 5.0/2 | 2.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Ryan Rollins | MIL | 21.3/19 | 10.0/2 | 4.0/3 | 3.0/3 | 0.0/1 | 0.0/0 | all |
+| Caris LeVert | MIL | 5.9/12 | 0.0/2 | 1.0/1 | 0.0/2 | 0.0/0 | 0.0/0 | MIN |
+| Moritz Wagner | BKN | 18.2/4 | 9.0/2 | 4.0/0 | 2.0/0 | 1.0/0 | 0.0/0 | MIN,PTS,REB |
+| Miles Bridges | PHX | 28.2/25 | 11.0/2 | 7.0/8 | 3.0/4 | 1.0/0 | 0.0/0 | PTS |
+| Al Horford | GSW | 16.9/12 | 3.0/2 | 3.0/2 | 1.0/2 | 0.0/0 | 0.0/1 | all |
+| Carter Bryant | SAS | 14.6/14 | 3.0/2 | 1.0/6 | 0.0/1 | 0.0/0 | 0.0/1 | REB |
+| Grant Nelson | BKN | 3.7/13 | 0.0/1 | 0.0/6 | 0.0/0 | 0.0/1 | 0.0/0 | MIN,REB |
+| Adem Bona | PHI | 14.0/13 | 2.0/0 | 3.0/6 | 0.0/0 | 0.0/0 | 0.0/2 | all |
+| Myron Gardner | MIA | 11.5/5 | 3.0/0 | 2.0/2 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Simone Fontecchio | MIA | 10.9/6 | 4.0/0 | 3.0/1 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Grant Williams | CHA | 17.2/15 | 2.0/0 | 2.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Royce O'Neale | CHA | 20.2/23 | 4.0/0 | 3.0/6 | 1.0/2 | 0.0/1 | 0.0/0 | REB |
+| Tyler Kolek | NYK | 15.0/7 | 4.0/0 | 2.0/1 | 5.0/2 | 0.0/0 | 0.0/0 | MIN |
+| Mario Hezonja | CLE | 19.8/10 | 8.0/0 | 6.0/3 | 1.0/0 | 0.0/0 | 0.0/0 | MIN,PTS |
+| Nique Clifford | OKC | 14.4/12 | 3.0/0 | 2.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Jahmai Mashack | MEM | 15.4/4 | 2.0/0 | 1.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Quinten Post | MEM | 9.1/14 | 3.0/0 | 0.0/4 | 0.0/0 | 0.0/1 | 0.0/0 | REB |
+| Max Strus | LAC | 22.6/21 | 8.0/0 | 4.0/6 | 3.0/0 | 0.0/1 | 0.0/0 | PTS,AST |
+| Kobe Sanders | LAC | 17.9/5 | 6.0/0 | 2.0/0 | 2.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Cam Christie | LAC | 4.3/5 | 0.0/0 | 0.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| AJ Green | MIL | 6.7/5 | 0.0/0 | 0.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Terance Mann | BKN | 19.2/2 | 3.0/0 | 2.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Ryan Dunn | PHX | 20.1/10 | 5.0/0 | 5.0/2 | 1.0/1 | 0.0/0 | 0.0/0 | MIN |
+| Dylan Cardwell | SAC | 13.6/9 | 4.0/0 | 5.0/3 | 1.0/0 | 0.0/0 | 0.0/2 | all |
+| Alex Karaban | SAC | 3.6/2 | 0.0/0 | 0.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Jayson Kent | POR | 9.1/6 | 3.0/0 | 1.0/3 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Yang Hansen | POR | 7.9/4 | 3.0/0 | 2.0/2 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Ja'Kobi Gillespie | SAS | 3.0/7 | 0.0/0 | 0.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+
+## 2026-11-27
+
+| Metric | Value |
+| --- | ---: |
+| Games graded | 11 |
+| Winner accuracy | 54.5% |
+| Spread MAE | 9.85 |
+| Total MAE | 17.26 |
+| MIN MAE | 4.73 |
+| PTS MAE | 3.88 |
+| REB MAE | 1.97 |
+| AST MAE | 1.38 |
+| 10–90 coverage | 86.1% |
+| Top picks hit rate | 62.5% (5/8) |
+| Top picks avg claimed confidence | 72.6% |
+| Double-double hit rate | 75.0% (6/8) |
+| Double-double avg claimed P(DD) | 47.7% |
+
+### Games
+
+| Matchup | Pred winner | Actual | Hit | Pred score | Actual score | Pred margin | Act margin | Pred total | Act total |
+| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| MIA@NYK | NYK (61%) | MIA | N | MIA 109 – NYK 117 | MIA 108 – NYK 105 | +5.9 | -3.0 | 225.5 | 213.0 |
+| MIL@DET | DET (70%) | DET | Y | MIL 108 – DET 121 | MIL 98 – DET 113 | +11.7 | +15.0 | 228.4 | 211.0 |
+| PHI@IND | PHI (51%) | PHI | Y | PHI 116 – IND 116 | PHI 111 – IND 87 | -0.2 | -24.0 | 232.1 | 198.0 |
+| BKN@TOR | TOR (62%) | TOR | Y | BKN 110 – TOR 118 | BKN 100 – TOR 124 | +7.3 | +24.0 | 226.9 | 224.0 |
+| ATL@BOS | BOS (63%) | ATL | N | ATL 108 – BOS 115 | ATL 87 – BOS 86 | +6.6 | -1.0 | 222.6 | 173.0 |
+| MEM@MIN | MIN (58%) | MEM | N | MEM 111 – MIN 115 | MEM 114 – MIN 109 | +3.5 | -5.0 | 225.9 | 223.0 |
+| DAL@PHX | PHX (53%) | DAL | N | DAL 112 – PHX 115 | DAL 113 – PHX 109 | +1.6 | -4.0 | 227.1 | 222.0 |
+| LAL@SAS | SAS (58%) | SAS | Y | LAL 111 – SAS 116 | LAL 96 – SAS 99 | +6.1 | +3.0 | 226.5 | 195.0 |
+| DEN@UTA | DEN (55%) | DEN | Y | DEN 115 – UTA 113 | DEN 120 – UTA 107 | -2.5 | -13.0 | 227.1 | 227.0 |
+| NOP@LAC | LAC (56%) | NOP | N | NOP 113 – LAC 118 | NOP 105 – LAC 104 | +3.9 | -1.0 | 230.4 | 209.0 |
+| GSW@POR | POR (63%) | POR | Y | GSW 108 – POR 114 | GSW 94 – POR 116 | +6.3 | +22.0 | 222.3 | 210.0 |
+
+### Top confident picks
+
+| Player | Matchup | Stat | Range | Actual | Hit |
+| --- | --- | --- | --- | ---: | --- |
+| Ayo Dosunmu | MIN vs MEM | AST | 2-6 | 8 | N |
+| Jaden McDaniels | MIN vs MEM | AST | 2-6 | 2 | Y |
+| Giannis Antetokounmpo | MIA vs NYK | AST | 2-6 | 3 | Y |
+| Paul George | BOS vs ATL | AST | 2-6 | 1 | N |
+| Jrue Holiday | POR vs GSW | AST | 3-7 | 6 | Y |
+| VJ Edgecombe | PHI vs IND | AST | 2-6 | 7 | N |
+| Julius Randle | BKN vs TOR | AST | 2-6 | 5 | Y |
+| Ty Jerome | MEM vs MIN | AST | 2-6 | 3 | Y |
+
+### Double-doubles
+
+| Player | Matchup | Pair | Claimed | Hit |
+| --- | --- | --- | ---: | --- |
+| Giannis Antetokounmpo | MIA vs NYK | PTS+REB | 68.1% | Y |
+| Victor Wembanyama | SAS vs LAL | PTS+REB | 59.8% | Y |
+| Nikola Jokić | DEN vs UTA | PTS+REB | 53.9% | Y |
+| Ausar Thompson | DET vs MIL | PTS+REB | 46.2% | N |
+| Donovan Clingan | POR vs GSW | PTS+REB | 41.4% | Y |
+| LeBron James | PHI vs IND | PTS+AST | 38.0% | N |
+| Walker Kessler | LAL vs SAS | PTS+REB | 37.2% | Y |
+| Jalen Johnson | ATL vs BOS | PTS+REB | 37.0% | Y |
+
+### Player grades (MIN / PTS / REB / AST / STL / BLK)
+
+| Player | Team | MIN pred/act | PTS | REB | AST | STL | BLK | in 10–90 (any miss listed) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Jamal Murray | DEN | 35.7/35 | 23.0/36 | 4.0/5 | 5.0/1 | 1.0/3 | 0.0/0 | AST,STL |
+| Scottie Barnes | TOR | 36.2/36 | 24.4/34 | 6.0/1 | 4.0/5 | 1.0/0 | 0.0/3 | BLK |
+| Cooper Flagg | DAL | 31.4/42 | 23.4/34 | 6.0/7 | 6.0/8 | 1.0/5 | 0.0/4 | MIN,STL,BLK |
+| Devin Booker | PHX | 36.1/38 | 25.4/31 | 2.0/5 | 5.0/5 | 1.0/0 | 0.0/0 | REB |
+| Luka Dončić | LAL | 34.9/39 | 32.8/31 | 5.0/6 | 6.0/8 | 1.0/3 | 0.0/0 | MIN |
+| Jalen Brunson | NYK | 42.0/40 | 33.6/27 | 3.0/3 | 7.0/8 | 1.0/3 | 0.0/0 | STL |
+| Ayo Dosunmu | MIN | 36.7/37 | 21.4/27 | 4.0/4 | 4.0/8 | 1.0/3 | 0.0/1 | AST |
+| Stephon Castle | SAS | 30.8/36 | 18.2/26 | 5.0/4 | 6.0/9 | 1.0/2 | 0.0/1 | all |
+| Deni Avdija | POR | 37.9/37 | 27.8/26 | 7.0/7 | 7.0/7 | 1.0/2 | 0.0/0 | all |
+| Bam Adebayo | MIA | 30.3/37 | 14.1/25 | 8.0/7 | 3.0/0 | 1.0/1 | 0.0/2 | AST,BLK |
+| Victor Wembanyama | SAS | 30.2/35 | 29.8/25 | 11.0/16 | 3.0/2 | 1.0/4 | 1.0/2 | STL |
+| Keyonte George | UTA | 32.8/38 | 19.9/25 | 3.0/4 | 6.0/4 | 1.0/1 | 0.0/0 | all |
+| Zion Williamson | NOP | 32.4/31 | 20.8/25 | 5.0/7 | 2.0/5 | 1.0/1 | 0.0/1 | all |
+| Trey Murphy III | NOP | 25.7/34 | 6.7/25 | 3.0/2 | 2.0/0 | 0.0/6 | 0.0/0 | MIN,PTS,STL |
+| Immanuel Quickley | TOR | 31.6/38 | 19.3/24 | 3.0/10 | 5.0/14 | 1.0/1 | 0.0/0 | MIN,REB,AST |
+| Jalen Johnson | ATL | 32.8/36 | 16.9/24 | 8.0/12 | 5.0/3 | 1.0/1 | 0.0/2 | BLK |
+| Brayden Burries | MIL | 23.4/28 | 10.3/23 | 6.0/6 | 3.0/1 | 1.0/1 | 0.0/0 | PTS |
+| Giannis Antetokounmpo | MIA | 29.8/32 | 23.0/22 | 12.0/23 | 4.0/3 | 1.0/0 | 0.0/0 | REB |
+| Isaiah Joe | DET | 19.9/27 | 11.3/22 | 2.0/1 | 1.0/3 | 0.0/1 | 0.0/0 | all |
+| Cedric Coward | MEM | 29.0/28 | 12.8/22 | 7.0/3 | 3.0/3 | 1.0/2 | 0.0/2 | REB,BLK |
+| LeBron James | PHI | 35.1/27 | 19.2/21 | 7.0/7 | 7.0/6 | 1.0/0 | 0.0/1 | MIN |
+| Julius Randle | BKN | 37.3/31 | 24.8/21 | 7.0/5 | 4.0/5 | 1.0/0 | 0.0/0 | MIN |
+| Mikel Brown Jr. | BKN | 23.8/25 | 12.9/21 | 2.0/2 | 3.0/2 | 1.0/1 | 0.0/0 | all |
+| Austin Reaves | LAL | 29.3/36 | 19.2/21 | 2.0/8 | 4.0/1 | 1.0/0 | 0.0/0 | MIN,REB |
+| Tyler Herro | MIL | 32.0/35 | 23.6/20 | 4.0/3 | 3.0/4 | 1.0/0 | 0.0/0 | all |
+| Jayson Tatum | BOS | 35.1/38 | 25.6/20 | 7.0/9 | 6.0/5 | 1.0/4 | 0.0/0 | STL |
+| Nickeil Alexander-Walker | ATL | 31.0/32 | 19.8/20 | 3.0/4 | 2.0/3 | 1.0/2 | 0.0/0 | all |
+| Darryn Peterson | UTA | 29.2/34 | 16.6/20 | 4.0/5 | 3.0/3 | 1.0/1 | 0.0/1 | all |
+| Christian Braun | DEN | 29.5/32 | 9.3/20 | 3.0/8 | 2.0/3 | 1.0/1 | 0.0/0 | PTS,REB |
+| Toumani Camara | POR | 33.8/31 | 10.6/20 | 3.0/8 | 2.0/2 | 1.0/2 | 0.0/0 | REB |
+| Karl-Anthony Towns | NYK | 32.5/34 | 14.4/19 | 12.0/10 | 3.0/4 | 0.0/0 | 0.0/1 | all |
+| Anfernee Simons | PHI | 21.7/25 | 9.4/19 | 1.0/2 | 1.0/3 | 0.0/1 | 0.0/0 | all |
+| Collin Murray-Boyles | TOR | 21.6/25 | 7.1/19 | 5.0/7 | 1.0/1 | 1.0/2 | 0.0/0 | PTS |
+| Jonathan Kuminga | MIN | 35.1/40 | 15.8/19 | 5.0/6 | 3.0/1 | 1.0/1 | 0.0/0 | all |
+| Javon Small | MEM | 22.6/17 | 8.8/19 | 3.0/1 | 5.0/2 | 0.0/2 | 0.0/0 | PTS,STL |
+| Darius Garland | LAC | 29.0/32 | 19.1/19 | 1.0/3 | 6.0/9 | 0.0/1 | 0.0/0 | all |
+| Jay Huff | IND | 10.3/22 | 4.1/18 | 1.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | MIN,PTS |
+| Ty Jerome | MEM | 29.1/27 | 23.5/18 | 3.0/1 | 4.0/3 | 1.0/0 | 0.0/0 | all |
+| Svi Mykhailiuk | UTA | 24.8/28 | 7.3/18 | 2.0/2 | 2.0/0 | 0.0/0 | 0.0/0 | PTS |
+| Scoot Henderson | POR | 27.3/31 | 12.5/18 | 2.0/6 | 2.0/7 | 0.0/1 | 0.0/0 | REB,AST |
+| Yaxel Lendeborg | GSW | 29.5/30 | 18.4/18 | 6.0/7 | 3.0/2 | 1.0/1 | 0.0/2 | BLK |
+| Jakob Poeltl | TOR | 26.0/35 | 8.1/17 | 7.0/9 | 2.0/2 | 1.0/3 | 0.0/0 | MIN,STL |
+| Michael Porter Jr. | BKN | 31.8/31 | 15.9/17 | 7.0/2 | 1.0/0 | 1.0/2 | 0.0/0 | REB |
+| Nikola Jokić | DEN | 34.6/36 | 21.7/17 | 9.0/9 | 7.0/15 | 1.0/2 | 0.0/0 | AST |
+| Brook Lopez | LAC | 21.1/28 | 11.1/17 | 4.0/6 | 2.0/1 | 0.0/0 | 0.0/1 | MIN |
+| De'Anthony Melton | GSW | 23.2/27 | 9.2/17 | 3.0/7 | 3.0/3 | 1.0/2 | 0.0/0 | REB |
+| Mikal Bridges | NYK | 34.0/34 | 9.5/16 | 4.0/6 | 3.0/2 | 1.0/0 | 0.0/0 | all |
+| Jaime Jaquez Jr. | MIL | 25.8/35 | 11.3/16 | 4.0/11 | 2.0/3 | 0.0/1 | 0.0/1 | MIN,REB |
+| Bones Hyland | MIN | 17.6/28 | 10.2/16 | 1.0/4 | 4.0/4 | 1.0/0 | 0.0/0 | MIN,REB |
+| Cam Spencer | MEM | 25.4/28 | 10.8/16 | 3.0/6 | 6.0/4 | 1.0/3 | 0.0/2 | REB,STL,BLK |
+| Max Christie | DAL | 11.8/20 | 2.9/16 | 1.0/3 | 0.0/2 | 0.0/0 | 0.0/0 | MIN,PTS |
+| Jordan Poole | NOP | 21.1/23 | 10.5/16 | 1.0/5 | 3.0/2 | 0.0/1 | 0.0/0 | REB |
+| Brandin Podziemski | GSW | 30.4/35 | 13.3/16 | 4.0/4 | 3.0/4 | 1.0/1 | 0.0/1 | all |
+| Brandon Ingram | LAC | 20.0/32 | 9.1/15 | 2.0/5 | 1.0/3 | 0.0/3 | 0.0/0 | MIN,STL |
+| Paul Reed | DET | 28.6/23 | 12.3/14 | 8.0/7 | 2.0/1 | 1.0/2 | 1.0/1 | all |
+| Elijah Harkless | DET | 15.1/27 | 4.1/14 | 1.0/4 | 1.0/8 | 0.0/2 | 0.0/0 | MIN,REB,AST |
+| Andrew Nembhard | IND | 28.0/26 | 12.3/14 | 1.0/4 | 6.0/3 | 0.0/1 | 0.0/0 | all |
+| Tyrese Maxey | PHI | 38.8/29 | 28.4/14 | 3.0/1 | 6.0/6 | 1.0/0 | 0.0/0 | MIN,PTS |
+| Joel Embiid | PHI | 25.2/28 | 11.4/14 | 6.0/11 | 2.0/3 | 0.0/3 | 0.0/0 | STL |
+| Luguentz Dort | ATL | 27.0/29 | 8.9/14 | 3.0/2 | 1.0/1 | 1.0/1 | 0.0/0 | all |
+| Terrence Shannon Jr | MIN | 24.7/30 | 14.1/14 | 3.0/6 | 3.0/4 | 0.0/0 | 0.0/0 | all |
+| Collin Gillespie | PHX | 23.9/30 | 11.2/14 | 3.0/9 | 4.0/3 | 1.0/2 | 0.0/0 | MIN,REB |
+| Naji Marshall | DAL | 23.0/31 | 9.7/14 | 2.0/2 | 3.0/5 | 1.0/2 | 0.0/0 | MIN |
+| Dylan Harper | SAS | 22.8/24 | 7.7/14 | 2.0/4 | 2.0/3 | 0.0/0 | 0.0/0 | all |
+| Cameron Johnson | DEN | 27.9/28 | 10.0/14 | 3.0/2 | 2.0/3 | 1.0/2 | 0.0/0 | all |
+| Rui Hachimura | LAC | 27.8/38 | 12.1/14 | 6.0/7 | 2.0/4 | 1.0/0 | 0.0/1 | MIN |
+| Landry Shamet | NYK | 34.1/38 | 12.4/13 | 1.0/7 | 2.0/3 | 0.0/2 | 0.0/0 | REB |
+| Daniss Jenkins | DET | 36.1/28 | 16.3/13 | 4.0/2 | 5.0/3 | 1.0/2 | 0.0/0 | MIN |
+| Derrick White | BOS | 27.8/31 | 11.2/13 | 3.0/3 | 6.0/0 | 1.0/2 | 0.0/1 | AST |
+| Jaden McDaniels | MIN | 38.2/29 | 19.2/13 | 7.0/8 | 4.0/2 | 1.0/2 | 1.0/2 | MIN |
+| Rudy Gobert | MIN | 32.3/35 | 8.4/13 | 11.0/5 | 2.0/6 | 1.0/1 | 0.0/1 | REB,AST |
+| Miles Bridges | PHX | 27.7/30 | 11.2/13 | 7.0/5 | 3.0/0 | 1.0/0 | 0.0/0 | AST |
+| Davion Mitchell | MIA | 35.1/36 | 13.2/12 | 2.0/1 | 8.0/9 | 1.0/2 | 0.0/0 | all |
+| Ausar Thompson | DET | 34.1/26 | 12.3/12 | 10.0/6 | 6.0/4 | 1.0/0 | 1.0/1 | MIN |
+| John Collins | DET | 27.2/25 | 14.3/12 | 6.0/8 | 0.0/1 | 0.0/3 | 0.0/1 | STL |
+| Ryan Rollins | MIL | 19.1/30 | 6.2/12 | 3.0/4 | 3.0/6 | 0.0/6 | 0.0/0 | MIN,STL |
+| Dominick Barlow | PHI | 11.0/18 | 1.9/12 | 2.0/8 | 0.0/1 | 0.0/2 | 0.0/2 | PTS,REB,STL,BLK |
+| Dillon Brooks | PHX | 28.5/28 | 12.2/12 | 3.0/3 | 2.0/3 | 0.0/0 | 0.0/0 | all |
+| De'Aaron Fox | SAS | 20.4/30 | 3.8/12 | 1.0/5 | 3.0/2 | 0.0/0 | 0.0/0 | all |
+| Collin Sexton | LAL | 19.5/15 | 9.2/12 | 1.0/4 | 3.0/0 | 0.0/0 | 0.0/1 | REB,AST |
+| Jaxson Hayes | UTA | 17.1/22 | 4.2/12 | 3.0/5 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Brice Sensabaugh | UTA | 19.4/20 | 10.3/12 | 3.0/4 | 2.0/3 | 0.0/1 | 0.0/0 | all |
+| Derrick Jones Jr. | LAC | 23.1/29 | 7.0/12 | 3.0/3 | 1.0/0 | 1.0/0 | 0.0/1 | MIN |
+| Jrue Holiday | POR | 32.0/34 | 13.4/12 | 3.0/4 | 5.0/6 | 1.0/1 | 0.0/1 | all |
+| Robert Williams III | POR | 19.5/16 | 3.9/12 | 5.0/8 | 0.0/0 | 0.0/0 | 1.0/1 | PTS |
+| Charles Bassey | GSW | 19.6/23 | 9.2/12 | 7.0/5 | 1.0/2 | 0.0/0 | 1.0/0 | all |
+| James Wiseman | NYK | 10.9/14 | 4.1/11 | 4.0/1 | 0.0/0 | 0.0/1 | 0.0/0 | all |
+| Pelle Larsson | MIA | 24.3/30 | 6.7/11 | 2.0/1 | 2.0/3 | 1.0/1 | 0.0/0 | all |
+| Kyle Kuzma | MIL | 26.6/30 | 10.2/11 | 4.0/3 | 2.0/3 | 1.0/0 | 0.0/1 | all |
+| Pascal Siakam | IND | 28.7/25 | 20.7/11 | 5.0/2 | 3.0/2 | 1.0/1 | 0.0/0 | MIN |
+| Neemias Queta | BOS | 23.2/33 | 9.4/11 | 8.0/22 | 2.0/3 | 0.0/1 | 1.0/2 | MIN,REB |
+| Aaron Wiggins | ATL | 25.4/21 | 10.9/11 | 3.0/0 | 2.0/2 | 1.0/3 | 0.0/0 | REB,STL |
+| Jeremiah Fears | NOP | 32.5/28 | 17.2/11 | 5.0/1 | 6.0/4 | 1.0/3 | 0.0/0 | REB |
+| Derik Queen | NOP | 21.0/16 | 9.6/11 | 7.0/8 | 2.0/2 | 1.0/0 | 1.0/1 | all |
+| Micah Potter | POR | 6.6/13 | 1.9/11 | 2.0/4 | 0.0/0 | 0.0/1 | 0.0/1 | PTS |
+| Javonte Green | DET | 24.5/28 | 8.1/10 | 2.0/11 | 0.0/0 | 1.0/2 | 0.0/0 | REB |
+| Payton Pritchard | BOS | 25.8/35 | 9.5/10 | 3.0/3 | 4.0/4 | 1.0/0 | 0.0/0 | MIN |
+| Jaylen Wells | MEM | 26.3/25 | 8.8/10 | 3.0/3 | 1.0/2 | 1.0/0 | 0.0/0 | all |
+| Zaccharie Risacher | DAL | 23.0/31 | 7.8/10 | 5.0/6 | 1.0/1 | 1.0/1 | 1.0/2 | MIN |
+| Walker Kessler | LAL | 30.3/35 | 10.8/10 | 11.0/13 | 2.0/4 | 1.0/1 | 1.0/1 | MIN |
+| Jake LaRavia | LAL | 27.2/34 | 4.6/10 | 4.0/3 | 2.0/0 | 1.0/0 | 0.0/0 | MIN |
+| DeMar DeRozan | DEN | 18.6/22 | 7.4/10 | 1.0/2 | 2.0/0 | 0.0/1 | 0.0/0 | all |
+| Donovan Clingan | POR | 28.7/31 | 10.5/10 | 12.0/12 | 2.0/2 | 0.0/0 | 1.0/3 | BLK |
+| Bobby Portis Jr. | MIA | 17.8/15 | 5.6/9 | 5.0/2 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Quenton Jackson | IND | 19.7/23 | 7.2/9 | 3.0/4 | 2.0/1 | 1.0/3 | 0.0/0 | all |
+| VJ Edgecombe | PHI | 34.7/32 | 12.4/9 | 6.0/5 | 4.0/7 | 1.0/1 | 0.0/1 | all |
+| Allen Graves | TOR | 23.3/33 | 7.1/9 | 4.0/9 | 1.0/1 | 1.0/2 | 0.0/0 | MIN,REB |
+| Jamison Battle | TOR | 21.3/23 | 9.2/9 | 2.0/3 | 0.0/0 | 0.0/1 | 0.0/0 | all |
+| Hugo González | BOS | 14.2/16 | 2.9/9 | 2.0/3 | 0.0/1 | 0.0/0 | 0.0/1 | PTS |
+| Ryan Dunn | PHX | 20.3/12 | 5.1/9 | 5.0/5 | 1.0/2 | 0.0/0 | 0.0/0 | MIN |
+| Walter Clayton Jr. | DAL | 19.8/18 | 6.8/9 | 3.0/0 | 3.0/3 | 0.0/2 | 0.0/0 | REB |
+| Quentin Grimes | LAL | 26.0/26 | 6.4/9 | 2.0/0 | 3.0/1 | 0.0/1 | 0.0/1 | all |
+| Max Strus | LAC | 22.0/23 | 8.0/9 | 3.0/6 | 3.0/3 | 1.0/0 | 0.0/0 | all |
+| Isaiah Jackson | LAC | 12.7/10 | 4.0/9 | 3.0/5 | 1.0/1 | 0.0/0 | 0.0/1 | all |
+| Ryan Conwell | MIA | 20.4/25 | 6.6/8 | 2.0/2 | 1.0/1 | 0.0/3 | 0.0/0 | STL |
+| Kelly Oubre Jr. | IND | 22.5/17 | 10.4/8 | 3.0/3 | 1.0/0 | 0.0/2 | 1.0/1 | STL |
+| Kentavious Caldwell-Pope | PHI | 24.9/21 | 4.8/8 | 3.0/0 | 2.0/1 | 1.0/0 | 0.0/0 | REB |
+| Paul George | BOS | 28.1/29 | 17.9/8 | 5.0/3 | 4.0/1 | 1.0/2 | 0.0/0 | all |
+| Sam Hauser | BOS | 21.2/25 | 5.7/8 | 3.0/2 | 1.0/0 | 0.0/1 | 0.0/0 | all |
+| Jordan Goodwin | PHX | 17.1/25 | 5.1/8 | 3.0/4 | 2.0/5 | 1.0/0 | 0.0/0 | MIN,AST |
+| Daniel Gafford | DAL | 24.3/21 | 6.8/8 | 5.0/8 | 2.0/1 | 0.0/1 | 1.0/1 | all |
+| Ace Bailey | UTA | 31.4/24 | 12.4/8 | 6.0/3 | 2.0/1 | 1.0/1 | 0.0/1 | MIN |
+| Aaron Gordon | DEN | 26.0/28 | 8.4/8 | 4.0/6 | 2.0/4 | 0.0/0 | 0.0/0 | all |
+| Saddiq Bey | NOP | 32.2/25 | 14.2/8 | 4.0/6 | 3.0/3 | 1.0/0 | 0.0/0 | all |
+| Jose Alvarado | NYK | 18.1/15 | 6.2/7 | 1.0/2 | 2.0/2 | 0.0/0 | 0.0/0 | all |
+| Andrew Wiggins | MIA | 23.2/24 | 6.6/7 | 2.0/4 | 1.0/2 | 0.0/3 | 0.0/1 | STL |
+| Ronald Holland II | DET | 17.2/20 | 5.1/7 | 4.0/7 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Myles Turner | MIL | 22.8/29 | 5.1/7 | 5.0/12 | 2.0/1 | 0.0/0 | 1.0/2 | MIN,REB |
+| Kel'el Ware | MIL | 19.7/20 | 8.2/7 | 7.0/7 | 1.0/2 | 0.0/0 | 1.0/2 | all |
+| Day'Ron Sharpe | BKN | 26.0/20 | 7.9/7 | 8.0/4 | 4.0/2 | 1.0/1 | 0.0/2 | MIN |
+| Egor Dëmin | BKN | 23.6/17 | 12.9/7 | 2.0/1 | 3.0/1 | 1.0/0 | 0.0/0 | MIN |
+| Chaney Johnson | BKN | 11.8/12 | 2.0/7 | 1.0/2 | 0.0/0 | 0.0/1 | 0.0/0 | PTS |
+| Taylor Hendricks | MEM | 21.9/20 | 8.8/7 | 4.0/3 | 1.0/0 | 0.0/1 | 0.0/0 | all |
+| P.J. Washington | DAL | 24.8/25 | 9.6/7 | 5.0/6 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Julian Champagnie | SAS | 27.9/31 | 8.7/7 | 3.0/4 | 2.0/3 | 1.0/2 | 0.0/0 | all |
+| Herbert Jones | NOP | 22.9/34 | 5.7/7 | 2.0/6 | 2.0/3 | 1.0/1 | 0.0/0 | MIN,REB |
+| Gary Payton II | GSW | 14.1/17 | 4.1/7 | 1.0/3 | 0.0/2 | 0.0/1 | 0.0/1 | AST |
+| Josh Hart | NYK | 35.6/32 | 7.2/6 | 7.0/9 | 6.0/8 | 1.0/0 | 0.0/0 | all |
+| Klay Thompson | MIA | 24.0/21 | 11.4/6 | 1.0/2 | 2.0/7 | 0.0/3 | 0.0/0 | AST,STL |
+| Kevin Huerter | DET | 31.6/24 | 13.3/6 | 3.0/2 | 3.0/5 | 1.0/0 | 0.0/2 | all |
+| Aaron Nesmith | IND | 25.8/24 | 9.2/6 | 3.0/4 | 2.0/0 | 0.0/2 | 0.0/0 | all |
+| Jarace Walker | IND | 14.4/15 | 4.1/6 | 3.0/5 | 1.0/3 | 0.0/0 | 0.0/0 | all |
+| Noah Clowney | BKN | 23.4/21 | 7.9/6 | 4.0/3 | 1.0/3 | 0.0/1 | 0.0/1 | all |
+| Kris Murray | MEM | 21.2/29 | 3.9/6 | 2.0/6 | 1.0/2 | 1.0/3 | 0.0/2 | MIN,REB |
+| Khaman Maluach | PHX | 19.4/15 | 7.1/6 | 6.0/4 | 1.0/0 | 0.0/0 | 1.0/0 | all |
+| Luke Kennard | PHX | 17.5/11 | 7.1/6 | 1.0/2 | 2.0/1 | 0.0/1 | 0.0/0 | MIN |
+| Santi Aldama | DAL | 14.6/12 | 4.9/6 | 3.0/3 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| Kyle Filipowski | UTA | 19.9/21 | 10.4/6 | 6.0/6 | 2.0/5 | 0.0/1 | 0.0/2 | AST,BLK |
+| Marvin Bagley III | DEN | 12.3/12 | 8.3/6 | 8.0/5 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Al Horford | GSW | 15.7/20 | 3.1/6 | 3.0/9 | 1.0/4 | 0.0/1 | 0.0/1 | REB |
+| Brandon Williams | GSW | 12.1/13 | 6.1/6 | 1.0/2 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| Myron Gardner | MIA | 9.8/11 | 2.8/5 | 2.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Ivica Zubac | IND | 22.5/24 | 10.3/5 | 9.0/16 | 1.0/2 | 0.0/0 | 0.0/0 | REB |
+| Alijah Martin | TOR | 14.9/7 | 5.1/5 | 2.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Danny Wolf | BKN | 21.1/22 | 7.0/5 | 5.0/2 | 2.0/3 | 0.0/0 | 0.0/0 | all |
+| Dyson Daniels | ATL | 34.5/37 | 7.9/5 | 8.0/6 | 6.0/5 | 2.0/4 | 0.0/0 | all |
+| Trey Lyles | MIN | 22.8/23 | 6.5/5 | 4.0/3 | 1.0/2 | 0.0/1 | 0.0/0 | all |
+| Zach Edey | MEM | 16.9/12 | 3.9/5 | 4.0/6 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Olivier-Maxence Prosper | MEM | 20.6/18 | 9.8/5 | 4.0/3 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Jalen Green | PHX | 29.0/19 | 15.2/5 | 4.0/1 | 3.0/0 | 1.0/0 | 0.0/1 | MIN,PTS,AST |
+| Oso Ighodaro | PHX | 23.3/33 | 6.1/5 | 5.0/5 | 3.0/7 | 0.0/0 | 0.0/1 | MIN,AST |
+| Caleb Martin | DAL | 23.5/14 | 5.8/5 | 4.0/3 | 3.0/4 | 1.0/1 | 0.0/0 | MIN |
+| Devin Vassell | SAS | 28.6/35 | 6.7/5 | 2.0/5 | 2.0/3 | 1.0/2 | 0.0/0 | all |
+| Jusuf Nurkić | UTA | 0.0/18 | 0.0/5 | 0.0/6 | 0.0/11 | 0.0/1 | 0.0/0 | MIN,PTS,REB,AST,STL |
+| Julian Strawther | DEN | 0.0/14 | 0.0/5 | 0.0/3 | 0.0/2 | 0.0/0 | 0.0/0 | MIN,PTS,REB,AST |
+| Keaton Wagler | LAC | 18.9/14 | 9.0/5 | 3.0/4 | 3.0/0 | 1.0/0 | 0.0/0 | MIN,AST |
+| Gui Santos | GSW | 19.5/8 | 7.1/5 | 4.0/2 | 2.0/0 | 0.0/1 | 0.0/0 | all |
+| Pacôme Dadiet | NYK | 12.7/21 | 3.1/4 | 1.0/3 | 1.0/1 | 0.0/1 | 0.0/0 | all |
+| Jalen Slawson | IND | 18.5/21 | 5.2/4 | 4.0/6 | 1.0/4 | 1.0/0 | 1.0/0 | AST |
+| Jabari Walker | PHI | 17.5/23 | 7.5/4 | 6.0/4 | 1.0/1 | 0.0/1 | 0.0/0 | all |
+| Tacko Fall | PHI | 0.0/4 | 0.0/4 | 0.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | MIN,PTS,REB |
+| Jamal Shead | TOR | 23.8/18 | 9.2/4 | 2.0/2 | 7.0/7 | 1.0/0 | 0.0/1 | all |
+| Ben Saraf | BKN | 0.0/9 | 0.0/4 | 0.0/2 | 0.0/2 | 0.0/0 | 0.0/1 | MIN,PTS,REB,AST,BLK |
+| Luka Garza | BOS | 15.7/15 | 5.7/4 | 4.0/2 | 2.0/0 | 0.0/0 | 0.0/0 | all |
+| Onyeka Okongwu | ATL | 31.8/33 | 11.9/4 | 8.0/9 | 2.0/2 | 1.0/0 | 0.0/1 | all |
+| Corey Kispert | ATL | 15.0/12 | 7.9/4 | 1.0/0 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Quinten Post | MEM | 11.2/14 | 2.0/4 | 1.0/5 | 0.0/2 | 0.0/0 | 0.0/0 | REB,AST |
+| Morez Johnson Jr. | DAL | 18.3/26 | 5.8/4 | 5.0/4 | 1.0/4 | 0.0/0 | 0.0/0 | MIN,AST |
+| Luke Kornet | SAS | 17.8/13 | 3.9/4 | 5.0/2 | 1.0/1 | 0.0/1 | 0.0/0 | all |
+| Sidy Cissoko | POR | 28.4/30 | 8.5/4 | 3.0/3 | 2.0/2 | 1.0/1 | 0.0/0 | all |
+| Tim Hardaway Jr. | MIA | 10.5/9 | 1.9/3 | 0.0/0 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Chaz Lanier | DET | 8.1/13 | 3.1/3 | 0.0/1 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Justin Edwards | PHI | 15.2/7 | 4.7/3 | 2.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Labaron Philon Jr. | PHI | 0.5/11 | 0.0/3 | 0.0/0 | 0.0/2 | 0.0/0 | 0.0/0 | MIN,PTS,AST |
+| Ja'Kobe Walter | TOR | 33.0/24 | 11.1/3 | 4.0/3 | 2.0/3 | 1.0/0 | 0.0/0 | MIN,PTS |
+| Josh Minott | BKN | 5.6/9 | 0.0/3 | 1.0/1 | 0.0/0 | 0.0/1 | 0.0/0 | all |
+| Baylor Scheierman | BOS | 17.8/12 | 3.8/3 | 3.0/3 | 1.0/0 | 1.0/0 | 0.0/0 | all |
+| Zuby Ejiofor | ATL | 15.0/15 | 4.0/3 | 3.0/1 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| Keldon Johnson | SAS | 26.8/19 | 7.7/3 | 5.0/4 | 2.0/0 | 1.0/0 | 0.0/0 | MIN,AST |
+| Carter Bryant | SAS | 14.2/14 | 3.8/3 | 1.0/3 | 1.0/0 | 0.0/0 | 0.0/1 | all |
+| Sandro Mamukelashvili | LAL | 20.0/13 | 6.5/3 | 4.0/4 | 1.0/0 | 1.0/1 | 0.0/1 | MIN |
+| Jayson Kent | POR | 9.8/15 | 2.9/3 | 1.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Draymond Green | GSW | 24.2/27 | 3.1/3 | 4.0/5 | 6.0/2 | 1.0/1 | 0.0/1 | AST |
+| Tyler Kolek | NYK | 15.1/8 | 4.2/2 | 3.0/0 | 5.0/0 | 0.0/0 | 0.0/0 | MIN,AST |
+| Caris LeVert | MIL | 6.1/6 | 0.0/2 | 1.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Obi Toppin | IND | 20.2/15 | 11.3/2 | 4.0/3 | 1.0/1 | 0.0/0 | 0.0/0 | MIN,PTS |
+| Braden Smith | IND | 16.1/21 | 4.1/2 | 1.0/1 | 3.0/1 | 1.0/0 | 0.0/0 | all |
+| Larry Nance Jr. | IND | 11.3/8 | 3.1/2 | 1.0/2 | 0.0/2 | 0.0/0 | 0.0/0 | AST |
+| Terance Mann | BKN | 18.9/7 | 2.0/2 | 1.0/0 | 1.0/0 | 0.0/1 | 0.0/0 | all |
+| Kingston Flemings | ATL | 22.0/25 | 5.9/2 | 2.0/3 | 3.0/2 | 0.0/1 | 0.0/0 | all |
+| Joan Beringer | MIN | 18.3/13 | 3.8/2 | 6.0/4 | 0.0/0 | 0.0/0 | 1.0/1 | MIN |
+| Spencer Jones | DEN | 17.9/17 | 2.8/2 | 2.0/2 | 0.0/0 | 0.0/0 | 0.0/1 | all |
+| Ryan Nembhard | DEN | 3.3/10 | 0.0/2 | 0.0/0 | 0.0/3 | 0.0/0 | 0.0/1 | BLK |
+| Kris Dunn | LAC | 22.2/22 | 6.0/2 | 3.0/7 | 4.0/4 | 1.0/3 | 0.0/1 | PTS,REB |
+| Yanic Konan Niederhäuser | LAC | 10.6/10 | 2.0/2 | 2.0/0 | 0.0/0 | 0.0/0 | 0.0/1 | all |
+| Yves Missi | NOP | 20.4/31 | 4.7/2 | 7.0/12 | 1.0/4 | 0.0/0 | 1.0/1 | MIN,AST |
+| Will Richard | GSW | 18.8/22 | 5.2/2 | 2.0/2 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| LJ Cryer | GSW | 11.0/2 | 4.1/2 | 0.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Lawson Lovering | MEM | 0.0/20 | 0.0/2 | —/— | —/— | —/— | —/— | MIN,PTS |
+| Josh Okogie | UTA | 18.1/12 | 4.2/1 | 3.0/0 | 1.0/0 | 1.0/0 | 0.0/1 | REB |
+| Mohamed Diawara | NYK | 11.8/3 | 3.1/0 | 1.0/1 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Tyler Nickel | NYK | 7.6/1 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Nate Ament | MIL | 19.0/13 | 6.2/0 | 3.0/4 | 0.0/1 | 0.0/0 | 0.0/0 | PTS |
+| Pete Nance | MIL | 12.2/9 | 0.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| AJ Green | MIL | 6.8/5 | 2.0/0 | 0.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Adem Bona | PHI | 15.1/14 | 1.9/0 | 4.0/3 | 0.0/0 | 0.0/0 | 0.0/1 | all |
+| Keon Ellis | BKN | 17.2/17 | 3.0/0 | 1.0/1 | 1.0/1 | 1.0/0 | 0.0/0 | all |
+| Grant Nelson | BKN | 6.0/21 | 0.0/0 | 1.0/5 | 0.0/4 | 0.0/0 | 0.0/0 | MIN,AST |
+| Ron Harper Jr. | BOS | 8.2/6 | 1.9/0 | 0.0/1 | 0.0/0 | 0.0/0 | 0.0/1 | all |
+| Zyon Pullin | MIN | 4.5/5 | 1.8/0 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Harrison Barnes | SAS | 20.1/3 | 6.7/0 | 1.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | MIN,PTS |
+| Matisse Thybulle | LAL | 24.2/21 | 5.6/0 | 2.0/2 | 1.0/2 | 1.0/4 | 0.0/1 | STL |
+| Ziaire Williams | LAL | 21.7/16 | 6.5/0 | 2.0/2 | 1.0/3 | 1.0/0 | 0.0/0 | MIN,PTS |
+| Jarred Vanderbilt | LAL | 12.0/6 | 0.9/0 | 3.0/1 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Josh Green | UTA | 22.8/24 | 5.2/0 | 2.0/3 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Trevon Brazile | DEN | 15.6/4 | 3.7/0 | 4.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | MIN,REB |
+| Kobe Sanders | LAC | 15.5/3 | 5.0/0 | 2.0/0 | 2.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Trendon Watford | NOP | 15.5/18 | 5.6/0 | 3.0/6 | 1.0/3 | 0.0/0 | 0.0/0 | all |
+| Branden Carlson | POR | 9.4/1 | 2.8/0 | 2.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| John Tonje | POR | 5.7/1 | 1.9/0 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Georges Niang | GSW | 16.9/14 | 6.2/0 | 2.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Malevy Leons | GSW | 6.9/2 | 2.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+
+## 2026-11-28
+
+| Metric | Value |
+| --- | ---: |
+| Games graded | 5 |
+| Winner accuracy | 40.0% |
+| Spread MAE | 15.63 |
+| Total MAE | 10.54 |
+| MIN MAE | 5.97 |
+| PTS MAE | 4.98 |
+| REB MAE | 1.93 |
+| AST MAE | 1.33 |
+| 10–90 coverage | 87.4% |
+| Top picks hit rate | 62.5% (5/8) |
+| Top picks avg claimed confidence | 70.6% |
+| Double-double hit rate | 12.5% (1/8) |
+| Double-double avg claimed P(DD) | 34.8% |
+
+### Games
+
+| Matchup | Pred winner | Actual | Hit | Pred score | Actual score | Pred margin | Act margin | Pred total | Act total |
+| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| ORL@WAS | WAS (54%) | ORL | N | ORL 110 – WAS 114 | ORL 116 – WAS 91 | +2.4 | -25.0 | 224.7 | 207.0 |
+| BKN@CHA | CHA (55%) | BKN | N | BKN 111 – CHA 113 | BKN 118 – CHA 116 | +2.3 | -2.0 | 224.2 | 234.0 |
+| IND@CHI | CHI (52%) | CHI | Y | IND 115 – CHI 116 | IND 107 – CHI 108 | +2.0 | +1.0 | 230.6 | 215.0 |
+| OKC@MIL | OKC (61%) | MIL | N | OKC 117 – MIL 111 | OKC 111 – MIL 119 | -5.2 | +8.0 | 228.1 | 230.0 |
+| PHI@HOU | HOU (62%) | HOU | Y | PHI 114 – HOU 118 | PHI 93 – HOU 131 | +5.6 | +38.0 | 231.8 | 224.0 |
+
+### Top confident picks
+
+| Player | Matchup | Stat | Range | Actual | Hit |
+| --- | --- | --- | --- | ---: | --- |
+| Isaiah Hartenstein | OKC vs MIL | AST | 2-6 | 4 | Y |
+| Wendell Carter Jr. | ORL vs WAS | AST | 2-6 | 4 | Y |
+| Shai Gilgeous-Alexander | OKC vs MIL | AST | 2-6 | 8 | N |
+| Kevin Durant | HOU vs PHI | REB | 3-7 | 2 | N |
+| Ryan Rollins | MIL vs OKC | AST | 2-6 | 6 | Y |
+| Kyshawn George | WAS vs ORL | AST | 3-7 | 4 | Y |
+| Pascal Siakam | IND vs CHI | REB | 3-7 | 5 | Y |
+| Jalen Suggs | ORL vs WAS | AST | 3-7 | 11 | N |
+
+### Double-doubles
+
+| Player | Matchup | Pair | Claimed | Hit |
+| --- | --- | --- | ---: | --- |
+| Franz Wagner | ORL vs WAS | PTS+AST | 50.8% | N |
+| Alperen Sengun | HOU vs PHI | PTS+REB | 44.5% | N |
+| Brayden Burries | MIL vs OKC | PTS+REB | 37.7% | N |
+| Naz Reid | CHA vs BKN | PTS+REB | 32.7% | N |
+| Wendell Carter Jr. | ORL vs WAS | PTS+REB | 31.0% | N |
+| Kel'el Ware | MIL vs OKC | PTS+REB | 31.0% | Y |
+| AJ Dybantsa | WAS vs ORL | PTS+REB | 28.5% | N |
+| Isaiah Hartenstein | OKC vs MIL | PTS+REB | 21.9% | N |
+
+### Player grades (MIN / PTS / REB / AST / STL / BLK)
+
+| Player | Team | MIN pred/act | PTS | REB | AST | STL | BLK | in 10–90 (any miss listed) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Coby White | CHA | 21.9/31 | 15.3/37 | 3.0/3 | 5.0/4 | 0.0/3 | 0.0/1 | MIN,PTS,STL |
+| Shai Gilgeous-Alexander | OKC | 37.6/35 | 32.6/31 | 4.0/0 | 4.0/8 | 1.0/0 | 0.0/0 | REB,AST |
+| Kel'el Ware | MIL | 27.7/31 | 12.2/30 | 9.0/13 | 1.0/1 | 0.0/1 | 1.0/1 | PTS |
+| Julius Randle | BKN | 31.8/35 | 23.0/28 | 6.0/6 | 3.0/3 | 1.0/1 | 0.0/0 | all |
+| Ryan Rollins | MIL | 32.4/38 | 13.1/28 | 6.0/4 | 4.0/6 | 1.0/1 | 0.0/0 | PTS |
+| Naz Reid | CHA | 32.3/38 | 21.4/27 | 8.0/4 | 2.0/2 | 1.0/1 | 0.0/0 | MIN |
+| Ajay Mitchell | OKC | 29.7/33 | 17.8/24 | 4.0/4 | 3.0/6 | 1.0/1 | 0.0/0 | all |
+| Franz Wagner | ORL | 38.5/30 | 28.5/23 | 8.0/4 | 8.0/6 | 1.0/0 | 0.0/0 | MIN |
+| Michael Porter Jr. | BKN | 30.8/37 | 15.8/23 | 6.0/7 | 1.0/3 | 1.0/0 | 0.0/0 | MIN |
+| Tristan da Silva | ORL | 27.8/27 | 9.8/22 | 3.0/4 | 1.0/2 | 0.0/0 | 0.0/1 | all |
+| Matas Buzelis | CHI | 31.6/35 | 18.7/22 | 5.0/7 | 2.0/0 | 0.0/0 | 1.0/0 | all |
+| Alperen Sengun | HOU | 30.5/31 | 18.9/21 | 8.0/7 | 7.0/4 | 1.0/0 | 0.0/0 | all |
+| Brayden Burries | MIL | 37.8/37 | 22.0/20 | 9.0/7 | 3.0/5 | 1.0/2 | 0.0/0 | all |
+| Amen Thompson | HOU | 29.7/26 | 12.9/20 | 6.0/5 | 3.0/5 | 1.0/1 | 0.0/0 | all |
+| Trae Young | WAS | 29.5/31 | 13.4/19 | 2.0/3 | 7.0/7 | 1.0/1 | 0.0/0 | all |
+| Day'Ron Sharpe | BKN | 23.8/29 | 8.4/19 | 9.0/12 | 4.0/5 | 1.0/3 | 0.0/1 | PTS,STL |
+| Buddy Hield | CHI | 23.1/32 | 10.7/19 | 3.0/6 | 2.0/8 | 0.0/1 | 0.0/1 | MIN,AST |
+| Tre Jones | CHI | 23.4/36 | 12.8/19 | 2.0/2 | 5.0/8 | 1.0/1 | 0.0/1 | MIN |
+| Aaron Nesmith | IND | 26.4/35 | 9.1/19 | 3.0/6 | 2.0/4 | 0.0/1 | 0.0/1 | MIN |
+| Kelly Oubre Jr. | IND | 22.4/37 | 10.1/19 | 3.0/4 | 1.0/0 | 0.0/2 | 1.0/1 | MIN |
+| Wendell Carter Jr. | ORL | 32.6/27 | 11.8/17 | 9.0/7 | 4.0/4 | 1.0/1 | 0.0/0 | all |
+| Jevon Carter | ORL | 16.1/26 | 5.9/17 | 3.0/5 | 4.0/3 | 0.0/0 | 0.0/0 | MIN,PTS |
+| Jabari Smith Jr. | HOU | 29.9/27 | 10.9/17 | 5.0/6 | 2.0/0 | 0.0/0 | 0.0/0 | all |
+| Tyrese Maxey | PHI | 42.0/26 | 31.5/17 | 3.0/2 | 5.0/7 | 1.0/0 | 0.0/0 | MIN |
+| AJ Dybantsa | WAS | 35.0/36 | 18.6/16 | 8.0/6 | 3.0/3 | 1.0/1 | 0.0/1 | all |
+| Grayson Allen | CHA | 24.6/26 | 11.2/16 | 2.0/1 | 3.0/2 | 0.0/0 | 0.0/0 | all |
+| Egor Dëmin | BKN | 21.4/22 | 11.8/16 | 2.0/2 | 2.0/3 | 1.0/1 | 0.0/0 | all |
+| Kevin Durant | HOU | 30.9/25 | 18.9/16 | 5.0/2 | 3.0/4 | 0.0/0 | 0.0/0 | MIN |
+| Bilal Coulibaly | WAS | 21.9/27 | 5.2/15 | 4.0/4 | 1.0/1 | 1.0/0 | 1.0/0 | PTS |
+| Nikola Vučević | ORL | 14.7/26 | 4.9/15 | 4.0/9 | 1.0/2 | 0.0/1 | 0.0/0 | MIN,PTS,REB |
+| Obi Toppin | IND | 20.1/22 | 10.1/15 | 4.0/2 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Tari Eason | HOU | 21.9/23 | 7.9/15 | 5.0/4 | 1.0/4 | 1.0/0 | 1.0/2 | AST |
+| Pascal Siakam | IND | 28.9/30 | 21.2/14 | 5.0/5 | 3.0/4 | 1.0/0 | 0.0/0 | all |
+| Ivica Zubac | IND | 23.5/34 | 10.1/14 | 10.0/16 | 2.0/4 | 0.0/0 | 0.0/0 | MIN |
+| VJ Edgecombe | PHI | 40.4/31 | 14.7/14 | 7.0/4 | 5.0/7 | 1.0/0 | 0.0/0 | MIN |
+| Kentavious Caldwell-Pope | PHI | 26.6/25 | 2.1/14 | 1.0/2 | 0.0/4 | 0.0/1 | 0.0/0 | PTS,AST |
+| Kyshawn George | WAS | 35.3/30 | 19.8/13 | 5.0/5 | 5.0/4 | 1.0/1 | 0.0/2 | all |
+| Ousmane Dieng | MIL | 20.4/28 | 4.7/13 | 1.0/9 | 1.0/9 | 0.0/1 | 0.0/2 | REB,AST,BLK |
+| Alex Caruso | OKC | 19.6/24 | 5.9/13 | 3.0/3 | 2.0/4 | 1.0/1 | 0.0/0 | all |
+| Fred VanVleet | HOU | 29.2/23 | 10.9/13 | 2.0/3 | 5.0/3 | 1.0/1 | 0.0/1 | MIN |
+| Jalen Suggs | ORL | 30.0/28 | 11.8/11 | 4.0/8 | 5.0/11 | 1.0/1 | 0.0/0 | REB,AST |
+| Hannes Steinbach | CHA | 4.4/17 | 0.0/10 | 1.0/10 | 0.0/2 | 0.0/0 | 0.0/0 | MIN,PTS,REB,AST |
+| Jordan Hawkins | CHI | 14.8/16 | 5.9/10 | 1.0/3 | 1.0/0 | 0.0/0 | 0.0/1 | all |
+| Rayan Rupert | PHI | 11.6/27 | 2.1/10 | 1.0/7 | 0.0/1 | 0.0/1 | 0.0/0 | MIN,REB |
+| Alex Sarr | WAS | 23.0/29 | 8.3/9 | 6.0/4 | 1.0/1 | 1.0/0 | 1.0/1 | all |
+| Mikel Brown Jr. | BKN | 23.4/26 | 14.7/9 | 2.0/0 | 3.0/5 | 1.0/0 | 0.0/0 | all |
+| Jalen Smith | CHI | 26.0/30 | 12.7/9 | 8.0/12 | 2.0/3 | 0.0/0 | 0.0/1 | all |
+| Andrew Nembhard | IND | 28.0/38 | 11.1/9 | 1.0/1 | 6.0/9 | 0.0/2 | 0.0/0 | MIN,STL |
+| Pete Nance | MIL | 16.9/28 | 3.4/9 | 2.0/4 | 0.0/3 | 0.0/0 | 0.0/0 | MIN,AST |
+| Jared McCain | OKC | 29.0/31 | 14.8/9 | 3.0/5 | 1.0/1 | 1.0/0 | 0.0/0 | all |
+| Nique Clifford | OKC | 14.5/16 | 4.0/9 | 2.0/2 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Reed Sheppard | HOU | 18.5/19 | 7.0/9 | 2.0/3 | 3.0/6 | 1.0/1 | 0.0/0 | all |
+| Anfernee Simons | PHI | 33.5/18 | 13.8/9 | 2.0/1 | 1.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Ryan Kalkbrenner | CHA | 15.9/26 | 4.1/8 | 5.0/6 | 1.0/1 | 0.0/1 | 1.0/1 | MIN |
+| Noah Clowney | BKN | 22.1/24 | 6.6/8 | 4.0/4 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| T.J. McConnell | IND | 10.7/12 | 2.0/8 | 0.0/1 | 2.0/2 | 0.0/1 | 0.0/1 | BLK |
+| Myles Turner | MIL | 33.8/15 | 7.9/8 | 7.0/3 | 2.0/1 | 0.0/0 | 1.0/2 | all |
+| Kenrich Williams | OKC | 25.1/22 | 7.9/8 | 5.0/4 | 2.0/1 | 1.0/1 | 0.0/0 | all |
+| Adem Bona | PHI | 25.7/27 | 3.1/8 | 6.0/7 | 0.0/2 | 0.0/0 | 0.0/0 | all |
+| Labaron Philon Jr. | PHI | 13.3/21 | 5.2/8 | 1.0/2 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| Tre Johnson | WAS | 19.9/15 | 7.3/7 | 2.0/2 | 1.0/3 | 0.0/0 | 0.0/0 | AST |
+| Desmond Bane | ORL | 33.5/29 | 15.8/7 | 4.0/3 | 3.0/5 | 1.0/0 | 0.0/0 | MIN |
+| Grant Williams | CHA | 16.5/22 | 3.1/7 | 2.0/4 | 1.0/1 | 0.0/1 | 0.0/0 | all |
+| Nic Claxton | CHI | 25.8/18 | 8.8/7 | 6.0/2 | 2.0/1 | 0.0/0 | 0.0/2 | all |
+| Dailyn Swain | CHI | 0.0/12 | 0.0/7 | 0.0/1 | 0.0/1 | 0.0/0 | 0.0/0 | MIN,PTS,REB,AST |
+| Will Riley | WAS | 8.2/17 | 3.1/6 | 0.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Keon Ellis | BKN | 17.0/24 | 3.2/6 | 1.0/4 | 1.0/4 | 0.0/1 | 0.0/0 | MIN,REB,AST |
+| Grant Nelson | BKN | 9.6/20 | 1.1/6 | 1.0/2 | 0.0/1 | 0.0/0 | 0.0/2 | MIN |
+| Noa Essengue | CHI | 5.5/13 | 2.0/6 | 1.0/3 | 0.0/1 | 0.0/2 | 0.0/0 | STL |
+| Bennett Stirtz | OKC | 22.9/17 | 7.9/6 | 2.0/1 | 2.0/0 | 1.0/1 | 0.0/0 | all |
+| Micah Peavy | OKC | 20.1/24 | 3.0/6 | 4.0/9 | 0.0/1 | 0.0/0 | 0.0/1 | all |
+| Marcus Smart | HOU | 19.5/21 | 5.0/6 | 2.0/3 | 2.0/6 | 0.0/0 | 0.0/0 | AST |
+| Bruce Thornton | HOU | 4.8/6 | 2.0/6 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Jabari Walker | PHI | 28.4/23 | 10.6/6 | 8.0/5 | 1.0/0 | 0.0/2 | 0.0/0 | all |
+| Christian Anderson | CHA | 19.9/17 | 7.2/5 | 1.0/2 | 2.0/8 | 0.0/1 | 0.0/1 | AST |
+| Patrick Williams | CHI | 24.0/24 | 7.8/5 | 3.0/4 | 2.0/1 | 1.0/2 | 1.0/0 | all |
+| AJ Green | MIL | 13.9/24 | 6.7/5 | 1.0/2 | 1.0/3 | 0.0/0 | 0.0/0 | MIN,AST |
+| Deandre Ayton | WAS | 11.1/21 | 2.1/4 | 3.0/7 | 0.0/0 | 0.0/0 | 0.0/1 | MIN,REB |
+| Goga Bitadze | ORL | 15.2/33 | 3.9/4 | 5.0/11 | 1.0/1 | 0.0/0 | 0.0/4 | MIN,REB,BLK |
+| Brandon Miller | CHA | 28.7/33 | 21.5/4 | 4.0/1 | 2.0/3 | 1.0/0 | 0.0/0 | PTS |
+| Isaac Okoro | CHI | 29.6/24 | 9.8/4 | 3.0/2 | 2.0/1 | 1.0/0 | 0.0/0 | all |
+| Larry Nance Jr. | IND | 12.1/10 | 3.0/4 | 2.0/5 | 0.0/0 | 0.0/1 | 0.0/0 | REB |
+| Gary Trent Jr. | MIL | 25.6/20 | 11.1/4 | 1.0/2 | 1.0/1 | 1.0/1 | 0.0/0 | all |
+| Danny Wolf | BKN | 20.7/24 | 6.5/3 | 4.0/2 | 2.0/1 | 0.0/0 | 0.0/0 | all |
+| Jarace Walker | IND | 16.1/10 | 5.0/3 | 4.0/0 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Josh Dix | OKC | 15.2/5 | 2.0/3 | 1.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Justin Edwards | PHI | 25.0/12 | 8.4/3 | 4.0/2 | 1.0/0 | 0.0/1 | 0.0/0 | all |
+| Tre Mann | WAS | 4.1/9 | 0.0/2 | 0.0/2 | 0.0/0 | 0.0/1 | 0.0/0 | REB |
+| Sion James | CHA | 26.2/23 | 5.1/2 | 3.0/2 | 3.0/4 | 1.0/0 | 0.0/0 | all |
+| Jalen Slawson | IND | 19.9/13 | 6.0/2 | 5.0/2 | 2.0/1 | 1.0/1 | 1.0/0 | MIN |
+| Nate Ament | MIL | 24.8/20 | 9.0/2 | 4.0/7 | 0.0/1 | 0.0/0 | 0.0/1 | PTS |
+| Isaiah Hartenstein | OKC | 27.7/32 | 6.9/2 | 12.0/12 | 4.0/4 | 1.0/1 | 0.0/0 | all |
+| Clint Capela | HOU | 0.0/8 | 0.0/2 | 0.0/3 | 0.0/2 | 0.0/0 | 0.0/1 | MIN,PTS,REB,AST,BLK |
+| Bogdan Bogdanović | HOU | 11.8/13 | 6.0/2 | 2.0/3 | 1.0/2 | 0.0/1 | 0.0/0 | all |
+| Isaiah Crawford | HOU | 6.4/5 | 0.0/2 | 1.0/2 | 0.0/0 | 0.0/1 | 0.0/0 | all |
+| Jae'Sean Tate | HOU | 4.8/4 | 0.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Tacko Fall | PHI | 9.5/14 | 4.2/2 | 4.0/2 | 0.0/0 | 0.0/0 | 0.0/1 | all |
+| Caleb Love | PHI | 5.1/16 | 2.1/2 | 0.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Bub Carrington | WAS | 19.0/14 | 4.1/0 | 1.0/2 | 2.0/2 | 0.0/0 | 0.0/0 | all |
+| Khris Middleton | WAS | 16.2/8 | 3.1/0 | 2.0/0 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Anthony Gill | WAS | 4.6/4 | 0.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Jamal Cain | ORL | 20.2/6 | 4.9/0 | 3.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Jase Richardson | ORL | 14.2/4 | 3.0/0 | 1.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Alex Morales | ORL | 8.8/4 | 1.0/0 | 1.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Royce O'Neale | CHA | 19.8/7 | 4.1/0 | 3.0/2 | 1.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Oscar Tshiebwe | HOU | 8.1/7 | 4.0/0 | 3.0/0 | 0.0/0 | 0.0/1 | 0.0/0 | all |
+
+## 2026-11-30
+
+| Metric | Value |
+| --- | ---: |
+| Games graded | 6 |
+| Winner accuracy | 83.3% |
+| Spread MAE | 8.07 |
+| Total MAE | 16.14 |
+| MIN MAE | 6.88 |
+| PTS MAE | 5.00 |
+| REB MAE | 2.03 |
+| AST MAE | 1.63 |
+| 10–90 coverage | 78.3% |
+| Top picks hit rate | 62.5% (5/8) |
+| Top picks avg claimed confidence | 71.3% |
+| Double-double hit rate | 50.0% (4/8) |
+| Double-double avg claimed P(DD) | 45.7% |
+
+### Games
+
+| Matchup | Pred winner | Actual | Hit | Pred score | Actual score | Pred margin | Act margin | Pred total | Act total |
+| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| WAS@CHA | CHA (53%) | CHA | Y | WAS 110 – CHA 112 | WAS 103 – CHA 115 | +1.2 | +12.0 | 223.1 | 218.0 |
+| DEN@DET | DET (61%) | DET | Y | DEN 111 – DET 118 | DEN 99 – DET 112 | +5.2 | +13.0 | 228.9 | 211.0 |
+| OKC@BKN | OKC (57%) | OKC | Y | OKC 116 – BKN 114 | OKC 109 – BKN 101 | -3.1 | -8.0 | 230.1 | 210.0 |
+| LAL@HOU | HOU (61%) | HOU | Y | LAL 111 – HOU 118 | LAL 105 – HOU 110 | +5.0 | +5.0 | 228.6 | 215.0 |
+| SAS@MIL | SAS (70%) | MIL | N | SAS 118 – MIL 108 | SAS 125 – MIL 132 | -10.1 | +7.0 | 225.7 | 257.0 |
+| NOP@SAC | NOP (50%) | NOP | Y | NOP 114 – SAC 114 | NOP 113 – SAC 105 | -0.1 | -8.0 | 226.9 | 218.0 |
+
+### Top confident picks
+
+| Player | Matchup | Stat | Range | Actual | Hit |
+| --- | --- | --- | --- | ---: | --- |
+| Ajay Mitchell | OKC vs BKN | AST | 2-6 | 7 | N |
+| Kyshawn George | WAS vs CHA | AST | 2-6 | 5 | Y |
+| Shai Gilgeous-Alexander | OKC vs BKN | AST | 2-6 | 6 | Y |
+| Luka Dončić | LAL vs HOU | STL | 1-3 | 1 | Y |
+| Isaiah Hartenstein | OKC vs BKN | AST | 2-6 | 1 | N |
+| Daniss Jenkins | DET vs DEN | AST | 2-6 | 2 | Y |
+| Jabari Smith Jr. | HOU vs LAL | REB | 3-7 | 11 | N |
+| Jeremiah Fears | NOP vs SAC | REB | 3-7 | 3 | Y |
+
+### Double-doubles
+
+| Player | Matchup | Pair | Claimed | Hit |
+| --- | --- | --- | ---: | --- |
+| Nikola Jokić | DEN vs DET | PTS+REB | 65.5% | Y |
+| Victor Wembanyama | SAS vs MIL | PTS+REB | 59.0% | N |
+| Domantas Sabonis | SAC vs NOP | PTS+REB | 47.7% | N |
+| Anthony Davis | WAS vs CHA | PTS+REB | 44.6% | Y |
+| Cade Cunningham | DET vs DEN | PTS+AST | 42.9% | N |
+| Walker Kessler | LAL vs HOU | PTS+REB | 36.3% | Y |
+| Alperen Sengun | HOU vs LAL | PTS+REB | 36.2% | N |
+| Naz Reid | CHA vs WAS | PTS+REB | 33.2% | Y |
+
+### Player grades (MIN / PTS / REB / AST / STL / BLK)
+
+| Player | Team | MIN pred/act | PTS | REB | AST | STL | BLK | in 10–90 (any miss listed) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Zion Williamson | NOP | 32.2/38 | 20.6/34 | 5.0/12 | 3.0/5 | 1.0/1 | 0.0/0 | MIN,REB |
+| John Collins | DET | 23.9/30 | 11.3/33 | 6.0/4 | 1.0/1 | 0.0/0 | 0.0/0 | MIN,PTS |
+| Coby White | CHA | 22.6/31 | 17.9/32 | 3.0/2 | 6.0/2 | 0.0/0 | 0.0/0 | MIN,PTS,AST |
+| Darius Acuff Jr. | SAC | 35.7/40 | 27.0/32 | 3.0/2 | 7.0/7 | 1.0/2 | 0.0/0 | MIN |
+| Shai Gilgeous-Alexander | OKC | 37.7/36 | 34.5/31 | 3.0/6 | 4.0/6 | 1.0/1 | 0.0/0 | all |
+| Nikola Jokić | DEN | 35.3/36 | 22.1/28 | 10.0/18 | 8.0/5 | 1.0/2 | 0.0/0 | REB |
+| Alperen Sengun | HOU | 30.0/36 | 19.2/27 | 7.0/3 | 6.0/8 | 1.0/1 | 0.0/2 | REB |
+| Stephon Castle | SAS | 32.3/36 | 17.0/27 | 5.0/11 | 6.0/8 | 1.0/1 | 0.0/2 | REB,BLK |
+| Julian Champagnie | SAS | 29.0/35 | 8.5/27 | 3.0/5 | 2.0/4 | 0.0/0 | 0.0/0 | MIN,PTS |
+| Trae Young | WAS | 27.9/31 | 11.4/26 | 2.0/2 | 7.0/7 | 1.0/3 | 0.0/0 | PTS |
+| Luka Dončić | LAL | 36.4/37 | 34.0/26 | 6.0/1 | 6.0/9 | 2.0/1 | 0.0/0 | REB |
+| Brandon Miller | CHA | 27.8/32 | 18.9/24 | 4.0/3 | 2.0/6 | 1.0/1 | 0.0/1 | AST |
+| Michael Porter Jr. | BKN | 30.9/38 | 15.9/24 | 6.0/8 | 1.0/5 | 1.0/1 | 0.0/0 | MIN,AST |
+| Amen Thompson | HOU | 27.8/39 | 12.1/22 | 5.0/6 | 3.0/2 | 1.0/0 | 0.0/0 | MIN |
+| Ryan Rollins | MIL | 27.6/34 | 10.2/21 | 5.0/7 | 4.0/8 | 1.0/1 | 0.0/0 | all |
+| Jeremiah Fears | NOP | 31.6/37 | 15.9/21 | 5.0/3 | 6.0/6 | 1.0/0 | 0.0/0 | MIN |
+| Anthony Davis | WAS | 31.6/38 | 23.6/20 | 9.0/10 | 2.0/7 | 1.0/0 | 1.0/3 | MIN,AST,BLK |
+| Julius Randle | BKN | 30.9/35 | 21.2/20 | 5.0/5 | 3.0/4 | 1.0/2 | 0.0/0 | all |
+| Jared McCain | OKC | 29.4/25 | 14.7/20 | 3.0/3 | 1.0/1 | 1.0/0 | 0.0/0 | MIN |
+| Kel'el Ware | MIL | 25.2/29 | 9.2/20 | 7.0/11 | 1.0/5 | 0.0/2 | 0.0/2 | PTS,AST |
+| Tyler Herro | MIL | 39.6/32 | 23.5/19 | 4.0/4 | 4.0/6 | 1.0/2 | 0.0/0 | all |
+| Isaiah Joe | DET | 18.4/31 | 7.2/18 | 1.0/8 | 1.0/10 | 0.0/3 | 0.0/2 | MIN,REB,AST,STL,BLK |
+| Cameron Johnson | DEN | 28.2/36 | 10.4/18 | 3.0/3 | 2.0/1 | 1.0/4 | 0.0/0 | MIN,STL |
+| Jabari Smith Jr. | HOU | 28.7/36 | 11.2/18 | 5.0/11 | 2.0/2 | 0.0/1 | 0.0/0 | MIN,REB |
+| Austin Reaves | LAL | 30.4/40 | 15.1/18 | 2.0/0 | 3.0/4 | 0.0/0 | 0.0/0 | MIN |
+| Kyle Kuzma | MIL | 29.8/26 | 8.2/18 | 3.0/9 | 1.0/2 | 0.0/0 | 0.0/1 | REB |
+| Bryce McGowens | NOP | 0.9/34 | 0.0/18 | 0.0/2 | 0.0/2 | 0.0/0 | 0.0/1 | MIN,PTS,REB,AST,BLK |
+| AJ Dybantsa | WAS | 32.8/33 | 17.3/17 | 6.0/6 | 3.0/4 | 1.0/0 | 0.0/0 | all |
+| Sandro Mamukelashvili | LAL | 19.1/28 | 6.6/17 | 4.0/6 | 1.0/2 | 0.0/0 | 0.0/0 | MIN,PTS |
+| Ousmane Dieng | MIL | 16.3/31 | 3.1/17 | 1.0/7 | 1.0/7 | 0.0/1 | 0.0/0 | MIN,PTS,REB,AST |
+| AJ Green | MIL | 7.1/23 | 3.1/17 | 0.0/3 | 1.0/2 | 0.0/0 | 0.0/0 | MIN,PTS,REB |
+| Devin Vassell | SAS | 30.1/36 | 7.6/17 | 3.0/4 | 2.0/9 | 1.0/6 | 0.0/2 | AST,STL,BLK |
+| De'Aaron Fox | SAS | 26.9/34 | 10.2/17 | 3.0/4 | 6.0/5 | 1.0/0 | 0.0/1 | MIN |
+| Naz Reid | CHA | 34.7/29 | 21.9/16 | 8.0/10 | 3.0/4 | 1.0/1 | 0.0/0 | all |
+| Julian Strawther | DEN | 9.6/28 | 0.0/16 | 0.0/1 | 0.0/4 | 0.0/0 | 0.0/0 | MIN,PTS,AST |
+| Ajay Mitchell | OKC | 30.8/35 | 18.7/16 | 3.0/6 | 4.0/7 | 1.0/1 | 0.0/1 | all |
+| Alex Caruso | OKC | 20.7/25 | 5.9/16 | 3.0/3 | 2.0/0 | 1.0/3 | 0.0/1 | PTS |
+| Keldon Johnson | SAS | 25.5/21 | 7.5/16 | 4.0/4 | 2.0/2 | 0.0/0 | 0.0/0 | PTS |
+| Day'Ron Sharpe | BKN | 23.9/28 | 10.5/15 | 10.0/6 | 5.0/0 | 1.0/0 | 0.0/2 | AST |
+| Noah Clowney | BKN | 21.5/21 | 7.3/15 | 4.0/2 | 1.0/2 | 0.0/0 | 0.0/1 | PTS |
+| Kevin Durant | HOU | 28.6/32 | 17.2/15 | 4.0/4 | 3.0/0 | 0.0/2 | 0.0/0 | AST,STL |
+| Javonte Green | DET | 22.1/20 | 7.2/14 | 3.0/3 | 0.0/1 | 1.0/1 | 0.0/0 | all |
+| Matisse Thybulle | LAL | 23.6/22 | 5.7/14 | 2.0/4 | 1.0/0 | 2.0/2 | 1.0/0 | PTS |
+| Keegan Murray | SAC | 31.2/34 | 11.0/14 | 3.0/7 | 1.0/1 | 1.0/0 | 0.0/1 | all |
+| Precious Achiuwa | SAC | 19.8/35 | 6.0/14 | 4.0/8 | 1.0/4 | 1.0/1 | 0.0/0 | MIN,AST |
+| Kyshawn George | WAS | 29.0/33 | 15.4/13 | 4.0/4 | 4.0/5 | 0.0/2 | 0.0/0 | all |
+| Reed Sheppard | HOU | 18.5/16 | 8.1/13 | 1.0/1 | 3.0/0 | 1.0/1 | 0.0/1 | AST |
+| Carter Bryant | SAS | 4.0/23 | 1.9/12 | 1.0/4 | 0.0/1 | 0.0/1 | 0.0/2 | MIN,PTS,REB,BLK |
+| Saddiq Bey | NOP | 30.5/29 | 13.1/12 | 4.0/3 | 2.0/0 | 0.0/0 | 0.0/0 | AST |
+| Gabe Vincent | SAC | 0.0/14 | 0.0/12 | —/— | —/— | —/— | —/— | MIN,PTS |
+| Grayson Allen | CHA | 23.2/26 | 10.0/11 | 2.0/3 | 3.0/3 | 0.0/0 | 0.0/0 | all |
+| Chaz Lanier | DET | 2.0/20 | 0.0/11 | 0.0/0 | 0.0/1 | 0.0/1 | 0.0/0 | MIN,PTS,STL |
+| Ausar Thompson | DET | 28.4/29 | 10.2/10 | 8.0/3 | 5.0/6 | 1.0/2 | 0.0/1 | REB |
+| Tolu Smith | DET | 0.0/18 | 0.0/10 | 0.0/8 | 0.0/1 | 0.0/1 | 0.0/2 | MIN,PTS,REB,AST,STL,BLK |
+| Cam Whitmore | DEN | 0.0/9 | 0.0/10 | 0.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | MIN,PTS,REB |
+| Walker Kessler | LAL | 31.3/32 | 10.4/10 | 11.0/12 | 2.0/1 | 1.0/0 | 1.0/2 | all |
+| Dylan Cardwell | SAC | 4.5/30 | 2.0/10 | 2.0/10 | 0.0/0 | 0.0/1 | 0.0/1 | MIN,PTS,REB |
+| Jordan Poole | NOP | 22.8/19 | 11.3/10 | 1.0/2 | 3.0/3 | 1.0/1 | 0.0/0 | all |
+| Grant Williams | CHA | 16.4/23 | 3.0/9 | 2.0/4 | 1.0/0 | 0.0/1 | 0.0/0 | MIN |
+| Alex Sarr | WAS | 22.8/21 | 8.2/9 | 5.0/5 | 1.0/0 | 0.0/0 | 1.0/1 | all |
+| Ryan Nembhard | DEN | 3.2/35 | 0.0/9 | 0.0/3 | 0.0/8 | 0.0/1 | 0.0/0 | MIN,PTS,REB,AST |
+| Mikel Brown Jr. | BKN | 23.0/31 | 14.7/9 | 2.0/2 | 3.0/6 | 0.0/0 | 0.0/0 | MIN |
+| Egor Dëmin | BKN | 20.8/20 | 12.7/9 | 2.0/2 | 2.0/3 | 1.0/2 | 0.0/0 | all |
+| Kenrich Williams | OKC | 24.4/21 | 6.9/9 | 5.0/6 | 2.0/0 | 1.0/0 | 0.0/0 | all |
+| Bennett Stirtz | OKC | 21.7/27 | 6.9/9 | 2.0/2 | 2.0/3 | 1.0/2 | 0.0/0 | all |
+| Fred VanVleet | HOU | 26.7/32 | 10.1/9 | 2.0/1 | 4.0/10 | 1.0/1 | 0.0/1 | MIN,AST |
+| Moussa Diabaté | CHA | 28.0/30 | 6.0/7 | 8.0/7 | 2.0/6 | 1.0/2 | 0.0/0 | AST |
+| Christian Anderson | CHA | 17.6/23 | 6.0/7 | 1.0/3 | 3.0/6 | 0.0/0 | 0.0/0 | all |
+| Trevon Brazile | DEN | 6.9/28 | 1.9/7 | 2.0/11 | 0.0/0 | 0.0/1 | 0.0/2 | MIN,PTS,REB,BLK |
+| Ziaire Williams | LAL | 20.9/17 | 6.6/7 | 2.0/5 | 2.0/0 | 1.0/2 | 0.0/0 | REB |
+| Brayden Burries | MIL | 31.1/14 | 11.3/7 | 6.0/5 | 3.0/3 | 1.0/0 | 0.0/0 | MIN |
+| Pete Nance | MIL | 17.0/19 | 3.1/7 | 2.0/5 | 1.0/3 | 0.0/0 | 0.0/0 | all |
+| De'Andre Hunter | SAC | 31.4/36 | 11.0/7 | 3.0/1 | 2.0/3 | 0.0/3 | 0.0/0 | STL |
+| Derik Queen | NOP | 21.9/19 | 10.2/7 | 8.0/4 | 2.0/3 | 1.0/1 | 1.0/1 | all |
+| Trendon Watford | NOP | 11.4/22 | 1.9/7 | 1.0/6 | 0.0/2 | 0.0/1 | 0.0/1 | all |
+| Ryan Kalkbrenner | CHA | 17.5/18 | 4.0/6 | 5.0/5 | 1.0/3 | 0.0/1 | 1.0/1 | all |
+| Tre Johnson | WAS | 18.9/15 | 7.1/6 | 1.0/1 | 1.0/0 | 0.0/1 | 0.0/0 | all |
+| Khris Middleton | WAS | 15.9/16 | 2.1/6 | 2.0/1 | 1.0/0 | 0.0/2 | 0.0/0 | STL |
+| Duncan Robinson | DET | 25.3/21 | 12.3/6 | 1.0/2 | 1.0/2 | 1.0/2 | 0.0/1 | all |
+| Isaiah Hartenstein | OKC | 28.6/33 | 7.8/6 | 12.0/13 | 4.0/1 | 1.0/2 | 0.0/1 | AST |
+| Quentin Grimes | LAL | 25.1/22 | 6.3/6 | 2.0/1 | 2.0/4 | 0.0/0 | 0.0/1 | all |
+| Caris LeVert | MIL | 0.8/16 | 0.0/6 | 0.0/1 | 0.0/1 | 0.0/0 | 0.0/0 | MIN,PTS,AST |
+| Domantas Sabonis | SAC | 30.1/16 | 11.0/6 | 12.0/7 | 6.0/2 | 0.0/0 | 0.0/0 | MIN |
+| Emanuel Sharp | SAC | 18.0/12 | 5.0/6 | 1.0/0 | 1.0/0 | 1.0/2 | 0.0/1 | all |
+| Marvin Bagley III | DEN | 12.9/27 | 5.7/5 | 7.0/7 | 0.0/1 | 0.0/0 | 0.0/0 | MIN |
+| Jake LaRavia | LAL | 28.3/25 | 5.6/5 | 4.0/7 | 2.0/2 | 1.0/1 | 0.0/0 | all |
+| Luke Kornet | SAS | 17.3/23 | 5.7/5 | 6.0/3 | 2.0/2 | 0.0/0 | 0.0/1 | all |
+| Deandre Ayton | WAS | 13.5/10 | 2.0/4 | 4.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Daniss Jenkins | DET | 28.9/33 | 11.3/4 | 3.0/4 | 4.0/2 | 1.0/1 | 0.0/0 | PTS |
+| Keon Ellis | BKN | 19.0/21 | 3.3/4 | 2.0/1 | 2.0/1 | 1.0/1 | 0.0/0 | all |
+| Harrison Barnes | SAS | 20.7/12 | 7.6/4 | 2.0/3 | 1.0/1 | 0.0/0 | 0.0/0 | MIN |
+| Elijah Harkless | DET | 6.5/16 | 0.0/3 | 0.0/3 | 1.0/6 | 0.0/2 | 0.0/0 | MIN,REB,AST,STL |
+| Ronald Holland II | DET | 5.0/22 | 0.0/3 | 1.0/2 | 0.0/6 | 0.0/1 | 0.0/0 | MIN,AST |
+| Danny Wolf | BKN | 20.5/25 | 6.4/3 | 4.0/6 | 2.0/2 | 0.0/0 | 0.0/1 | all |
+| DeAndre Jordan | NOP | 0.6/26 | 0.0/3 | 0.0/11 | 0.0/1 | 0.0/1 | 0.0/0 | MIN,PTS,REB,AST,STL |
+| Tidjane Salaün | CHA | 13.0/11 | 3.0/2 | 3.0/6 | 0.0/0 | 0.0/0 | 0.0/2 | BLK |
+| Will Riley | WAS | 9.4/16 | 3.1/2 | 0.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Tyus Jones | DEN | 11.7/11 | 2.9/2 | 0.0/0 | 2.0/3 | 0.0/1 | 0.0/0 | all |
+| Alpha Diallo | DEN | 0.0/9 | 0.0/2 | 0.0/0 | 0.0/0 | 0.0/1 | 0.0/0 | MIN,PTS,STL |
+| Bryce Hopkins | DEN | 0.0/16 | 0.0/2 | 0.0/3 | 0.0/0 | 0.0/0 | 0.0/0 | MIN,PTS,REB |
+| Grant Nelson | BKN | 11.4/21 | 2.1/2 | 2.0/5 | 1.0/2 | 0.0/1 | 0.0/1 | MIN |
+| Nique Clifford | OKC | 16.1/17 | 3.9/2 | 2.0/6 | 1.0/0 | 0.0/1 | 0.0/1 | REB |
+| Tari Eason | HOU | 22.0/14 | 8.1/2 | 4.0/4 | 2.0/2 | 1.0/0 | 1.0/1 | MIN,PTS |
+| Marcus Smart | HOU | 19.4/25 | 5.1/2 | 2.0/1 | 2.0/5 | 0.0/1 | 0.0/1 | MIN,AST |
+| Clint Capela | HOU | 8.6/12 | 0.0/2 | 2.0/4 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Collin Sexton | LAL | 18.7/10 | 9.4/2 | 2.0/2 | 3.0/0 | 0.0/0 | 0.0/0 | MIN,PTS,AST |
+| Leaky Black | SAC | 17.6/9 | 3.0/2 | 2.0/2 | 1.0/1 | 1.0/1 | 0.0/1 | MIN |
+| Daeqwon Plowden | SAC | 15.9/14 | 3.0/2 | 0.0/1 | 0.0/1 | 0.0/1 | 0.0/0 | all |
+| Sion James | CHA | 24.1/17 | 4.0/1 | 3.0/2 | 3.0/0 | 0.0/0 | 0.0/0 | MIN,AST |
+| Karlo Matković | NOP | 2.3/10 | 0.0/1 | 0.0/3 | 0.0/0 | 0.0/0 | 0.0/0 | MIN,REB |
+| Bilal Coulibaly | WAS | 21.5/26 | 5.1/0 | 3.0/3 | 1.0/1 | 1.0/0 | 1.0/0 | all |
+| Zeke Nnaji | DEN | 0.0/3 | 0.0/0 | 0.0/0 | 0.0/1 | 0.0/1 | 0.0/0 | MIN,AST,STL |
+| DaRon Holmes II | DEN | 0.0/3 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Micah Peavy | OKC | 20.5/15 | 2.9/0 | 4.0/1 | 0.0/1 | 0.0/1 | 0.0/0 | all |
+| Brooks Barnhizer | OKC | 6.8/6 | 2.0/0 | 2.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Jarred Vanderbilt | LAL | 11.0/8 | 1.9/0 | 2.0/3 | 1.0/0 | 0.0/2 | 0.0/0 | STL |
+| Nate Ament | MIL | 5.4/16 | 2.1/0 | 1.0/2 | 0.0/1 | 0.0/1 | 0.0/0 | MIN |
+| Jordan McLaughlin | SAS | 2.4/8 | 0.0/0 | 0.0/1 | 0.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Tarris Reed Jr. | SAS | 0.8/9 | 0.0/0 | 0.0/3 | 0.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Ja'Kobi Gillespie | SAS | 0.0/3 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Bennedict Mathurin | NOP | 0.0/6 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | MIN |
+
+## 2026-12-01
+
+| Metric | Value |
+| --- | ---: |
+| Games graded | 8 |
+| Winner accuracy | 25.0% |
+| Spread MAE | 10.35 |
+| Total MAE | 14.40 |
+| MIN MAE | 4.84 |
+| PTS MAE | 5.03 |
+| REB MAE | 1.82 |
+| AST MAE | 1.48 |
+| 10–90 coverage | 86.8% |
+| Top picks hit rate | 62.5% (5/8) |
+| Top picks avg claimed confidence | 73.2% |
+| Double-double hit rate | 62.5% (5/8) |
+| Double-double avg claimed P(DD) | 49.4% |
+
+### Games
+
+| Matchup | Pred winner | Actual | Hit | Pred score | Actual score | Pred margin | Act margin | Pred total | Act total |
+| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| IND@CLE | CLE (62%) | IND | N | IND 113 – CLE 118 | IND 124 – CLE 107 | +5.4 | -17.0 | 230.5 | 231.0 |
+| MEM@PHI | MEM (53%) | PHI | N | MEM 116 – PHI 114 | MEM 97 – PHI 103 | -1.7 | +6.0 | 229.8 | 200.0 |
+| ATL@MIA | MIA (53%) | MIA | Y | ATL 115 – MIA 115 | ATL 100 – MIA 105 | +1.7 | +5.0 | 229.3 | 205.0 |
+| NYK@CHI | NYK (56%) | CHI | N | NYK 113 – CHI 111 | NYK 117 – CHI 123 | -3.6 | +6.0 | 223.8 | 240.0 |
+| TOR@HOU | HOU (64%) | HOU | Y | TOR 110 – HOU 116 | TOR 114 – HOU 119 | +7.4 | +5.0 | 225.0 | 233.0 |
+| LAC@PHX | PHX (59%) | LAC | N | LAC 110 – PHX 115 | LAC 104 – PHX 94 | +5.2 | -10.0 | 225.1 | 198.0 |
+| MIN@POR | POR (53%) | MIN | N | MIN 110 – POR 112 | MIN 113 – POR 104 | +1.4 | -9.0 | 222.5 | 217.0 |
+| UTA@GSW | GSW (62%) | UTA | N | UTA 106 – GSW 114 | UTA 114 – GSW 110 | +7.6 | -4.0 | 220.2 | 224.0 |
+
+### Top confident picks
+
+| Player | Matchup | Stat | Range | Actual | Hit |
+| --- | --- | --- | --- | ---: | --- |
+| Jaden McDaniels | MIN vs POR | AST | 2-6 | 2 | Y |
+| Yaxel Lendeborg | GSW vs UTA | AST | 2-6 | 3 | Y |
+| Ayo Dosunmu | MIN vs POR | AST | 2-6 | 0 | N |
+| Joel Embiid | PHI vs MEM | AST | 2-6 | 9 | N |
+| Donovan Mitchell | CLE vs IND | AST | 2-6 | 3 | Y |
+| Darryn Peterson | UTA vs GSW | AST | 2-6 | 4 | Y |
+| Giannis Antetokounmpo | MIA vs ATL | AST | 2-6 | 5 | Y |
+| James Harden | CLE vs IND | REB | 3-7 | 0 | N |
+
+### Double-doubles
+
+| Player | Matchup | Pair | Claimed | Hit |
+| --- | --- | --- | ---: | --- |
+| Giannis Antetokounmpo | MIA vs ATL | PTS+REB | 78.0% | N |
+| Karl-Anthony Towns | NYK vs CHI | PTS+REB | 74.7% | Y |
+| Jalen Johnson | ATL vs MIA | PTS+REB | 56.4% | N |
+| Donovan Clingan | POR vs MIN | PTS+REB | 45.1% | Y |
+| Alperen Sengun | HOU vs TOR | PTS+REB | 43.8% | Y |
+| Joel Embiid | PHI vs MEM | PTS+REB | 35.9% | Y |
+| Onyeka Okongwu | ATL vs MIA | PTS+REB | 30.8% | Y |
+| Josh Giddey | CHI vs NYK | PTS+AST | 30.6% | N |
+
+### Player grades (MIN / PTS / REB / AST / STL / BLK)
+
+| Player | Team | MIN pred/act | PTS | REB | AST | STL | BLK | in 10–90 (any miss listed) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Scottie Barnes | TOR | 39.7/38 | 25.2/39 | 5.0/4 | 4.0/9 | 1.0/3 | 0.0/1 | all |
+| Pascal Siakam | IND | 26.1/33 | 18.0/38 | 4.0/2 | 3.0/4 | 1.0/1 | 0.0/0 | MIN,PTS |
+| Tyrese Maxey | PHI | 30.6/38 | 20.7/29 | 2.0/2 | 5.0/4 | 1.0/2 | 0.0/0 | MIN |
+| Jalen Johnson | ATL | 37.3/37 | 23.2/29 | 10.0/9 | 6.0/7 | 1.0/0 | 0.0/0 | all |
+| Darius Garland | LAC | 30.6/33 | 18.6/28 | 2.0/2 | 6.0/7 | 0.0/1 | 0.0/0 | all |
+| Donovan Mitchell | CLE | 32.0/36 | 24.2/27 | 4.0/1 | 4.0/3 | 1.0/1 | 0.0/0 | all |
+| Giannis Antetokounmpo | MIA | 31.1/32 | 25.6/27 | 13.0/9 | 4.0/5 | 1.0/1 | 1.0/0 | all |
+| Klay Thompson | MIA | 24.0/28 | 11.5/27 | 1.0/3 | 2.0/1 | 0.0/0 | 0.0/0 | PTS |
+| Jalen Brunson | NYK | 38.2/35 | 27.2/27 | 3.0/4 | 6.0/6 | 1.0/0 | 0.0/0 | all |
+| Matas Buzelis | CHI | 29.1/32 | 16.7/26 | 5.0/5 | 1.0/3 | 0.0/0 | 0.0/2 | all |
+| Jalen Smith | CHI | 23.8/31 | 10.8/26 | 8.0/1 | 2.0/4 | 0.0/0 | 0.0/0 | MIN,PTS |
+| Toumani Camara | POR | 34.1/38 | 11.9/26 | 3.0/4 | 2.0/0 | 1.0/1 | 0.0/0 | PTS |
+| Ace Bailey | UTA | 28.1/34 | 10.6/26 | 5.0/6 | 2.0/0 | 1.0/3 | 0.0/1 | MIN,PTS,STL |
+| Dillon Brooks | PHX | 27.9/31 | 14.5/25 | 4.0/4 | 3.0/0 | 0.0/0 | 0.0/0 | AST |
+| Cedric Coward | MEM | 30.0/29 | 14.2/24 | 8.0/3 | 3.0/4 | 1.0/0 | 0.0/2 | REB,BLK |
+| Karl-Anthony Towns | NYK | 32.6/32 | 19.6/23 | 14.0/13 | 4.0/7 | 1.0/0 | 0.0/1 | all |
+| Kevin Durant | HOU | 31.1/39 | 18.8/23 | 4.0/6 | 3.0/9 | 0.0/0 | 0.0/0 | MIN,AST |
+| Mikal Bridges | NYK | 30.3/37 | 7.5/22 | 4.0/4 | 3.0/7 | 1.0/0 | 0.0/0 | PTS,AST |
+| Yaxel Lendeborg | GSW | 35.3/34 | 24.0/22 | 7.0/8 | 4.0/3 | 1.0/2 | 0.0/0 | all |
+| Cam Spencer | MEM | 27.2/27 | 12.1/21 | 3.0/0 | 6.0/7 | 1.0/0 | 0.0/0 | REB |
+| Brandin Podziemski | GSW | 27.7/36 | 8.0/21 | 2.0/3 | 2.0/5 | 0.0/2 | 0.0/0 | all |
+| Sam Merrill | CLE | 19.9/29 | 3.9/20 | 2.0/5 | 1.0/3 | 0.0/0 | 0.0/1 | MIN,PTS |
+| LeBron James | PHI | 29.8/38 | 16.1/20 | 6.0/7 | 6.0/7 | 1.0/1 | 0.0/0 | MIN |
+| Deni Avdija | POR | 35.5/35 | 18.8/20 | 4.0/15 | 4.0/7 | 0.0/1 | 0.0/2 | REB,BLK |
+| Jonathan Kuminga | MIN | 35.1/35 | 14.7/20 | 5.0/7 | 3.0/4 | 1.0/3 | 0.0/0 | STL |
+| Alperen Sengun | HOU | 34.4/39 | 21.8/19 | 8.0/10 | 7.0/8 | 1.0/0 | 0.0/1 | all |
+| Darryn Peterson | UTA | 28.8/40 | 16.4/19 | 4.0/5 | 4.0/4 | 1.0/2 | 0.0/2 | MIN,BLK |
+| Jordan Hawkins | CHI | 12.7/31 | 4.9/18 | 1.0/4 | 0.0/3 | 0.0/2 | 0.0/0 | MIN,PTS,REB,AST,STL |
+| Amen Thompson | HOU | 31.8/36 | 13.8/18 | 5.0/2 | 3.0/1 | 1.0/2 | 0.0/0 | all |
+| Miles Bridges | PHX | 28.0/32 | 11.5/18 | 7.0/6 | 3.0/4 | 1.0/1 | 0.0/0 | all |
+| Brandon Ingram | LAC | 23.1/34 | 11.7/18 | 3.0/6 | 2.0/9 | 0.0/4 | 0.0/2 | MIN,AST,STL,BLK |
+| Keyonte George | UTA | 31.9/40 | 19.3/18 | 3.0/4 | 6.0/5 | 1.0/4 | 0.0/0 | MIN,STL |
+| Brice Sensabaugh | UTA | 18.4/34 | 8.7/18 | 3.0/4 | 2.0/6 | 0.0/0 | 0.0/0 | MIN,PTS,AST |
+| Peyton Watson | CLE | 24.5/28 | 7.6/17 | 4.0/2 | 2.0/3 | 0.0/0 | 1.0/0 | all |
+| Kelly Oubre Jr. | IND | 22.8/31 | 11.0/17 | 3.0/4 | 1.0/2 | 1.0/1 | 1.0/1 | MIN |
+| Nickeil Alexander-Walker | ATL | 26.8/31 | 12.1/17 | 1.0/2 | 1.0/3 | 0.0/0 | 0.0/0 | all |
+| Luguentz Dort | ATL | 28.7/32 | 10.1/17 | 3.0/4 | 1.0/1 | 1.0/3 | 0.0/0 | all |
+| OG Anunoby | NYK | 33.7/35 | 11.2/17 | 4.0/1 | 2.0/1 | 1.0/3 | 0.0/0 | STL |
+| Rui Hachimura | LAC | 31.0/32 | 12.7/17 | 7.0/2 | 2.0/1 | 0.0/1 | 0.0/1 | REB |
+| Donovan Clingan | POR | 30.7/35 | 10.9/17 | 13.0/13 | 2.0/3 | 0.0/1 | 1.0/3 | all |
+| Jaden McDaniels | MIN | 34.1/30 | 15.6/17 | 6.0/7 | 4.0/2 | 1.0/2 | 1.0/0 | all |
+| Terrence Shannon Jr | MIN | 25.2/29 | 13.5/17 | 3.0/1 | 3.0/2 | 0.0/0 | 0.0/0 | all |
+| Dominick Barlow | PHI | 13.7/30 | 3.7/16 | 3.0/9 | 0.0/1 | 0.0/3 | 0.0/1 | MIN,PTS,REB,STL |
+| Davion Mitchell | MIA | 34.3/37 | 14.0/16 | 2.0/2 | 9.0/9 | 1.0/1 | 0.0/1 | all |
+| Tre Jones | CHI | 23.5/20 | 13.8/16 | 2.0/3 | 5.0/7 | 1.0/0 | 0.0/0 | all |
+| Bones Hyland | MIN | 19.8/22 | 10.8/16 | 1.0/5 | 4.0/8 | 1.0/2 | 0.0/0 | REB,AST |
+| Onyeka Okongwu | ATL | 33.6/34 | 14.1/15 | 9.0/10 | 2.0/2 | 1.0/2 | 0.0/2 | all |
+| Immanuel Quickley | TOR | 38.3/33 | 21.3/15 | 4.0/3 | 7.0/9 | 1.0/1 | 0.0/0 | MIN |
+| Brandon Williams | GSW | 14.4/18 | 8.0/15 | 1.0/4 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| T.J. McConnell | IND | 5.3/18 | 0.0/14 | 0.0/3 | 1.0/6 | 0.0/2 | 0.0/1 | MIN,PTS,REB,AST,STL,BLK |
+| Joel Embiid | PHI | 29.8/35 | 18.8/14 | 8.0/11 | 4.0/9 | 1.0/0 | 0.0/3 | MIN,AST,BLK |
+| Jabari Smith Jr. | HOU | 32.1/24 | 12.8/14 | 5.0/4 | 2.0/0 | 0.0/1 | 0.0/1 | MIN |
+| Taylor Hendricks | MEM | 21.6/23 | 9.1/13 | 5.0/6 | 1.0/2 | 0.0/1 | 0.0/0 | all |
+| Pelle Larsson | MIA | 20.4/29 | 2.8/13 | 1.0/1 | 1.0/3 | 0.0/0 | 0.0/0 | all |
+| Tari Eason | HOU | 21.6/26 | 7.9/13 | 4.0/11 | 2.0/3 | 1.0/1 | 1.0/1 | REB |
+| Devin Booker | PHX | 36.0/36 | 26.8/13 | 2.0/2 | 5.0/6 | 1.0/0 | 0.0/1 | PTS |
+| Jalen Green | PHX | 26.2/30 | 13.4/13 | 3.0/5 | 3.0/5 | 1.0/1 | 0.0/0 | all |
+| Rudy Gobert | MIN | 31.6/29 | 7.5/13 | 10.0/12 | 2.0/3 | 1.0/0 | 1.0/1 | all |
+| De'Anthony Melton | GSW | 21.0/24 | 4.0/13 | 2.0/1 | 2.0/3 | 0.0/2 | 0.0/1 | all |
+| Tyrese Haliburton | IND | 25.8/16 | 13.0/12 | 3.0/2 | 6.0/6 | 1.0/0 | 0.0/0 | all |
+| Ty Jerome | MEM | 30.0/27 | 24.3/12 | 3.0/4 | 4.0/4 | 1.0/3 | 0.0/1 | STL |
+| Reed Sheppard | HOU | 19.6/21 | 7.9/12 | 1.0/1 | 3.0/1 | 1.0/2 | 0.0/0 | all |
+| Ja'Kobe Walter | TOR | 32.2/34 | 10.1/12 | 3.0/2 | 2.0/1 | 1.0/2 | 0.0/0 | all |
+| Allen Graves | TOR | 17.7/29 | 2.0/12 | 2.0/7 | 0.0/0 | 0.0/2 | 0.0/0 | all |
+| Ja Morant | POR | 0.0/29 | 0.0/12 | 0.0/4 | 0.0/3 | 0.0/0 | 0.0/1 | MIN,PTS,REB,AST,BLK |
+| Meleek Thomas | CLE | 21.3/26 | 9.6/11 | 2.0/2 | 1.0/4 | 1.0/2 | 0.0/0 | AST |
+| Larry Nance Jr. | IND | 5.7/15 | 0.0/11 | 1.0/6 | 0.0/0 | 0.0/0 | 0.0/0 | MIN,PTS,REB |
+| VJ Edgecombe | PHI | 31.8/34 | 10.4/11 | 5.0/6 | 5.0/6 | 1.0/1 | 0.0/1 | all |
+| Aaron Wiggins | ATL | 25.7/21 | 12.1/11 | 3.0/3 | 2.0/1 | 1.0/0 | 0.0/0 | all |
+| Noa Essengue | CHI | 13.3/16 | 4.9/11 | 3.0/5 | 0.0/1 | 0.0/0 | 0.0/0 | all |
+| Marcus Smart | HOU | 21.7/28 | 4.9/11 | 2.0/2 | 2.0/4 | 1.0/0 | 0.0/1 | MIN |
+| Jakob Poeltl | TOR | 30.3/28 | 10.1/11 | 7.0/8 | 2.0/2 | 1.0/0 | 0.0/1 | all |
+| Derrick Jones Jr. | LAC | 25.9/28 | 7.8/11 | 4.0/3 | 1.0/0 | 1.0/1 | 0.0/2 | BLK |
+| Scoot Henderson | POR | 29.4/28 | 11.9/11 | 2.0/3 | 2.0/2 | 0.0/2 | 0.0/2 | all |
+| Trey Lyles | MIN | 22.3/24 | 6.3/11 | 4.0/9 | 1.0/3 | 0.0/0 | 0.0/0 | REB |
+| Jaylon Tyson | CLE | 20.6/31 | 4.8/10 | 2.0/6 | 1.0/2 | 0.0/1 | 0.0/0 | MIN,REB |
+| Jamal Shead | TOR | 24.6/19 | 6.1/10 | 1.0/0 | 5.0/3 | 1.0/1 | 0.0/1 | all |
+| Isaiah Jackson | LAC | 13.2/17 | 3.9/10 | 4.0/6 | 1.0/0 | 1.0/2 | 0.0/0 | all |
+| Jrue Holiday | POR | 33.6/30 | 14.8/10 | 3.0/3 | 5.0/8 | 1.0/0 | 0.0/0 | all |
+| Jarrett Allen | CLE | 24.8/32 | 8.6/9 | 7.0/12 | 1.0/3 | 0.0/1 | 0.0/1 | all |
+| Isaiah Stewart | MEM | 13.7/23 | 4.0/9 | 1.0/7 | 0.0/0 | 0.0/0 | 0.0/0 | MIN,REB |
+| Luke Kennard | PHX | 16.2/24 | 6.7/9 | 1.0/5 | 2.0/1 | 0.0/1 | 0.0/0 | MIN,REB |
+| Keaton Wagler | LAC | 18.8/15 | 7.8/9 | 3.0/2 | 2.0/1 | 0.0/0 | 0.0/0 | all |
+| Gui Santos | GSW | 13.9/25 | 2.0/9 | 2.0/5 | 0.0/3 | 0.0/3 | 0.0/1 | MIN,STL |
+| Jusuf Nurkić | UTA | 16.0/20 | 1.9/9 | 5.0/7 | 1.0/9 | 0.0/0 | 0.0/0 | AST |
+| Quenton Jackson | IND | 18.9/17 | 6.0/8 | 2.0/1 | 2.0/0 | 1.0/1 | 0.0/1 | all |
+| Obi Toppin | IND | 18.7/18 | 10.0/8 | 3.0/3 | 1.0/0 | 0.0/1 | 0.0/1 | all |
+| Kentavious Caldwell-Pope | PHI | 22.8/21 | 4.8/8 | 3.0/4 | 2.0/0 | 1.0/1 | 0.0/1 | all |
+| Bam Adebayo | MIA | 32.7/36 | 16.3/8 | 8.0/10 | 3.0/5 | 1.0/0 | 0.0/0 | all |
+| Patrick Williams | CHI | 21.3/17 | 5.9/8 | 3.0/6 | 1.0/0 | 1.0/0 | 0.0/0 | REB |
+| Bogdan Bogdanović | HOU | 12.4/12 | 3.0/8 | 1.0/1 | 1.0/0 | 0.0/2 | 0.0/0 | STL |
+| Joan Beringer | MIN | 16.7/18 | 3.7/8 | 5.0/7 | 0.0/0 | 0.0/1 | 1.0/3 | all |
+| Kyle Filipowski | UTA | 18.2/9 | 7.7/8 | 5.0/5 | 2.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Mario Hezonja | CLE | 17.9/15 | 7.7/7 | 6.0/4 | 1.0/2 | 0.0/0 | 0.0/0 | all |
+| Kris Murray | MEM | 24.1/30 | 5.1/7 | 3.0/7 | 1.0/3 | 1.0/2 | 0.0/1 | REB |
+| Landry Shamet | NYK | 31.4/28 | 9.4/7 | 2.0/5 | 2.0/5 | 0.0/1 | 0.0/0 | REB,AST |
+| Jose Alvarado | NYK | 15.2/12 | 4.7/7 | 1.0/2 | 2.0/1 | 0.0/1 | 0.0/0 | all |
+| Mohamed Diawara | NYK | 8.9/18 | 1.9/7 | 2.0/3 | 1.0/2 | 0.0/1 | 0.0/1 | MIN |
+| Draymond Green | GSW | 28.1/24 | 4.0/7 | 4.0/0 | 7.0/1 | 1.0/3 | 0.0/1 | REB,AST,STL |
+| Charles Bassey | GSW | 23.0/22 | 11.0/7 | 8.0/6 | 1.0/3 | 0.0/2 | 1.0/0 | all |
+| Aaron Nesmith | IND | 25.2/34 | 9.0/6 | 3.0/5 | 2.0/1 | 0.0/2 | 0.0/0 | MIN |
+| Zuby Ejiofor | ATL | 15.6/14 | 5.0/6 | 3.0/5 | 1.0/1 | 0.0/1 | 0.0/0 | all |
+| Josh Giddey | CHI | 28.0/31 | 10.8/6 | 6.0/4 | 8.0/12 | 0.0/1 | 0.0/1 | all |
+| Buddy Hield | CHI | 23.1/17 | 10.8/6 | 3.0/1 | 2.0/0 | 1.0/0 | 0.0/0 | all |
+| Collin Murray-Boyles | TOR | 23.7/25 | 8.1/6 | 5.0/5 | 1.0/1 | 1.0/4 | 0.0/1 | STL |
+| Jamison Battle | TOR | 23.0/24 | 9.1/6 | 2.0/4 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Oso Ighodaro | PHX | 25.0/26 | 5.8/6 | 6.0/7 | 4.0/1 | 0.0/2 | 0.0/0 | all |
+| Brook Lopez | LAC | 23.6/15 | 11.7/6 | 5.0/4 | 2.0/2 | 0.0/0 | 0.0/0 | MIN |
+| Ayo Dosunmu | MIN | 35.5/37 | 20.3/6 | 4.0/4 | 4.0/0 | 1.0/1 | 0.0/0 | PTS,AST |
+| Gary Payton II | GSW | 16.8/14 | 5.0/6 | 1.0/2 | 0.0/0 | 1.0/0 | 0.0/1 | all |
+| Jaxson Hayes | UTA | 20.3/28 | 7.7/6 | 5.0/10 | 1.0/3 | 0.0/1 | 0.0/1 | MIN,REB |
+| Andrew Nembhard | IND | 26.6/27 | 10.0/5 | 1.0/2 | 6.0/5 | 0.0/1 | 0.0/0 | all |
+| Ivica Zubac | IND | 22.8/30 | 10.0/5 | 11.0/11 | 2.0/1 | 0.0/0 | 0.0/0 | MIN |
+| Jabari Walker | PHI | 18.2/10 | 6.5/5 | 6.0/3 | 1.0/0 | 0.0/0 | 0.0/0 | MIN |
+| Jaylen Wells | MEM | 27.2/27 | 9.1/5 | 3.0/4 | 1.0/0 | 1.0/0 | 0.0/0 | all |
+| Andrew Wiggins | MIA | 24.4/23 | 5.7/5 | 2.0/4 | 1.0/1 | 0.0/1 | 0.0/0 | all |
+| Collin Gillespie | PHX | 25.0/18 | 8.7/5 | 3.0/1 | 3.0/0 | 1.0/0 | 0.0/1 | MIN,AST |
+| Khaman Maluach | PHX | 18.4/13 | 7.7/5 | 6.0/9 | 1.0/0 | 0.0/0 | 1.0/0 | all |
+| Zyon Pullin | MIN | 5.0/13 | 1.8/5 | 1.0/1 | 0.0/2 | 0.0/0 | 0.0/0 | MIN |
+| Al Horford | GSW | 19.2/16 | 5.0/5 | 4.0/5 | 2.0/3 | 0.0/0 | 1.0/1 | all |
+| Georges Niang | GSW | 19.1/14 | 7.0/5 | 2.0/0 | 1.0/0 | 0.0/1 | 0.0/0 | REB |
+| Cam Thomas | UTA | 0.0/16 | 0.0/5 | —/— | —/— | —/— | —/— | MIN,PTS |
+| Thomas Bryant | CLE | 14.2/16 | 5.8/4 | 4.0/7 | 0.0/0 | 0.0/1 | 0.0/0 | all |
+| Javon Small | MEM | 23.6/15 | 11.1/4 | 3.0/5 | 5.0/4 | 0.0/1 | 0.0/1 | MIN |
+| Ryan Conwell | MIA | 21.9/23 | 7.5/4 | 2.0/5 | 1.0/2 | 1.0/1 | 0.0/0 | REB |
+| Nic Claxton | CHI | 21.6/17 | 7.8/4 | 5.0/3 | 1.0/3 | 0.0/1 | 1.0/0 | all |
+| Sidy Cissoko | POR | 29.6/25 | 8.9/4 | 4.0/3 | 2.0/1 | 1.0/0 | 0.0/0 | all |
+| Branden Carlson | POR | 8.6/9 | 3.0/4 | 1.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Corey Kispert | ATL | 14.7/14 | 8.1/3 | 1.0/0 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Miles McBride | NYK | 15.9/16 | 3.7/3 | 1.0/2 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Trayce Jackson-Davis | TOR | 9.3/10 | 2.0/3 | 3.0/3 | 0.0/1 | 0.0/0 | 0.0/1 | all |
+| Max Strus | LAC | 22.9/30 | 7.8/3 | 4.0/5 | 3.0/4 | 0.0/0 | 0.0/0 | MIN |
+| Josh Okogie | UTA | 16.2/16 | 2.9/3 | 2.0/2 | 1.0/1 | 1.0/0 | 0.0/0 | all |
+| Tyrese Proctor | CLE | 20.4/19 | 7.7/2 | 3.0/1 | 2.0/3 | 0.0/0 | 0.0/1 | all |
+| Bobby Portis Jr. | MIA | 18.1/17 | 6.6/2 | 5.0/5 | 1.0/1 | 0.0/3 | 0.0/0 | STL |
+| Myron Gardner | MIA | 9.4/10 | 2.8/2 | 2.0/2 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Kingston Flemings | ATL | 23.7/21 | 7.0/2 | 2.0/4 | 4.0/3 | 0.0/0 | 0.0/0 | all |
+| Isaac Okoro | CHI | 24.8/27 | 6.9/2 | 2.0/5 | 1.0/2 | 0.0/1 | 0.0/2 | BLK |
+| Tyler Kolek | NYK | 12.4/10 | 4.7/2 | 4.0/0 | 6.0/3 | 0.0/0 | 0.0/0 | REB |
+| James Wiseman | NYK | 9.9/13 | 3.8/2 | 4.0/3 | 0.0/0 | 0.0/0 | 0.0/3 | BLK |
+| Kris Dunn | LAC | 23.4/24 | 5.9/2 | 4.0/7 | 4.0/1 | 1.0/1 | 0.0/1 | AST |
+| Josh Green | UTA | 21.4/3 | 3.9/2 | 1.0/0 | 1.0/1 | 0.0/0 | 0.0/0 | MIN |
+| Lawson Lovering | MEM | 0.0/14 | 0.0/2 | —/— | —/— | —/— | —/— | MIN,PTS |
+| Nikola Jović | MIA | 16.0/5 | 2.8/1 | 2.0/2 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Steven Adams | HOU | 15.6/16 | 3.9/1 | 5.0/3 | 1.0/1 | 0.0/0 | 0.0/0 | all |
+| Craig Porter Jr. | CLE | 12.6/8 | 1.9/0 | 2.0/2 | 2.0/0 | 0.0/0 | 0.0/0 | all |
+| Anfernee Simons | PHI | 20.5/20 | 8.5/0 | 1.0/1 | 1.0/1 | 0.0/0 | 0.0/0 | PTS |
+| Adem Bona | PHI | 17.0/10 | 1.9/0 | 4.0/4 | 0.0/0 | 0.0/0 | 0.0/1 | all |
+| Labaron Philon Jr. | PHI | 11.0/4 | 4.7/0 | 1.0/0 | 1.0/0 | 0.0/0 | 0.0/1 | all |
+| Olivier-Maxence Prosper | MEM | 21.3/12 | 10.1/0 | 4.0/1 | 1.0/2 | 0.0/0 | 0.0/0 | MIN,PTS,REB |
+| Jahmai Mashack | MEM | 17.1/12 | 2.0/0 | 1.0/3 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Dyson Daniels | ATL | 35.5/35 | 9.1/0 | 8.0/10 | 7.0/5 | 2.0/2 | 0.0/1 | PTS |
+| Pacôme Dadiet | NYK | 12.8/5 | 2.8/0 | 1.0/1 | 1.0/0 | 0.0/0 | 0.0/0 | all |
+| Ryan Dunn | PHX | 20.3/13 | 4.8/0 | 5.0/2 | 1.0/2 | 0.0/0 | 0.0/1 | MIN |
+| Jordan Goodwin | PHX | 19.1/17 | 5.8/0 | 4.0/2 | 2.0/1 | 1.0/0 | 0.0/0 | all |
+| Baba Miller | LAC | 6.3/12 | 2.0/0 | 1.0/2 | 0.0/1 | 0.0/0 | 0.0/1 | MIN |
+| Micah Potter | POR | 9.1/12 | 4.0/0 | 2.0/4 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Cody Williams | MIN | 4.6/4 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | 0.0/0 | all |
+| Will Richard | GSW | 22.1/12 | 7.0/0 | 2.0/4 | 1.0/2 | 1.0/1 | 0.0/0 | all |

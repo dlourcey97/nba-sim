@@ -37,7 +37,9 @@ _PUBLISH_RE = re.compile(
     r"Injury\s+Report:\s*(\d{1,2}/\d{1,2}/\d{2,4})\s+(\d{1,2}:\d{2})\s*(AM|PM)",
     re.IGNORECASE,
 )
-_TIP_RE = re.compile(r"(\d{1,2}:\d{2})\s*\(ET\)\s*([A-Z]{2,3}@[A-Z]{2,3})")
+# A tip time applies to every matchup after it until the next time. The report
+# prints 07:00 (ET) once, then lists HOU@IND, MEM@CLE, and MIL@MIA under it.
+_TIP_OR_MATCHUP = re.compile(r"(\d{1,2}:\d{2})\s*\(ET\)|\b([A-Z]{2,3}@[A-Z]{2,3})\b")
 # Evening report first. Earlier hours are fetched only when a tip is before it.
 _ANCHOR_STAMPS = ("05PM", "01PM", "06PM", "12PM", "02PM", "04PM", "07PM", "11AM", "03PM", "08PM")
 _EARLIER = ("04PM", "03PM", "02PM", "01PM", "12PM", "11AM", "10AM", "09AM")
@@ -47,6 +49,7 @@ _ANCHOR_STAMPS_MINUTE = (
     "05_30PM",
     "01_30PM",
     "06_00PM",
+    "06_30PM",
     "12_00PM",
     "02_00PM",
     "04_00PM",
@@ -133,11 +136,25 @@ def joined_pdf_text(payload: bytes) -> str:
     return re.sub(r"\s+", " ", joined).strip()
 
 
+def tips_from_text(text: str) -> dict[str, clock]:
+    """Matchup tip times. A printed time covers the games listed under it."""
+    tips: dict[str, clock] = {}
+    current: clock | None = None
+    for match in _TIP_OR_MATCHUP.finditer(text):
+        if match.group(1):
+            current = _clock_on_24h(match.group(1))
+            continue
+        if current is None:
+            continue
+        tips[match.group(2)] = current
+    return tips
+
+
 def parse_report(payload: bytes, *, game_date: date, stamp: str) -> ParsedReport | None:
     """Return the report, or None when its header date is a different day."""
     text = joined_pdf_text(payload)
     published = _published(text, game_date, stamp)
-    tips = {match.group(2): _clock_on_24h(match.group(1)) for match in _TIP_RE.finditer(text)}
+    tips = tips_from_text(text)
     if published is None or not tips:
         return None
     if published.date() != game_date:
@@ -255,9 +272,33 @@ def _stamps_needed(anchor: ParsedReport | None, tried: set[str], game_date: date
     if anchor is None:
         return [stamp for stamp in anchors if stamp not in tried]
     earliest = min(anchor.tips.values())
-    if anchor.published.time() < earliest:
-        return []
-    return [stamp for stamp in earlier if stamp not in tried and _stamp_clock(stamp) < earliest]
+    latest = max(anchor.tips.values())
+    pending: list[str] = []
+    # This file is already after the first tip, so an earlier hour still counts.
+    if anchor.published.time() >= earliest:
+        pending.extend(
+            stamp
+            for stamp in earlier
+            if stamp not in tried and _stamp_clock(stamp) < earliest
+        )
+    # A 5:30 file can miss a 6:00 scratch. Take any later file that still
+    # starts before the night's last tip. Per-game filtering drops the ones
+    # that landed after that game.
+    pool = list(anchors) + [stamp for stamp in earlier if stamp not in anchors]
+    pending.extend(
+        stamp
+        for stamp in pool
+        if stamp not in tried
+        and anchor.published.time() < _stamp_clock(stamp) < latest
+    )
+    seen: set[str] = set()
+    ordered: list[str] = []
+    for stamp in pending:
+        if stamp in seen:
+            continue
+        seen.add(stamp)
+        ordered.append(stamp)
+    return ordered
 
 
 def archive_seasons(settings, seasons: list[str], *, max_consecutive_403: int = 8) -> dict:
@@ -336,7 +377,7 @@ def _reports_for_date(
         reports.append(parsed)
         if anchor is None or parsed.published > anchor.published:
             anchor = parsed
-        if len(tried) >= 8:
+        if len(tried) >= 14:
             return reports, consecutive_403
 
 

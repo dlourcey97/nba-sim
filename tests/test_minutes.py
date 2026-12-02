@@ -11,13 +11,91 @@ from nba_sim.settings import load_settings
 from nba_sim.storage import read_rows
 from projections.build import build_game_projections
 from projections.minutes import (
+    lift_star_play_prob,
     MinutesProjection,
     allocate_team_minutes,
+    estimate_play_prob,
     normalize_team_minute_draws,
     project_minutes,
     rotation_base_minutes,
 )
 from sim.engine import simulate_game
+
+
+def test_star_makes_come_from_teammates():
+    from sim.engine import _star_fg_make_scale
+
+    class _Min:
+        def __init__(self, mean, play):
+            self.mean = mean
+            self.play_prob = play
+            self.out = False
+
+    class _Rates:
+        def __init__(self, usage, fga):
+            self.usage = usage
+            self.fga_per_min = fga
+
+    class _Player:
+        def __init__(self, usage, mean, fga):
+            self.minutes = _Min(mean, 1.0)
+            self.rates = _Rates(usage, fga)
+
+    players = [_Player(0.30, 34, 0.55), _Player(0.16, 28, 0.35), _Player(0.12, 22, 0.28)]
+    scale = _star_fg_make_scale(players, {"star_fg_scale": 1.08, "star_usage_min": 0.24})
+    assert scale[0] == pytest.approx(1.08)
+    assert scale[1] < 1.0
+    assert scale[2] < 1.0
+    weight = np.array([34 * 0.55, 28 * 0.35, 22 * 0.28])
+    # Teammates give back 78% of the boost. The rest stays in the team total.
+    assert (weight * (scale - 1.0)).sum() == pytest.approx(0.22 * weight[0] * 0.08, abs=1e-6)
+
+
+def test_star_who_already_dresses_does_not_sit():
+    assert lift_star_play_prob(0.90, usage=0.28, mean=32.0, floor=0.99) == pytest.approx(0.99)
+    assert lift_star_play_prob(0.55, usage=0.28, mean=32.0, floor=0.99) == pytest.approx(0.55)
+    assert lift_star_play_prob(0.95, usage=0.18, mean=32.0, floor=0.99) == pytest.approx(0.95)
+    assert lift_star_play_prob(0.95, usage=0.28, mean=32.0, floor=0.0) == pytest.approx(0.95)
+
+
+def test_appearance_rate_is_not_lifted_to_a_starter_floor():
+    """A true zero stays out. A partial rate moves halfway back to dressing."""
+    partial = estimate_play_prob(
+        status="available",
+        appear_rate=0.40,
+        started=False,
+        depth_rank=8,
+        base_mean=16.0,
+        minutes_cap=42.0,
+    )
+    regular = estimate_play_prob(
+        status="available",
+        appear_rate=0.80,
+        started=False,
+        depth_rank=8,
+        base_mean=16.0,
+        minutes_cap=42.0,
+    )
+    absent = estimate_play_prob(
+        status="available",
+        appear_rate=0.0,
+        started=True,
+        depth_rank=1,
+        base_mean=32.0,
+        minutes_cap=42.0,
+    )
+    dressing = estimate_play_prob(
+        status="available",
+        appear_rate=0.95,
+        started=True,
+        depth_rank=1,
+        base_mean=32.0,
+        minutes_cap=42.0,
+    )
+    assert partial == pytest.approx(0.70)
+    assert regular == pytest.approx(0.80)
+    assert absent == pytest.approx(0.0)
+    assert dressing == pytest.approx(0.96)
 
 
 def test_allocate_team_minutes_sums_to_target():
@@ -455,6 +533,9 @@ def test_fringe_sit_draw_still_normalizes_to_240():
     # The 12th man sits in some runs and plays in others.
     assert float(np.mean(draws[-1] == 0.0)) > 0.4
     assert float(np.mean(draws[-1] > 0.0)) > 0.1
+    # The sit draw stays a sit after the team is brought back to 240.
+    sat = draws[-1] == 0.0
+    assert np.all(normed[-1, sat] == 0.0)
 
 
 def test_fringe_floor_keeps_a_line_the_trim_would_zero():

@@ -139,6 +139,10 @@ class GameProjection:
     lineup_defense: dict[int, tuple[float, float, float]] = field(default_factory=dict)
     # "H" / "A" → minutes-weighted mean of those three components.
     lineup_defense_baseline: dict[str, tuple[float, float, float]] = field(default_factory=dict)
+    # Recent game-total level. None leaves the possession sim's total as-is.
+    target_total: float | None = None
+    # Season net rating plus home court. None leaves the sim margin as-is.
+    target_margin: float | None = None
 
 
 @dataclass
@@ -180,6 +184,9 @@ class ProjectionCache:
     referee_index: object | None = None
     referee_index_ready: bool = False
     schedule_by_season: dict[str, list] = field(default_factory=dict)
+    team_result_rows: dict[str, list] = field(default_factory=dict)
+    usage_residual: dict[int, tuple[float, float]] | None = None
+    usage_residual_as_of: date | None = None
     tracking_rows: list | None = None
     # Preseason box scores, by season then player. Regular-season logs never include them.
     preseason_by_season: dict[str, dict[int, list]] = field(default_factory=dict)
@@ -220,6 +227,8 @@ class ProjectionCache:
             self.pos_by_team.clear()
             self.appearances_by_team = None
             self.last_team_by_player = None
+            self.usage_residual = None
+            self.usage_residual_as_of = None
             self.season_appeared_as_of = None
             self.season_appeared_by_team = None
             # Keep rotation / game_state across as_of dates: priors are fit from
@@ -1230,12 +1239,32 @@ def _build(
         minutes_by_id = dict(zip(ordered_ids, allocated))
 
         # Usage among players expected to play (post-allocation minutes).
+        # The recent-usage pull is applied after this scale and after the
+        # EPM blend, so the team scale does not wipe the individual move.
         adjusted = _normalize_usage_for_minutes(
             adjusted,
             minutes_by_id=minutes_by_id,
             out_ids=out_ids,
             play_threshold=play_threshold,
         )
+        star_play_floor = float((config.get("minutes") or {}).get("star_play_prob_floor", 0.0))
+        if star_play_floor > 0.0:
+            from projections.minutes import lift_star_play_prob
+
+            usage_min = float((config.get("simulation") or {}).get("star_usage_min", 0.24))
+            for pid, minutes in list(minutes_by_id.items()):
+                rates = adjusted.get(pid)
+                if rates is None or minutes.out:
+                    continue
+                lifted = lift_star_play_prob(
+                    float(minutes.play_prob),
+                    usage=float(rates.usage),
+                    mean=float(minutes.mean),
+                    floor=star_play_floor,
+                    usage_min=usage_min,
+                )
+                if lifted != float(minutes.play_prob):
+                    minutes_by_id[pid] = replace(minutes, play_prob=lifted)
 
         # Roster-weighted strength: prefer ridge RAPM when available.
         roster_parts = [
@@ -1558,6 +1587,10 @@ def _build(
         defender_fg_factor=def_fg,
         defender_fg3_factor=def_fg3,
     )
+    residual = _usage_residual_index(cache, bundles, season, as_of, config)
+    if residual:
+        _apply_usage_residual(home_players, recent=residual, config=config)
+        _apply_usage_residual(away_players, recent=residual, config=config)
     log_flag = (config.get("context") or {}).get("dunks_fallback_log", True)
     if fallbacks and log_flag:
         for event in fallbacks:
@@ -1598,6 +1631,12 @@ def _build(
         defender_fg3_factor=def_fg3,
         lineup_defense=lineup_defense,
         lineup_defense_baseline=lineup_baseline,
+        target_total=_environment_total(
+            cache, settings, season, as_of, home_abbr, away_abbr, config
+        ),
+        target_margin=_net_margin(
+            cache, settings, season, as_of, home_abbr, away_abbr, config
+        ),
     )
 
 
@@ -2217,6 +2256,110 @@ def _usually_starts(bundles: list, player_id: int, team_id: int, as_of: date) ->
     if not flags:
         return False
     return sum(1 for flag in flags[-5:] if flag) >= 3
+
+
+def _apply_usage_residual(players: dict, *, recent: dict, config: dict) -> None:
+    from dataclasses import replace
+
+    from projections.usage_residual import shift_usage
+
+    ctx = config.get("context") or {}
+    rates = {pid: player.rates for pid, player in players.items()}
+    minutes = {pid: player.minutes for pid, player in players.items()}
+    out_ids = {
+        pid
+        for pid, player in players.items()
+        if player.minutes.out or str(player.status).lower() in {"out", "doubtful"}
+    }
+    shifted = shift_usage(
+        rates,
+        minutes_by_id=minutes,
+        recent=recent,
+        out_ids=out_ids,
+        prior_poss=float(ctx.get("usage_residual_prior_poss", 200)),
+        max_delta=float(ctx.get("usage_residual_max_delta", 0.06)),
+        play_threshold=float(config["minutes"].get("play_threshold", 1.0)),
+    )
+    for pid, rates in shifted.items():
+        if rates is not players[pid].rates:
+            players[pid] = replace(players[pid], rates=rates)
+
+
+def _net_margin(
+    cache: ProjectionCache,
+    settings: Settings,
+    season: str,
+    as_of: date,
+    home_abbr: str,
+    away_abbr: str,
+    config: dict,
+) -> float | None:
+    ctx = config.get("context") or {}
+    if not bool(ctx.get("margin_net_enabled", True)):
+        return None
+    from projections.net_margin import net_margin
+
+    if season not in cache.team_result_rows:
+        cache.team_result_rows[season] = read_rows(settings, "team_game_results", season)
+    return net_margin(
+        cache.team_result_rows[season],
+        as_of=as_of,
+        home_abbr=home_abbr,
+        away_abbr=away_abbr,
+        hca=float(ctx.get("kalman_hca_points", 2.8)),
+        net_prior=float(ctx.get("kalman_blend_half_life", 15.0)),
+        pace_prior=float(ctx.get("team_pace_half_life_games", 8.0)),
+    )
+
+
+def _environment_total(
+    cache: ProjectionCache,
+    settings: Settings,
+    season: str,
+    as_of: date,
+    home_abbr: str,
+    away_abbr: str,
+    config: dict,
+) -> float | None:
+    ctx = config.get("context") or {}
+    if not bool(ctx.get("environment_total_enabled", True)):
+        return None
+    from projections.environment import environment_total
+
+    if season not in cache.team_result_rows:
+        cache.team_result_rows[season] = read_rows(settings, "team_game_results", season)
+    return environment_total(
+        cache.team_result_rows[season],
+        as_of=as_of,
+        home_abbr=home_abbr,
+        away_abbr=away_abbr,
+    )
+
+
+def _usage_residual_index(cache: ProjectionCache, bundles: list, season: str, as_of: date, config: dict):
+    ctx = config.get("context") or {}
+    if not bool(ctx.get("usage_residual_enabled", False)):
+        return {}
+    if cache.usage_residual is not None and cache.usage_residual_as_of == as_of:
+        return cache.usage_residual
+    from projections.usage_residual import recent_usage_index
+
+    rows: dict[int, list] = {}
+    for bundle in bundles:
+        if bundle.season != season:
+            continue
+        for player_id, player_rows in bundle.rates_by_player.items():
+            rows.setdefault(int(player_id), []).extend(player_rows)
+    index = recent_usage_index(
+        rows,
+        as_of=as_of,
+        window=int(ctx.get("usage_residual_window", 10)),
+        min_minutes=float(ctx.get("usage_residual_min_minutes", 12)),
+        min_games=int(ctx.get("usage_residual_min_games", 4)),
+    )
+    cache.usage_residual = index
+    cache.usage_residual_as_of = as_of
+    return index
 
 
 def _normalize_usage_for_minutes(

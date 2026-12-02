@@ -169,7 +169,8 @@ def _game_section(
         "",
         "#### Projected box score",
         "",
-        "Each cell is the median, with the mean in parentheses.",
+        "Each cell is the median, with the mean in parentheses. "
+        "When he sits in at least a tenth of the runs, points add the median from the runs he plays.",
         "",
     ]
 
@@ -184,15 +185,16 @@ def _game_section(
         )
         lines.append(f"**{abbr} ({side})**")
         lines.append("")
-        lines.append("| Role | Player | MIN | PTS | REB | AST | STL | BLK |")
-        lines.append("| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |")
+        lines.append("| Role | Player | MIN | PTS | REB | AST | 3PM | STL | BLK | TOV |")
+        lines.append("| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
         for p in players:
             role = "Starter" if (started.get(p.player_id) or p.started) else "Bench"
             name = f"⚠️ {p.player_name}" if p.player_id in warn_ids else p.player_name
             lines.append(
                 f"| {role} | {name} | "
                 f"{_r(p, 'min')} | {_r(p, 'pts')} | {_r(p, 'reb')} | "
-                f"{_r(p, 'ast')} | {_r(p, 'stl')} | {_r(p, 'blk')} |"
+                f"{_r(p, 'ast')} | {_r(p, 'fg3m')} | {_r(p, 'stl')} | "
+                f"{_r(p, 'blk')} | {_r(p, 'tov')} |"
             )
         lines.append("")
     return lines
@@ -200,4 +202,9 @@ def _game_section(
 
 def _r(player: PlayerSummary, stat: str) -> str:
     summary = player.stats[stat]
-    return f"{summary.p50:.1f} ({summary.mean:.1f})"
+    text = f"{summary.p50:.1f} ({summary.mean:.1f})"
+    if stat == "pts" and player.played is not None and "pts" in player.played:
+        playing = player.played["pts"].p50
+        if abs(playing - summary.p50) >= 2.0:
+            text += f", plays {playing:.0f}"
+    return text

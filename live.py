@@ -30,7 +30,7 @@ if str(ROOT) not in sys.path:
 from nba_sim.errors import NbaSimError
 from nba_sim.settings import load_settings
 from nba_sim.storage import read_rows
-from outputs.live_report import render_live_report
+from outputs.live_report import render_live_report, save_live_grade
 from outputs.pipeline import injuries_for_date
 from projections.build import build_game_projections
 from sim.engine import simulate_game
@@ -75,7 +75,15 @@ def main(argv: list[str] | None = None) -> int:
                 f"{game['homeTeam'].get('teamTricode')} {game['homeTeam'].get('score')}."
             )
             return 0
+        starters = _starters(box)
         resume = state_now(box, actions)
+        clock = max(0, int(round(resume.clock_seconds)))
+        print(
+            f"LOADED {resume.away.abbr} {resume.away.score} @ "
+            f"{resume.home.abbr} {resume.home.score}  "
+            f"Q{resume.period} {clock // 60}:{clock % 60:02d}",
+            flush=True,
+        )
         if resume.elapsed_fraction >= 0.995 and resume.home.score != resume.away.score:
             pool.shutdown(wait=False, cancel_futures=True)
             print(f"{game_id} is at the end of regulation.")
@@ -96,7 +104,23 @@ def main(argv: list[str] | None = None) -> int:
             config=settings.config,
             resume=resume,
         )
-        print(render_live_report(projection, sim, resume, elapsed_seconds=time.perf_counter() - started))
+        report = render_live_report(
+            projection,
+            sim,
+            resume,
+            elapsed_seconds=time.perf_counter() - started,
+            starters=starters,
+        )
+        print(report)
+        saved = save_live_grade(
+            settings.repo_root / "results" / "live",
+            projection,
+            sim,
+            resume,
+            starters,
+        )
+        saved.with_suffix(".txt").write_text(report + "\n", encoding="utf-8")
+        print(f"saved {saved}")
     except (NbaSimError, requests.RequestException, ValueError) as exc:
         print(exc, file=sys.stderr)
         return 1
@@ -191,8 +215,22 @@ def _concat(parts: list) -> object:
         second_pts=player("second_pts"),
         second_reb=player("second_reb"),
         second_ast=player("second_ast"),
+        second_floor_poss=player("second_floor_poss"),
+        second_floor_n=runs_axis("second_floor_n"),
+        q4_floor_poss=player("q4_floor_poss"),
+        q4_floor_n=runs_axis("q4_floor_n"),
         possession_log=None,
     )
+
+
+def _starters(box: dict) -> set[int]:
+    found: set[int] = set()
+    game = box.get("game") or {}
+    for side in ("homeTeam", "awayTeam"):
+        for raw in (game.get(side) or {}).get("players") or []:
+            if str(raw.get("starter") or "") in {"1", "True", "true"}:
+                found.add(int(raw["personId"]))
+    return found
 
 
 def _live_feed(game_id: str) -> tuple[dict, list[dict]]:

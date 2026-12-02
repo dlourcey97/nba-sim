@@ -6,4 +6,10 @@
 #
 # 2026-10-22 CLE@PHI, DEN@OKC — start empty; fill Q resolutions after the PDF.
 
-players: []
+players:
+  - game_date: "2026-11-18"
+    team_abbr: PHI
+    player_name: Tyrese Maxey
+    player_id: 1630178
+    status: out
+    reason: ruled out

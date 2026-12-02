@@ -1,6 +1,31 @@
 # Progress
 
-Last updated 2026-11-18 — Lineup presence is on. Each rotation player's stints follow his minutes, and rebound, assist, block, and steal credit is calibrated per minute. Starter block credit is capped at 0.85 so the starter share stays inside 3%.
+Last updated 2026-12-02 — The November 18 lineup-presence commit is still `main`. Everything after it is on `unvalidated-nov` and has not passed the keep rule. Do not treat the flags below as confirmed.
+
+## Unvalidated stack (2026-12-02)
+
+Saved on branch `unvalidated-nov` before the keep-rule runs. `align_box_usage` is on. The November 10 note that says it is off is stale.
+
+On, and not yet a full 2025-26 plus 2024-25 paired run: current-season rate after 10 games, star dress probability 0.99, star field-goal scale 1.16 with teammate share 0.78 (that share was fit on 8 games and has to be refit on 2025-26), usage residual, environment total (last 8), net margin plus 2.8 home court. The play-conditional median is on. The DraftKings total override was written and removed.
+
+What was already measured, and is not a keep-rule verdict:
+
+- Current-season rate. A player with 10 games sits within about 0.4 points per 32 of his season, against about 3.5 before. A 214-game walk-forward at 400 sims, before the make rate and the dress floor: winners 70.6%, spread 11.47, total 14.77, stars 18.41 against 22.10, bust 24.1% against 7.9%.
+- Dress rate, 218 games, 400 sims, still before the make rate: winners 72.5%, Brier 0.198, spread 11.62, total 14.61, stars 19.03 against 21.87.
+- Make rate 1.16 / 0.78, 8 games, 200 runs: stars 18.82 to 21.16, team total 225.55 to 225.92 against an actual 228.38. A full teammate haircut dropped the team total to 223.51. Not confirmed.
+- Environment total against a flat total: 2022-23 14.84 vs 15.56 (+0.73 ± 0.11), 2023-24 15.00 vs 16.53 (+1.54 ± 0.14), 2025-26 15.26 vs 16.14 (+0.88 ± 0.12), 2024-25 holdout 14.95 vs 15.95 (+1.00 ± 0.13), 2026-27 15.49 vs 15.94 (+0.46 ± 0.30). Joined to the sim on 168 games, 15.60 beat the sim median 15.92. Closed form, not 1,000 sims.
+- Net margin plus home court, same closed form. 2026-27 joined to the sim, n=168: 11.33 / 68.5% against the sim median 11.76 / 66.1%. Holdout 11.25 / 66.0% against a 55.2% home base. Rest, last-8, a 1.12 scale, prior-season shrink, strength of schedule, and home/road splits failed.
+- Book total on 39 opens: 13.73 against the environment 14.49, difference +0.76 ± 0.80. Not used.
+
+Live scorecard through 2026-12-01: 270 games, winners 65.6%, spread MAE 11.52, total MAE 15.91, bias +0.67, minute CRPS 4.33, points CRPS 3.52, minute MAE 5.58, points MAE 4.87, coverage 86.2%. Through November 16: 185 games, 70.8%, spread 11.80, total 15.68, bias −2.19. November 18 through December 1: 85 games, 54.1%, spread 10.90, total 16.42, bias +6.88. November 17 and November 29 are simulated and not graded. Minnesota at Portland (`0022600325`) has no possession rows.
+
+Graded play card: 54/121, claimed 64.6%. Assists 34/68 claimed 65%, points 10/25 claimed 62%, rebounds 10/28 claimed 66%. No closing line is joined. The November 17 close file was never written onto the rows.
+
+The gap-breakdown script smoked one game and did not finish the tier table. The 80-game starter-share guardrail was last passed on November 18, before this stack.
+
+Next, in order: today's December 2 slate with the new Dunks file, then one keep-rule test at a time against this November 18 baseline, then the two-week winner drop, then an injury-aware margin, then a paper-only prop card, then score November 17 and November 29 and fill the missing possessions.
+
+## Lineup presence and counting-stat credit (2026-11-18)
 
 ## Lineup presence and counting-stat credit (2026-11-18)
 

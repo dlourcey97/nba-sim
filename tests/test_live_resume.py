@@ -47,6 +47,42 @@ def test_halftime_snapshot_ignores_the_second_half():
     assert state.home.fouls_this_period == 0
 
 
+def test_a_player_already_in_the_game_keeps_the_second_half():
+    """Sixteen minutes by half is a role, not a night that is already over."""
+    from sim.resume import PlayerLive, TeamLive, apply_resume_minutes
+
+    class _Player:
+        def __init__(self, player_id: int, mean: float) -> None:
+            self.player_id = player_id
+            self.minutes = MinutesProjection(mean, 3.0, 0.0, 42.0, False, play_prob=0.3)
+
+    # The low-minute man already played 16. His pregame draw is a sit (zeros)
+    # or a 17-minute night, so the old leftover was about 1 minute.
+    played = _Player(1, 17.0)
+    teammates = [_Player(index, 30.0) for index in range(2, 8)]
+    players = [played, *teammates]
+    minutes = np.zeros((len(players), 40), dtype=float)
+    minutes[0] = 0.0
+    minutes[1:] = 30.0
+    resume = ResumeState(
+        period=2,
+        clock_seconds=0.0,
+        home=TeamLive(team_id=10, abbr="MIL", score=56),
+        away=TeamLive(team_id=20, abbr="POR", score=60),
+        players={1: PlayerLive(player_id=1, minutes=16.0)},
+    )
+    apply_resume_minutes(
+        minutes,
+        players,
+        resume,
+        np.arange(len(players), dtype=np.int32),
+        np.array([], dtype=np.int32),
+        team_target=240.0,
+        min_minutes=0.0,
+    )
+    assert float(np.median(minutes[0])) >= 12.0
+
+
 def test_pregame_seed_is_stable_and_resume_keeps_the_lead():
     projection = _projection()
     first = simulate_game(projection, runs=30, seed=7, config={})

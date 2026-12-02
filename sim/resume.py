@@ -187,6 +187,16 @@ def apply_resume_minutes(
         not_in_yet = line is None or (played <= 0.5 and int(player.player_id) not in on_court)
         if not_in_yet and frac >= 0.45:
             raw *= 0.35
+        elif played >= 8.0 and frac >= 0.20:
+            # He has a role tonight. The pregame total is often already used
+            # up by halftime, which was leaving him about a minute for the
+            # rest of the game. Continue the pace he has already played,
+            # and keep the pregame draw when that leftover is larger.
+            pace_total = min(float(player.minutes.max_minutes), played / frac)
+            pace_total = max(pace_total, float(player.minutes.mean))
+            still_out = max(0.0, pace_total - played)
+            if still_out > 0.0:
+                raw = np.maximum(raw, still_out)
         if int(player.player_id) in on_court:
             raw = np.maximum(raw, 4.0 * remain_frac)
         playing = int(resume.period_index) + 1
@@ -276,7 +286,10 @@ def pin_on_court(
     if not np.any(mask):
         return
     for bucket in (0, 1):
-        grid[mask, period_index, bucket, :] = five
+        if grid.ndim == 5:
+            grid[mask, period_index, bucket, :, :] = five
+        else:
+            grid[mask, period_index, bucket, :] = five
 
 
 def seed_resume_score(

@@ -262,6 +262,7 @@ def simulate_game(
     packed["defender_impact_weight"] = float(
         (cfg.get("context") or {}).get("defender_impact_weight", 0.55)
     )
+    packed["fg_make_scale"] = _star_fg_make_scale(players, sim_cfg)
     if bool((cfg.get("context") or {}).get("help_defense_enabled", False)):
         packed["help_fg_mean"] = _side_factor_mean(players, packed["def_fg_factor"])
         packed["help_fg3_mean"] = _side_factor_mean(players, packed["def_fg3_factor"])
@@ -592,6 +593,8 @@ def simulate_game(
         second_reb = reb - half_reb
         second_ast = ast - half_ast
 
+    # Overtime is decided from the possession scores. The environment shift
+    # below only moves the published total, after this loop.
     overtime = np.zeros(n_runs, dtype=bool)
     ot_periods = np.zeros(n_runs, dtype=np.int32)
     tied = home_pts == away_pts
@@ -702,6 +705,35 @@ def simulate_game(
             ],
             final_home_pts=int(round(float(home_pts[trace_i]))),
             final_away_pts=int(round(float(away_pts[trace_i]))),
+        )
+
+    target_total = getattr(projection, "target_total", None)
+    use_environment = bool((cfg.get("context") or {}).get("environment_total_enabled", True))
+    if resume is None and target_total is not None and use_environment:
+        from projections.environment import recenter_scores
+
+        recenter_scores(
+            home_pts,
+            away_pts,
+            pts,
+            [p.home_away for p in players],
+            float(target_total),
+            home_period_pts,
+            away_period_pts,
+        )
+    target_margin = getattr(projection, "target_margin", None)
+    use_margin = bool((cfg.get("context") or {}).get("margin_net_enabled", True))
+    if resume is None and target_margin is not None and use_margin:
+        from projections.environment import recenter_margin
+
+        recenter_margin(
+            home_pts,
+            away_pts,
+            pts,
+            [p.home_away for p in players],
+            float(target_margin),
+            home_period_pts,
+            away_period_pts,
         )
 
     return GameSimResult(
@@ -1326,6 +1358,44 @@ def _lineups_stints(
     for stint in range(n_stints):
         out[:, stint, :] = pool[top[:, :, stint]].T
     return out
+
+
+def _star_fg_make_scale(players: list, sim_cfg: dict) -> np.ndarray:
+    """Boost a scorer's make rate and take those makes from his teammates.
+
+    The field-goal rate on the box is what he has made. The sim was about
+    8% short of that on high-usage shots while the team total was already
+    right, so the points have to move inside the roster.
+    """
+    n_players = len(players)
+    scale = np.ones(n_players, dtype=float)
+    boost = float(sim_cfg.get("star_fg_scale", 1.0))
+    if abs(boost - 1.0) < 1e-9 or n_players == 0:
+        return scale
+    cut = float(sim_cfg.get("star_usage_min", 0.24))
+    weight = np.zeros(n_players, dtype=float)
+    star = np.zeros(n_players, dtype=bool)
+    for index, player in enumerate(players):
+        minutes = float(player.minutes.mean) * max(float(player.minutes.play_prob), 0.0)
+        weight[index] = max(minutes, 0.0) * max(float(player.rates.fga_per_min), 0.05)
+        star[index] = (
+            float(player.rates.usage) >= cut
+            and float(player.minutes.mean) >= 20.0
+            and not player.minutes.out
+        )
+    if not np.any(star) or float(weight[~star].sum()) <= 1e-6:
+        return scale
+    extra = float(weight[star].sum()) * (boost - 1.0)
+    role = float(weight[~star].sum())
+    if extra <= 0.0:
+        return scale
+    # A block deletes the shot before the make rate is applied, and stars
+    # attack the rim, so part of the boost never becomes points. Charging
+    # teammates for the whole boost was pulling the team total down.
+    kept = float(np.clip(sim_cfg.get("star_fg_role_share", 0.78), 0.0, 1.0))
+    scale[star] = boost
+    scale[~star] = max(0.90, 1.0 - kept * extra / role)
+    return scale
 
 
 def _group_dispersion(
@@ -2378,6 +2448,9 @@ def _vector_possession(
     if player_hot is not None:
         # Per-player tonight shooting draw (negative-binomial-like overdispersion).
         fg_pct = fg_pct * player_hot[users, np.arange(n_runs)]
+    make_scale = packed.get("fg_make_scale")
+    if make_scale is not None:
+        fg_pct = fg_pct * make_scale[users]
     fg_pct = np.clip(fg_pct, 0.15, 0.85)
     # Shooting-foul rate from expected FTA/use (≈2 FTA per foul on average).
     shoot_foul_prob = np.clip(packed["ft_rate"][users] / 2.05 * 0.80, 0.02, 0.35)
@@ -2405,8 +2478,8 @@ def _vector_possession(
         players = def_lineups[is_blk, pick]
         np.add.at(blk, (players, runners), 1)
 
-    # Miss path: block or natural miss -> rebound (unless shooting foul on the miss).
     is_make = remaining & ~is_blk & (rng.random(n_runs) < fg_pct)
+    # Miss path: block or natural miss -> rebound (unless shooting foul on the miss).
     is_miss = remaining & ~is_make
     is_foul = remaining & ~is_blk & (rng.random(n_runs) < shoot_foul_prob)
 

@@ -199,6 +199,7 @@ def player_baseline_and_form(
     fallback_weight = min(weights) * 0.25 if weights else 0.05
 
     baseline_vectors: list[tuple[RateVector, float]] = []
+    current_vectors: list[tuple[RateVector, float]] = []
     form_acc = empty_accumulator()
     form_games = 0
 
@@ -245,6 +246,14 @@ def player_baseline_and_form(
         season_weight = base_w * reliability
         if season_weight > 0:
             baseline_vectors.append((season_vector, season_weight))
+            if bundle.season == current_season:
+                current_vectors.append((season_vector, season_weight))
+
+    # A real current-season sample replaces the older seasons. The form mix
+    # below is still this season's recent games against that season rate.
+    trusted_games = float(blend_cfg.get("current_season_rate_games", 10))
+    if form_games >= trusted_games and current_vectors:
+        baseline_vectors = current_vectors
 
     prior = priors.get(position_bucket(position)) or priors.get("G") or RateVector()
     # Season weights sum to ~1. Shrink toward the position prior using

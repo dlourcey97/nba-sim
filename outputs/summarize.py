@@ -45,6 +45,9 @@ class PlayerSummary:
     stats: dict[str, StatSummary]
     thresholds: dict[str, dict[str, float]]
     started: bool = False
+    # Distribution on the runs where he played. Empty when the sit share is thin.
+    played: dict[str, StatSummary] | None = None
+    played_runs: int = 0
 
 
 @dataclass
@@ -98,6 +101,7 @@ def summarize_game(
         arrays["pa"] = arrays["pts"] + arrays["ast"]
         arrays["ra"] = arrays["reb"] + arrays["ast"]
         stats = {name: _summary(arrays[name]) for name in PLAYER_STATS}
+        played, played_runs = _played_summary(arrays)
         probs: dict[str, dict[str, float]] = {}
         for stat_name, cutoff in threshold_list:
             if stat_name not in arrays:
@@ -116,6 +120,8 @@ def summarize_game(
                 stats=stats,
                 thresholds=probs,
                 started=bool(proj.started) if proj is not None else False,
+                played=played,
+                played_runs=played_runs,
             )
         )
     return GameSummary(
@@ -135,6 +141,28 @@ def summarize_game(
         total=_summary(total),
         players=players,
     )
+
+
+def _played_summary(
+    arrays: dict[str, np.ndarray],
+) -> tuple[dict[str, StatSummary] | None, int]:
+    """Median if he plays, beside the mixture that includes the sit runs.
+
+    A sit share under 10 percent leaves the mixture and the playing number
+    on top of each other, so it is not stored.
+    """
+    minutes = arrays["min"]
+    played_mask = minutes > 0.0
+    played_runs = int(np.count_nonzero(played_mask))
+    sits = len(minutes) - played_runs
+    if played_runs < 200 or sits < 0.10 * len(minutes):
+        return None, played_runs
+    played = {
+        name: _summary(arrays[name][played_mask])
+        for name in PLAYER_STATS
+        if name in arrays
+    }
+    return played, played_runs
 
 
 def _summary(values: np.ndarray) -> StatSummary:
@@ -174,6 +202,12 @@ def summary_to_json_dict(summary: GameSummary) -> dict[str, Any]:
                 "home_away": player.home_away,
                 "started": player.started,
                 "stats": {name: stat.as_dict() for name, stat in player.stats.items()},
+                "played": (
+                    None
+                    if player.played is None
+                    else {name: stat.as_dict() for name, stat in player.played.items()}
+                ),
+                "played_runs": player.played_runs,
                 "thresholds": player.thresholds,
             }
             for player in summary.players

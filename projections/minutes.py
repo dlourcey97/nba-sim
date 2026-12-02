@@ -53,6 +53,27 @@ class MinutesProjection:
         return draws
 
 
+def lift_star_play_prob(
+    play_prob: float,
+    *,
+    usage: float,
+    mean: float,
+    floor: float,
+    usage_min: float = 0.24,
+) -> float:
+    """A high-usage scorer who is already likely to dress does not sit.
+
+    On the 2026-27 walk-forward that group played 309 of 310 games, and the
+    sit coin still zeroed about 6% of the sims. A probability under 0.80
+    stays on the appearance rate, so a month-long absence still sits.
+    """
+    if floor <= 0.0 or float(mean) < 20.0 or float(usage) < float(usage_min):
+        return float(play_prob)
+    if float(play_prob) < 0.80:
+        return float(play_prob)
+    return float(max(float(play_prob), min(float(floor), 0.995)))
+
+
 def estimate_play_prob(
     *,
     status: str | None,
@@ -71,26 +92,21 @@ def estimate_play_prob(
     if status_norm in {"out", "doubtful"}:
         return 0.0
     appear = float(np.clip(appear_rate, 0.0, 1.0))
-    # Rotation prior when appearance history is missing (rookies / new team).
-    if started or (depth_rank <= 4 and base_mean >= 26.0):
-        role = 0.98
-    elif depth_rank <= 7 and base_mean >= 18.0:
-        role = 0.94
-    elif base_mean >= 10.0:
-        role = 0.88
-    elif base_mean > 0:
-        role = 0.55
-    else:
-        role = 0.20
-    # Available players: dress at their recent appear rate. Do not haircut a
-    # 90% appearance guy down to ~80% via a role blend — that invented DNPs,
-    # redistributed boards/points to starters, and broke role-share reconcile.
-    base = appear if appear > 0 else role
-    if started or base_mean >= 24.0:
+    # A zero over a real team window means he missed those games. It is not
+    # missing data. The old fallback replaced that zero with a starter prior,
+    # then the floor below lifted it to 0.96, so a month-long absence still
+    # drew a full minute line.
+    base = appear
+    # One or two games in the last ten is a return, not a coin flip. The
+    # 2026-27 walk-forward had that group dress about halfway back to always,
+    # while a true zero stayed near zero and the 80%+ group was already right.
+    if 0.0 < appear < 0.80:
+        base = 0.5 + 0.5 * appear
+    # Floors only apply once he has actually been dressing. A 90% starter
+    # stays at 0.96.
+    if (started or base_mean >= 24.0) and appear >= 0.90:
         base = max(base, 0.96)
-    elif base_mean >= 14.0:
-        base = max(base, 0.88)
-    elif base_mean >= 8.0:
+    elif base_mean >= 8.0 and appear >= 0.70:
         base = max(base, 0.70)
     if status_norm == "questionable":
         base = min(base, 0.62) * 0.90
@@ -1415,7 +1431,9 @@ def normalize_team_minute_draws(
     n_players, n_runs = result.shape
     for run in range(n_runs):
         col = result[:, run]
-        available = ~out
+        # A sit draw is exact 0. Cap room used to hand that minute line back
+        # to the same player, so P(plays) never survived team normalization.
+        available = (~out) & (col > 1e-6)
         if not np.any(available):
             continue
         col = _normalize_vector(
