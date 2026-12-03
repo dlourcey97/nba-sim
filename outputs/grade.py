@@ -889,6 +889,10 @@ def _edge_report_lines(nights: Sequence[NightGrade]) -> list[str]:
 
     lines.append("")
     lines.extend(approach_scoreboard_lines(rows))
+    from outputs.market_plays import market_scoreboard_lines
+
+    lines.append("")
+    lines.extend(market_scoreboard_lines(Path(__file__).resolve().parents[1]))
     return lines
 
 

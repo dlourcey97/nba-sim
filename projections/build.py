@@ -143,6 +143,9 @@ class GameProjection:
     target_total: float | None = None
     # Season net rating plus home court. None leaves the sim margin as-is.
     target_margin: float | None = None
+    # Injury shift already added into the targets. Zero when the flag is off.
+    injury_margin_delta: float = 0.0
+    injury_total_delta: float = 0.0
 
 
 @dataclass
@@ -185,6 +188,11 @@ class ProjectionCache:
     referee_index_ready: bool = False
     schedule_by_season: dict[str, list] = field(default_factory=dict)
     team_result_rows: dict[str, list] = field(default_factory=dict)
+    injury_ratings: dict | None = None
+    injury_ratings_season: str | None = None
+    injury_rotation: dict | None = None
+    injury_rotation_season: str | None = None
+    injury_log_rows: list | None = None
     usage_residual: dict[int, tuple[float, float]] | None = None
     usage_residual_as_of: date | None = None
     tracking_rows: list | None = None
@@ -1627,6 +1635,14 @@ def _build(
         list(home_players.values()) + list(away_players.values()),
         key=lambda row: (row.home_away != "H", -row.minutes.mean, row.player_name),
     )
+    if cache.injury_log_rows is None:
+        season_logs: list = []
+        for bundle in bundles:
+            if bundle.season != season:
+                continue
+            for rows in bundle.logs_by_player.values():
+                season_logs.extend(rows)
+        cache.injury_log_rows = season_logs
     lineup_defense, lineup_baseline = _lineup_defense_for_game(
         settings,
         season=season,
@@ -1635,7 +1651,7 @@ def _build(
         cache=cache,
         config=config,
     )
-    return GameProjection(
+    projection = GameProjection(
         season=season,
         game_id=game_id,
         game_date=game_date,
@@ -1663,6 +1679,30 @@ def _build(
             cache, settings, season, as_of, home_abbr, away_abbr, config
         ),
     )
+    margin_delta, total_delta = _injury_targets(
+        cache,
+        settings,
+        season,
+        as_of,
+        home_players,
+        away_players,
+        home_abbr,
+        away_abbr,
+        config,
+    )
+    if margin_delta or total_delta:
+        projection = replace(
+            projection,
+            target_margin=None
+            if projection.target_margin is None
+            else projection.target_margin + margin_delta,
+            target_total=None
+            if projection.target_total is None
+            else projection.target_total + total_delta,
+            injury_margin_delta=margin_delta,
+            injury_total_delta=total_delta,
+        )
+    return projection
 
 
 def _lineup_defense_for_game(
@@ -2326,6 +2366,75 @@ def _apply_usage_residual(
     for pid, rates in shifted.items():
         if rates is not players[pid].rates:
             players[pid] = replace(players[pid], rates=rates)
+
+
+def _injury_targets(
+    cache: ProjectionCache,
+    settings: Settings,
+    season: str,
+    as_of: date,
+    home_players: dict[int, PlayerProjection],
+    away_players: dict[int, PlayerProjection],
+    home_abbr: str,
+    away_abbr: str,
+    config: dict,
+) -> tuple[float, float]:
+    """Points added to the published margin and total. Zero when the flag is off."""
+    ctx = config.get("context") or {}
+    if not bool(ctx.get("injury_margin_enabled", False)):
+        return 0.0, 0.0
+    from projections.injury_margin import Impact, game_shift, team_gap
+
+    if cache.injury_ratings is None or cache.injury_ratings_season != season:
+        from projections.injury_margin import load_impact_ratings
+
+        cache.injury_ratings = load_impact_ratings(settings, season)
+        cache.injury_ratings_season = season
+    if cache.injury_rotation is None or cache.injury_rotation_season != season:
+        from projections.injury_margin import build_rotation_table
+
+        if not cache.injury_log_rows:
+            return 0.0, 0.0
+        cache.injury_rotation = build_rotation_table(cache.injury_log_rows)
+        cache.injury_rotation_season = season
+    ratings = cache.injury_ratings or {}
+    table = cache.injury_rotation or {}
+    if not ratings or not table:
+        return 0.0, 0.0
+    from projections.net_margin import published_pace
+
+    pace = published_pace(
+        cache.team_result_rows.get(season) or [],
+        as_of=as_of,
+        home_abbr=home_abbr,
+        away_abbr=away_abbr,
+        pace_prior=float(ctx.get("team_pace_half_life_games", 8.0)),
+    )
+
+    def sitting(players: dict[int, PlayerProjection]) -> set[int]:
+        return {
+            int(player_id)
+            for player_id, player in players.items()
+            if str(player.status or "").strip().lower() in {"out", "doubtful"}
+        }
+
+    home = team_gap(
+        table,
+        ratings,
+        team=home_abbr,
+        roster_ids=list(home_players),
+        sitting=sitting(home_players),
+        as_of=as_of,
+    )
+    away = team_gap(
+        table,
+        ratings,
+        team=away_abbr,
+        roster_ids=list(away_players),
+        sitting=sitting(away_players),
+        as_of=as_of,
+    )
+    return game_shift(home if isinstance(home, Impact) else home, away, pace=pace)
 
 
 def _net_margin(

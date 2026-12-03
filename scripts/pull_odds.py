@@ -265,6 +265,113 @@ def pull(date: str, *, close: bool, event_ids: set[str] | None = None) -> dict:
     return payload
 
 
+def _dk_board_row(event: dict) -> dict | None:
+    """DraftKings spread, from the home team's point, and the game total."""
+    home_name = str(event.get("home_team") or "")
+    book = next(
+        (item for item in event.get("bookmakers") or [] if item.get("key") == "draftkings"),
+        None,
+    )
+    if book is None or not home_name:
+        return None
+    row: dict = {}
+    for market in book.get("markets") or []:
+        key = market.get("key")
+        outcomes = market.get("outcomes") or []
+        if key == "spreads":
+            home = next((item for item in outcomes if item.get("name") == home_name), None)
+            away = next((item for item in outcomes if item.get("name") != home_name and item.get("point") is not None), None)
+            if home is None or home.get("point") is None:
+                continue
+            row["spread_point"] = float(home["point"])
+            row["spread_home_price"] = int(home.get("price") or 0)
+            row["spread_away_price"] = int((away or {}).get("price") or 0)
+        elif key == "totals":
+            over = next((item for item in outcomes if str(item.get("name") or "").lower() == "over"), None)
+            under = next((item for item in outcomes if str(item.get("name") or "").lower() == "under"), None)
+            if over is None or over.get("point") is None:
+                continue
+            row["total_point"] = float(over["point"])
+            row["over"] = int(over.get("price") or 0)
+            row["under"] = int((under or {}).get("price") or 0)
+    if "spread_point" not in row and "total_point" not in row:
+        return None
+    return row
+
+
+def pull_board_markets(date: str) -> dict | None:
+    """One slate-wide spreads and totals call. Two credits. Stops under 20% left.
+
+    The previous number is kept so a later pull can see whether DraftKings moved.
+    """
+    settings = load_settings()
+    key = _key()
+    folder = Path(settings.data_dir) / "odds_cache" / date
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / "markets.json"
+    previous = {}
+    if target.is_file():
+        try:
+            previous = json.loads(target.read_text(encoding="utf-8")).get("games") or {}
+        except json.JSONDecodeError:
+            previous = {}
+    room_request = urllib.request.Request(
+        "https://api.the-odds-api.com/v4/sports?" + urllib.parse.urlencode({"apiKey": key})
+    )
+    with urllib.request.urlopen(room_request, timeout=30) as response:
+        quota = {
+            "remaining": int(response.headers.get("x-requests-remaining") or 0),
+            "used": int(response.headers.get("x-requests-used") or 0),
+            "last": int(response.headers.get("x-requests-last") or 0),
+        }
+    _report("market room", quota)
+    if _room(quota) < 0.20:
+        print("quota below 20%, skipped spread and total", flush=True)
+        return None
+    events, quota = _get(
+        "/odds",
+        {"regions": "us", "markets": "spreads,totals", "oddsFormat": "american"},
+        key,
+    )
+    _report("spread total", quota)
+    wanted = {}
+    for row in __import__("nba_sim.storage", fromlist=["read_rows"]).read_rows(
+        settings, "schedule", settings.current_season
+    ):
+        if str(row.get("game_date"))[:10] == date:
+            wanted[(row["away_abbr"], row["home_abbr"])] = str(row["game_id"])
+    games = {}
+    for event in events:
+        away = ABBR.get(event.get("away_team"))
+        home = ABBR.get(event.get("home_team"))
+        if (away, home) not in wanted:
+            continue
+        parsed = _dk_board_row(event)
+        if parsed is None:
+            continue
+        matchup = f"{away}@{home}"
+        prior = previous.get(matchup) or {}
+        parsed["game_id"] = wanted[(away, home)]
+        parsed["event_id"] = event.get("id")
+        if prior.get("spread_point") is not None and abs(float(prior["spread_point"]) - float(parsed.get("spread_point") or 0)) > 1e-9:
+            parsed["previous_spread"] = prior.get("spread_point")
+        else:
+            parsed["previous_spread"] = prior.get("previous_spread", prior.get("spread_point"))
+        if prior.get("total_point") is not None and abs(float(prior["total_point"]) - float(parsed.get("total_point") or 0)) > 1e-9:
+            parsed["previous_total"] = prior.get("total_point")
+        else:
+            parsed["previous_total"] = prior.get("previous_total", prior.get("total_point"))
+        games[matchup] = parsed
+    payload = {
+        "pulled_at": datetime.now(timezone.utc).isoformat(),
+        "quota": quota,
+        "games": games,
+    }
+    target.write_text(json.dumps(payload) + "\n", encoding="utf-8")
+    print(f"wrote {target} games={len(games)}", flush=True)
+    return {"previous": previous, "games": games, "quota": quota}
+
+
 def pull_cached_events(date: str, event_ids: set[str] | None = None) -> dict:
     """Refresh props for events already on the open board. Skips the lines call."""
     settings = load_settings()

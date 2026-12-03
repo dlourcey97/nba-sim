@@ -1,4 +1,4 @@
-"""Install the 20-minute injury monitor for 11:00 AM through 10:00 PM Central."""
+"""Install the 15-minute injury monitor for 11:00 AM through 10:00 PM Central."""
 
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ BODY = f"""<?xml version="1.0" encoding="UTF-8"?>
   <array>
 """
 for hour in range(11, 23):
-    for minute in (0, 20, 40):
+    for minute in (0, 15, 30, 45):
         BODY += (
             "    <dict>\n"
             f"      <key>Hour</key><integer>{hour}</integer>\n"

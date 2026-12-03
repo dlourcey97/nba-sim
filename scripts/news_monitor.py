@@ -9,8 +9,11 @@ consensus and plain plays off the open board.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
+import urllib.parse
+import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -62,12 +65,45 @@ from projections.build import build_game_projections  # noqa: E402
 from pull_odds import pull_cached_events  # noqa: E402
 
 
+def _telegram(text: str) -> None:
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        print("telegram not configured", flush=True)
+        return
+    body = urllib.parse.urlencode({"chat_id": chat_id, "text": text[:4000]}).encode()
+    request = urllib.request.Request(
+        f"https://api.telegram.org/bot{token}/sendMessage",
+        data=body,
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=30):
+            return
+    except Exception as exc:
+        print(f"telegram failed: {exc}", flush=True)
+
+
 def _notify(text: str) -> None:
     safe = text.replace("\\", " ").replace('"', "'")[:180]
     subprocess.run(
         ["osascript", "-e", f'display notification "{safe}" with title "NBA props"'],
         check=False,
     )
+    _telegram(text)
+
+
+def _change_line(changes: list[str], before: dict, after: dict, injuries: list) -> str:
+    names = {
+        f"{str(entry.team_abbr or '').upper()}|{norm_name(entry.player_name)}": entry.player_name
+        for entry in injuries
+    }
+    bits = []
+    for key in changes:
+        who = names.get(key, key.split("|", 1)[-1])
+        old = before.get(key, "unlisted")
+        new = after.get(key, "off the report")
+        bits.append(f"{who} {old} -> {new}")
+    return "; ".join(bits[:12])
 
 
 def _summary_from_json(path: Path) -> GameSummary:
@@ -157,6 +193,63 @@ def _needs_books(props: list[dict]) -> bool:
     return False
 
 
+def _market_news(
+    settings,
+    *,
+    slate: date,
+    changes: list[str],
+    projections: list,
+    previous_games: dict,
+    report_at: datetime | None,
+    now: datetime,
+    alert_path: Path,
+) -> None:
+    """Spread and total paper alerts when the injury shift moved and DraftKings did not."""
+    enabled = bool((settings.config.get("context") or {}).get("injury_margin_enabled", False))
+    if not enabled or not changes or not projections:
+        return
+    from outputs.market_plays import alert_text, commit_market_plays, news_market_plays
+    from outputs.news_watch import minutes_since
+    from pull_odds import pull_board_markets
+
+    board = pull_board_markets(slate.isoformat())
+    if not board:
+        return
+    changed_teams = {key.split("|", 1)[0] for key in changes}
+    age = minutes_since(report_at, now) if report_at is not None else 0
+    plays = []
+    for projection in projections:
+        if projection.away_abbr not in changed_teams and projection.home_abbr not in changed_teams:
+            continue
+        matchup = f"{projection.away_abbr}@{projection.home_abbr}"
+        old = previous_games.get(str(projection.game_id)) or {}
+        current = (board.get("games") or {}).get(matchup)
+        prior = (board.get("previous") or {}).get(matchup)
+        plays.extend(
+            news_market_plays(
+                game_id=str(projection.game_id),
+                matchup=matchup,
+                old_margin=old.get("margin"),
+                new_margin=projection.target_margin,
+                old_total=old.get("total"),
+                new_total=projection.target_total,
+                prior=prior,
+                current=current,
+            )
+        )
+    fresh = commit_market_plays(
+        settings.repo_root,
+        plays,
+        game_date=slate.isoformat(),
+        report_at=None if report_at is None else report_at.isoformat(),
+    )
+    for play in fresh:
+        text = alert_text(play, age_min=age)
+        print("MARKET " + text, flush=True)
+        _append_alert(alert_path, f"- {text}\n")
+        _notify(text)
+
+
 def main() -> None:
     once = "--once" in sys.argv
     settings = load_settings()
@@ -217,7 +310,8 @@ def main() -> None:
 
     snapshot_players = previous.get("players") or {}
     projections = []
-    if not snapshot_players or changes:
+    need_lines = bool((settings.config.get("context") or {}).get("injury_margin_enabled", False)) and not previous.get("games")
+    if not snapshot_players or changes or need_lines:
         for game in games:
             projections.append(
                 build_game_projections(
@@ -234,7 +328,24 @@ def main() -> None:
             for player in projection.players
         }
 
+    game_lines = dict(previous.get("games") or {})
+    for projection in projections:
+        game_lines[str(projection.game_id)] = {
+            "matchup": f"{projection.away_abbr}@{projection.home_abbr}",
+            "margin": projection.target_margin,
+            "total": projection.target_total,
+        }
     alert_path = settings.repo_root / "results" / "alerts" / f"{slate.isoformat()}.md"
+    _market_news(
+        settings,
+        slate=slate,
+        changes=changes,
+        projections=projections,
+        previous_games=previous.get("games") or {},
+        report_at=report_at,
+        now=now,
+        alert_path=alert_path,
+    )
     logged_news: list[EdgePlay] = []
     if changes and previous.get("players"):
         teams = {key.split("|", 1)[0] for key in changes}
@@ -360,7 +471,13 @@ def main() -> None:
                 )
                 _notify(f"{len(logged_news)} news play(s). {logged_news[0].player_name} {logged_news[0].stat.upper()} over {logged_news[0].line:g}, {age} min after the report.")
         elif changes:
-            print(f"status changes: {len(changes)}. No teammate line was still sitting.", flush=True)
+            text = (
+                "Injury update. No teammate line is still sitting. "
+                + _change_line(changes, before_status, statuses, injuries)
+            )
+            print(text, flush=True)
+            _append_alert(alert_path, f"- {text}\n")
+            _notify(text)
     elif not before_status:
         summaries = []
         for game in games:
@@ -463,6 +580,7 @@ def main() -> None:
                 "fetched_at": now.isoformat(),
                 "statuses": statuses,
                 "players": snapshot_players,
+                "games": game_lines,
             },
             indent=2,
         )

@@ -320,6 +320,9 @@ context:
   # Published margin. Season net rating shrunk toward zero, plus home court.
   # Applied after the total shift, so the total does not move.
   margin_net_enabled: true
+  # Minutes-weighted RAPM of tonight's available players versus the season
+  # rotation. Shifts the published margin and total. Kept 2026-12-03.
+  injury_margin_enabled: true
 
 minutes:
   blowout_margin_threshold: 15.0
