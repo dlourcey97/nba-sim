@@ -1,6 +1,22 @@
 # Progress
 
-Last updated 2026-12-02 — The November 18 lineup-presence commit is still `main`. Everything after it is on `unvalidated-nov` and has not passed the keep rule. Do not treat the flags below as confirmed.
+Last updated 2026-12-03 — The prop card is paper until an approach shows positive closing line value on at least 50 plays. The November 18 lineup-presence commit is still `main`. Everything after it is on `unvalidated-nov`.
+
+## Prop approaches (2026-12-03)
+
+The graded card claimed 64.6% and hit 46.5% on 155 plays. A raw disagreement with DraftKings is the plain approach, and it stays in the log so that record can be compared. Four approaches are tracked separately: news, consensus, early, and plain. Each row stores the hit, the probability we claimed, the closing line value, and the profit of a flat $5 at the logged American price. The scorecard prints that table after the next grade. Nothing is a bet until its mean closing line value is positive on at least 50 closes. The keep-or-drop read is after two to three weeks.
+
+News. From 11:00 AM Central through the last tip, every 20 minutes, the monitor reads the official injury PDF. A status change re-sims that game, pulls that game's DraftKings props, and flags a teammate whose projected minutes rose by 4 or whose usage rose by 0.03 while the number did not move. The alert has the play, the line, our probability, and the minutes since the report stamp. Alerts go to a macOS notification and `results/alerts/{date}.md`. The job is `com.nba-sim.news-monitor`.
+
+Consensus. One player-points request returned six books: FanDuel, BetMGM, BetRivers, DraftKings, BetOnline, and Bovada. That is enough. A play requires DraftKings to be at least half a point off the median line, or three no-vig points off on the same line, and the other books have to be on that side at 50% or better, and the sim median has to be on that side of the DraftKings number. The $30 a month 20K plan is the first paid tier. It adds the rest of the books and historical odds, which would show when a book first posted a number. 100K is $59, 5M is $119, and 15M is $249, all per month. This plan records the first time we pulled the number. Early means that number has not moved since. Later means it has, or the play is a news reaction.
+
+December 3 open board, after the six-book pull: no consensus play. Plain, still paper: Keyonte George assists over 5.5, Darryn Peterson assists over 3.5, AJ Dybantsa points over 16.5. Those three are still the first number we stored. Anthony Davis points over 22.5 is the same prop logged later, because the number had already moved off 23.5. Quota after the pull: 369 remaining, 73.8%.
+
+Role weight. Off. When the last five appearances sit at least four minutes from the season average, those five get 70% of the minute base. When last-five usage is at least 0.03 from the season rate, that player uses a 40-possession prior and a 0.10 cap instead of the usual 200 and 0.06. The keep-rule run is the current engine with the flag off against the flag on, 1,000 sims, seed 1, 2025-26 and the 2024-25 holdout. It does not turn the flag on.
+
+## Star make rate (2026-12-03) — rejected
+
+Refit on 2025-26 only, scale 1.16, teammate share 0.85, against the November 18 baseline. 2025-26 winner Brier improved by 0.0026 and that interval was entirely better. The 2024-25 holdout Brier got worse by 0.0028 (0.0004 to 0.0052) and the spread got worse by 0.28 points (0.15 to 0.40). `star_fg_role_share` stays 0.78.
 
 ## Unvalidated stack (2026-12-02)
 

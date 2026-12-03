@@ -436,6 +436,17 @@ features:
   # and blend on MIN/PTS/REB/AST MAE and coverage. Keep Step F for engine path.
   minutes_model: naive_last10
   naive_blend: 0.5
+  # Last five games get 70% of the minute base when they sit at least 4 minutes
+  # from the season average, and usage uses a 40-possession prior and a 0.10 cap
+  # when last-five usage is at least 0.03 from the season rate. Off until the
+  # keep rule passes. The weights are pre-specified, not fit.
+  role_responsive: false
+  role_recent_games: 5
+  role_recent_weight: 0.70
+  role_minute_gap: 4.0
+  role_usage_gap: 0.03
+  role_usage_prior_poss: 40
+  role_usage_max_delta: 0.10
 
 outputs:
   percentiles: [10, 25, 50, 75, 90]

@@ -70,6 +70,9 @@ def shift_usage(
     prior_poss: float,
     max_delta: float,
     play_threshold: float,
+    role_ids: set[int] | None = None,
+    role_prior_poss: float | None = None,
+    role_max_delta: float | None = None,
 ) -> dict[int, RateVector]:
     """Move each rate toward its recent usage, then restore the team shot volume."""
     from dataclasses import replace
@@ -93,6 +96,7 @@ def shift_usage(
     old_volume = sum(weight[pid] * float(rates_by_id[pid].usage) for pid in playing)
     if old_volume <= 1e-9:
         return rates_by_id
+    roles = role_ids or set()
     proposed: dict[int, float] = {}
     moved = False
     for pid in playing:
@@ -102,9 +106,15 @@ def shift_usage(
             proposed[pid] = current
             continue
         recent_usage, possessions = sample
-        shrink = possessions / (possessions + prior_poss)
+        use_prior = prior_poss
+        use_cap = max_delta
+        if pid in roles and role_prior_poss is not None:
+            use_prior = role_prior_poss
+            if role_max_delta is not None:
+                use_cap = role_max_delta
+        shrink = possessions / (possessions + use_prior)
         delta = shrink * (recent_usage - current)
-        delta = max(-max_delta, min(max_delta, delta))
+        delta = max(-use_cap, min(use_cap, delta))
         if abs(delta) < 0.005:
             proposed[pid] = current
             continue

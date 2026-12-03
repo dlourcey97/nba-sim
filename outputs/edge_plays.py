@@ -47,6 +47,8 @@ class EdgePlay:
     calibration: str
     stat_hit_rate: float | None = None
     stat_claimed: float | None = None
+    approach: str = ""
+    timing: str = ""
 
 
 @dataclass
@@ -60,7 +62,10 @@ class PlayCard:
     def lines(self) -> list[str]:
         strong = [stat for stat in self.qualified_stats]
         out = [
-            "Probabilities are calibrated before the DraftKings comparison. "
+            "The plain card is a model disagreement with DraftKings, and it is paper. "
+            "News, consensus, and open-board plays are logged separately and stay paper "
+            "until closing line value is positive on at least 50 of them. "
+            "Probabilities below are calibrated before the DraftKings comparison. "
             "A strong holdout cell needs 5 points of edge. A weak cell, or one whose "
             "map failed the holdout, needs 8 and the failed map is not applied. "
             f"Strong cells: {', '.join(STAT_LABEL.get(stat, stat.upper()) for stat in strong) or 'none'}."

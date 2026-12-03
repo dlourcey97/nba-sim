@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
@@ -313,6 +313,10 @@ def grade_night(
             settings, season, picks, game_date=game_date
         )
     night.edge_grades = _grade_edge_rows(history, game_date, name_by_id)
+    _stamp_play_types(settings, night.edge_grades)
+    from outputs.approaches import stamp_approach_timing
+
+    stamp_approach_timing(settings.repo_root, night.edge_grades)
     return night
 
 
@@ -336,16 +340,26 @@ def _grade_edge_rows(
         clv = None
         if close is not None and open_line is not None and side in {"over", "under"}:
             clv = close_line_value(side, float(open_line), float(close))
+        raw_kind = str(row.get("row_kind") or "")
+        token = raw_kind.split(":", 1)[1] if ":" in raw_kind else ""
+        actual = row.get(f"actual_{stat}") if stat else None
         graded.append(
             {
                 "tier": "top" if kind == "edge" else "lean",
+                "token": token,
+                "player_id": None if pid is None else int(pid),
+                "game_id": str(row.get("game_id") or ""),
                 "player_name": name_by_id.get(int(pid), f"player:{pid}") if pid is not None else "player",
                 "stat": stat.upper(),
                 "side": side,
                 "line": open_line,
                 "confidence": float(row.get("pick_confidence") or 0.0),
                 "hit": row.get("actual_pick_hit"),
+                "actual": None if actual is None else float(actual),
                 "clv": clv,
+                "play_type": None,
+                "odds": row.get("pick_hi"),
+                "timing": None,
             }
         )
     return graded
@@ -775,6 +789,30 @@ def _epoch(value: object) -> float | None:
         return None
 
 
+def _stamp_play_types(settings: Settings, grades: list[dict[str, Any]]) -> None:
+    """Attach news/role/plain tags written beside the scorecard."""
+    path = settings.repo_root / "results" / "edge_play_types.json"
+    if not path.is_file():
+        return
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return
+    for item in grades:
+        key = f"{item.get('game_id')}|{item.get('player_id')}|{str(item.get('stat') or '').lower()}|{item.get('side')}"
+        label = raw.get(key)
+        if label:
+            item["play_type"] = str(label)
+
+
+def _edge_group_cells(group: list[dict]) -> tuple[str, str, str]:
+    hits = sum(1 for item in group if item["hit"])
+    claimed = sum(float(item["confidence"]) for item in group) / len(group)
+    clv = [float(item["clv"]) for item in group if item.get("clv") is not None]
+    clv_cell = "—" if not clv else f"{sum(clv) / len(clv):+.2f}"
+    return f"{hits}/{len(group)}", f"{100 * claimed:.0f}%", clv_cell
+
+
 def _edge_report_lines(nights: Sequence[NightGrade]) -> list[str]:
     rows = [item for night in nights for item in night.edge_grades]
     lines = ["## Edge report", ""]
@@ -783,10 +821,12 @@ def _edge_report_lines(nights: Sequence[NightGrade]) -> list[str]:
         "Hit rate is the side landing. Claimed is the side probability we published "
         "(calibrated, once a holdout map exists). "
         "Closing line value is how far the number moved toward the play before tip, "
-        "when a close snapshot exists. The stat table is the live record by prop."
+        "when a close snapshot exists. The stat table is the live record by prop. "
+        "A parlay leg is the same pick logged again, so it is graded with the parlay "
+        "and left out of the play counts."
     )
     lines.append("")
-    graded = [item for item in rows if item.get("hit") is not None]
+    graded = [item for item in rows if item.get("hit") is not None and item.get("token") != "parlay"]
     if not graded:
         lines.append("No graded edge plays yet.")
         return lines
@@ -809,13 +849,29 @@ def _edge_report_lines(nights: Sequence[NightGrade]) -> list[str]:
     for item in graded:
         by_stat.setdefault(str(item["stat"]), []).append(item)
     for stat in sorted(by_stat):
-        group = by_stat[stat]
-        group_hits = sum(1 for item in group if item["hit"])
-        group_claimed = sum(float(item["confidence"]) for item in group) / len(group)
-        group_clv = [float(item["clv"]) for item in group if item.get("clv") is not None]
-        clv_cell = "—" if not group_clv else f"{sum(group_clv) / len(group_clv):+.2f}"
+        hit_cell, claimed_cell, clv_cell = _edge_group_cells(by_stat[stat])
+        lines.append(f"| {stat} | {hit_cell} | {claimed_cell} | {clv_cell} |")
+    typed = [item for item in graded if item.get("play_type")]
+    if typed:
+        lines.append("")
+        lines.append("| Play type | Hit | Claimed | CLV |")
+        lines.append("| --- | --- | ---: | ---: |")
+        by_type: dict[str, list[dict]] = {}
+        for item in typed:
+            by_type.setdefault(str(item["play_type"]), []).append(item)
+        for label in ("news", "role", "plain"):
+            group = by_type.get(label)
+            if not group:
+                continue
+            hit_cell, claimed_cell, clv_cell = _edge_group_cells(group)
+            lines.append(f"| {label} | {hit_cell} | {claimed_cell} | {clv_cell} |")
+    parlay = [item for item in rows if item.get("token") == "parlay" and item.get("hit") is not None]
+    if parlay:
+        leg_hits = sum(1 for item in parlay if item["hit"])
+        won = leg_hits == len(parlay)
+        lines.append("")
         lines.append(
-            f"| {stat} | {group_hits}/{len(group)} | {100 * group_claimed:.0f}% | {clv_cell} |"
+            f"Parlay ({len(parlay)} legs): {'hit' if won else 'miss'}, {leg_hits}/{len(parlay)} legs."
         )
     lines.append("")
     lines.append("| Tier | Player | Prop | Claimed | Hit | CLV |")
@@ -823,11 +879,16 @@ def _edge_report_lines(nights: Sequence[NightGrade]) -> list[str]:
     for item in graded:
         clv_cell = "—" if item.get("clv") is None else f"{item['clv']:+.1f}"
         hit = "hit" if item["hit"] else "miss"
+        tag = item.get("play_type") or item["tier"]
         lines.append(
-            f"| {item['tier']} | {item['player_name']} | "
+            f"| {tag} | {item['player_name']} | "
             f"{item['stat']} {item['side']} {item['line']} | "
             f"{100 * float(item['confidence']):.0f}% | {hit} | {clv_cell} |"
         )
+    from outputs.approaches import approach_scoreboard_lines
+
+    lines.append("")
+    lines.extend(approach_scoreboard_lines(rows))
     return lines
 
 
@@ -835,6 +896,47 @@ def _mae(errors: list[float]) -> str:
     if not errors:
         return "—"
     return f"{sum(errors) / len(errors):.2f}"
+
+
+def _recent_nights(nights: Sequence[NightGrade], *, days: int) -> list[NightGrade]:
+    graded = [night for night in nights if night.games_graded]
+    if not graded:
+        return []
+    latest = max(date.fromisoformat(night.game_date) for night in graded)
+    start = latest - timedelta(days=days - 1)
+    return [
+        night
+        for night in graded
+        if start <= date.fromisoformat(night.game_date) <= latest
+    ]
+
+
+def _scorecard_total_row(label: str, nights: Sequence[NightGrade]) -> str:
+    summaries = [night.summary() for night in nights if night.games_graded]
+    total = _aggregate(summaries)
+    bias_num = 0.0
+    bias_den = 0
+    for night in nights:
+        if night.games:
+            bias_num += sum(float(game["total_err"]) for game in night.games)
+            bias_den += len(night.games)
+    bias = bias_num / bias_den if bias_den else None
+    return (
+        f"| {label} | {total['games_graded']} | "
+        f"{_pct(total.get('winner_accuracy'))} | {_n(total.get('spread_mae'))} | "
+        f"{_n(total.get('total_mae'))} | {_n(bias)} | "
+        f"{_n(total.get('player_min_crps'))} | {_n(total.get('player_pts_crps'))} | "
+        f"{_n(total.get('player_min_mae'))} | {_n(total.get('player_pts_mae'))} | "
+        f"{_n(total.get('player_reb_mae'))} | {_n(total.get('player_ast_mae'))} | "
+        f"{_n(total.get('player_stl_mae'))} | {_n(total.get('player_blk_mae'))} | "
+        f"{_pct(total.get('coverage_10_90'))} | "
+        f"{total.get('top_picks_hits', 0)}/{total.get('top_picks_graded', 0)} "
+        f"({_pct(total.get('top_picks_hit_rate'))}) | "
+        f"{_pct(total.get('top_picks_avg_claimed_conf'))} | "
+        f"{total.get('dd_hits', 0)}/{total.get('dd_graded', 0)} "
+        f"({_pct(total.get('dd_hit_rate'))}) | "
+        f"{_pct(total.get('dd_avg_claimed'))} |"
+    )
 
 
 def write_season_scorecard(
@@ -979,6 +1081,9 @@ def write_season_scorecard(
             f"({_pct(season_tot.get('dd_hit_rate'))}) | "
             f"{_pct(season_tot.get('dd_avg_claimed'))} |"
         )
+        window = _recent_nights(nights, days=14)
+        if window and len(window) < len([n for n in nights if n.games_graded]):
+            lines.append(_scorecard_total_row("Last 2 weeks", window))
     lines.append("")
 
     if pending:

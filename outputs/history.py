@@ -243,7 +243,11 @@ def edge_history_rows(
             "season": season,
             "game_id": play.game_id,
             "game_date": game_date,
-            "row_kind": "edge" if play.tier == "top" else "lean",
+            "row_kind": (
+                f"edge:{play.approach}"
+                if getattr(play, "approach", "")
+                else ("edge" if play.tier == "top" else "lean")
+            ),
             "player_id": int(play.player_id),
             "team_abbr": play.team_abbr,
             "opponent_abbr": play.opponent_abbr,

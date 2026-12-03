@@ -23,6 +23,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from nba_sim.settings import load_settings
+from outputs.approaches import load_ledger, note_lines, primary_offer, save_ledger
 
 API = "https://api.the-odds-api.com/v4/sports/basketball_nba"
 PROP_MARKETS = {
@@ -108,7 +109,7 @@ def _report(label: str, quota: dict) -> None:
     )
 
 
-def _props_for_event(event: dict, key: str) -> tuple[list[dict], dict]:
+def _props_for_event(event: dict, key: str) -> tuple[list[dict], dict, list[str]]:
     body, quota = _get(
         f"/events/{event['id']}/odds",
         {
@@ -118,30 +119,54 @@ def _props_for_event(event: dict, key: str) -> tuple[list[dict], dict]:
         },
         key,
     )
-    players = []
+    found: dict[str, dict[str, dict]] = {}
     for book in body.get("bookmakers") or []:
-        if book.get("key") != "draftkings":
+        book_key = book.get("key")
+        if not book_key:
             continue
         for market in book.get("markets") or []:
             stat = PROP_MARKETS.get(market.get("key"))
             if stat is None:
                 continue
-            by_player: dict[str, dict] = {}
+            by_player: dict[str, list] = {}
             for outcome in market.get("outcomes") or []:
-                name = outcome.get("description") or outcome.get("name")
+                name = outcome.get("description") or ""
                 side = str(outcome.get("name") or "").lower()
-                if not name or outcome.get("point") is None:
+                if not name or outcome.get("point") is None or side not in {"over", "under"}:
                     continue
-                row = by_player.setdefault(
-                    name,
-                    {"player": name, "market": stat, "point": float(outcome["point"])},
-                )
-                if side in {"over", "under"}:
-                    row[side] = int(outcome.get("price") or 0)
-            for row in by_player.values():
-                if row.get("over") is not None and row.get("under") is not None:
-                    players.append(row)
-    return players, quota
+                by_player.setdefault(name, []).append(outcome)
+            for name, outcomes in by_player.items():
+                offer = primary_offer(outcomes)
+                if offer is None:
+                    continue
+                found.setdefault(stat, {}).setdefault(name, {})[book_key] = offer
+    players = []
+    books_seen: set[str] = set()
+    for stat, names in found.items():
+        for name, books in names.items():
+            for book_key in books:
+                books_seen.add(book_key)
+            dk = books.get("draftkings")
+            if dk is None:
+                continue
+            players.append(
+                {
+                    "player": name,
+                    "market": stat,
+                    "point": dk["point"],
+                    "over": int(dk["over"]),
+                    "under": int(dk["under"]),
+                    "books": {
+                        book_key: {
+                            "point": float(offer["point"]),
+                            "over": int(offer["over"]),
+                            "under": int(offer["under"]),
+                        }
+                        for book_key, offer in books.items()
+                    },
+                }
+            )
+    return players, quota, sorted(books_seen)
 
 
 def pull(date: str, *, close: bool, event_ids: set[str] | None = None) -> dict:
@@ -186,8 +211,9 @@ def pull(date: str, *, close: bool, event_ids: set[str] | None = None) -> dict:
             stopped = "quota"
             break
         full = next(item for item in events if item.get("id") == event["event_id"])
-        players, quota = _props_for_event(full, key)
+        players, quota, seen = _props_for_event(full, key)
         _report(f"props {event['away']}@{event['home']}", quota)
+        event["books_seen"] = seen
         props.append(
             {
                 "event_id": event["event_id"],
@@ -203,6 +229,7 @@ def pull(date: str, *, close: bool, event_ids: set[str] | None = None) -> dict:
         "kind": "close" if close else "open",
         "draftkings": any(item["draftkings"] for item in matched),
         "book_used": "draftkings",
+        "books_seen": sorted({book for item in matched for book in item.get("books_seen") or []}),
         "quota": quota,
         "matched": len(props),
         "props_stopped": stopped,
@@ -212,13 +239,92 @@ def pull(date: str, *, close: bool, event_ids: set[str] | None = None) -> dict:
     folder.mkdir(parents=True, exist_ok=True)
     name = "close_summary.json" if close else "summary.json"
     target = folder / name
+    existing = None
+    if target.exists():
+        try:
+            existing = json.loads(target.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            existing = None
     if close and target.exists() and event_ids is not None:
         previous = json.loads(target.read_text(encoding="utf-8"))
         kept = [block for block in previous.get("props") or [] if block.get("event_id") not in event_ids]
         payload["props"] = kept + props
         payload["matched"] = len(payload["props"])
     target.write_text(json.dumps(payload) + "\n", encoding="utf-8")
-    print(f"wrote {target} games={payload['matched']} stopped={stopped}", flush=True)
+    ledger_path = folder / "line_ledger.json"
+    ledger = load_ledger(ledger_path)
+    if not ledger.get("lines") and existing and existing.get("props"):
+        ledger = note_lines(ledger, existing.get("props") or [], str(existing.get("pulled_at") or payload["pulled_at"]))
+    note_lines(ledger, payload.get("props") or [], payload["pulled_at"])
+    save_ledger(ledger_path, ledger)
+    print(
+        f"wrote {target} games={payload['matched']} stopped={stopped} "
+        f"books={','.join(payload.get('books_seen') or []) or 'none'}",
+        flush=True,
+    )
+    return payload
+
+
+def pull_cached_events(date: str, event_ids: set[str] | None = None) -> dict:
+    """Refresh props for events already on the open board. Skips the lines call."""
+    settings = load_settings()
+    key = _key()
+    folder = Path(settings.data_dir) / "odds_cache" / date
+    target = folder / "summary.json"
+    if not target.exists():
+        return pull(date, close=False, event_ids=event_ids)
+    board = json.loads(target.read_text(encoding="utf-8"))
+    wanted = []
+    for block in board.get("props") or []:
+        if event_ids is not None and block.get("event_id") not in event_ids:
+            continue
+        wanted.append(block)
+    if not wanted:
+        return board
+    quota = dict(board.get("quota") or {"remaining": 0, "used": 0, "last": 0})
+    books_seen: set[str] = set(board.get("books_seen") or [])
+    refreshed = []
+    stopped = None
+    for block in wanted:
+        if quota.get("remaining") and _room(quota) < 0.20:
+            stopped = "quota"
+            break
+        players, quota, seen = _props_for_event({"id": block["event_id"]}, key)
+        _report(f"props {block.get('away')}@{block.get('home')}", quota)
+        books_seen.update(seen)
+        refreshed.append(
+            {
+                "event_id": block["event_id"],
+                "away": block.get("away"),
+                "home": block.get("home"),
+                "commence_time": block.get("commence_time"),
+                "book": "draftkings",
+                "books_seen": seen,
+                "players": players,
+            }
+        )
+    by_id = {block["event_id"]: block for block in refreshed}
+    props = []
+    for block in board.get("props") or []:
+        props.append(by_id.get(block.get("event_id"), block))
+    payload = dict(board)
+    payload["pulled_at"] = datetime.now(timezone.utc).isoformat()
+    payload["quota"] = quota
+    payload["props"] = props
+    payload["matched"] = len(props)
+    payload["props_stopped"] = stopped
+    payload["books_seen"] = sorted(books_seen)
+    ledger = load_ledger(folder / "line_ledger.json")
+    if not ledger.get("lines"):
+        note_lines(ledger, board.get("props") or [], str(board.get("pulled_at") or payload["pulled_at"]))
+    note_lines(ledger, refreshed, payload["pulled_at"])
+    save_ledger(folder / "line_ledger.json", ledger)
+    target.write_text(json.dumps(payload) + "\n", encoding="utf-8")
+    print(
+        f"wrote {target} games={payload['matched']} stopped={stopped} "
+        f"books={','.join(payload['books_seen']) or 'none'}",
+        flush=True,
+    )
     return payload
 
 

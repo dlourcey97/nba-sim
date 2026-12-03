@@ -897,6 +897,16 @@ def _build(
                     base = float(naive_mean)
                     sd_min = float(naive_sd) if naive_n > 0 else float(sd_min)
                     recent_n = naive_n
+            from projections.role_shift import maybe_shift_minutes
+
+            base = maybe_shift_minutes(
+                minute_source,
+                player_id=player_id,
+                as_of=as_of,
+                season=season,
+                current=float(base),
+                config=config,
+            )
             if return_blend:
                 base, floor = blend_return_base(
                     float(base),
@@ -1588,9 +1598,24 @@ def _build(
         defender_fg3_factor=def_fg3,
     )
     residual = _usage_residual_index(cache, bundles, season, as_of, config)
-    if residual:
-        _apply_usage_residual(home_players, recent=residual, config=config)
-        _apply_usage_residual(away_players, recent=residual, config=config)
+    from projections.role_shift import role_usage_samples
+
+    role_ids, role_recent = role_usage_samples(bundles, season, as_of, config)
+    if residual or role_ids:
+        _apply_usage_residual(
+            home_players,
+            recent=residual,
+            config=config,
+            role_ids=role_ids,
+            role_recent=role_recent,
+        )
+        _apply_usage_residual(
+            away_players,
+            recent=residual,
+            config=config,
+            role_ids=role_ids,
+            role_recent=role_recent,
+        )
     log_flag = (config.get("context") or {}).get("dunks_fallback_log", True)
     if fallbacks and log_flag:
         for event in fallbacks:
@@ -2258,12 +2283,20 @@ def _usually_starts(bundles: list, player_id: int, team_id: int, as_of: date) ->
     return sum(1 for flag in flags[-5:] if flag) >= 3
 
 
-def _apply_usage_residual(players: dict, *, recent: dict, config: dict) -> None:
+def _apply_usage_residual(
+    players: dict,
+    *,
+    recent: dict,
+    config: dict,
+    role_ids: set[int] | None = None,
+    role_recent: dict | None = None,
+) -> None:
     from dataclasses import replace
 
     from projections.usage_residual import shift_usage
 
     ctx = config.get("context") or {}
+    features = config.get("features") or {}
     rates = {pid: player.rates for pid, player in players.items()}
     minutes = {pid: player.minutes for pid, player in players.items()}
     out_ids = {
@@ -2271,14 +2304,24 @@ def _apply_usage_residual(players: dict, *, recent: dict, config: dict) -> None:
         for pid, player in players.items()
         if player.minutes.out or str(player.status).lower() in {"out", "doubtful"}
     }
+    merged = dict(recent)
+    moved = set(role_ids or ())
+    if role_recent:
+        for player_id in moved:
+            sample = role_recent.get(player_id)
+            if sample is not None:
+                merged[player_id] = sample
     shifted = shift_usage(
         rates,
         minutes_by_id=minutes,
-        recent=recent,
+        recent=merged,
         out_ids=out_ids,
         prior_poss=float(ctx.get("usage_residual_prior_poss", 200)),
         max_delta=float(ctx.get("usage_residual_max_delta", 0.06)),
         play_threshold=float(config["minutes"].get("play_threshold", 1.0)),
+        role_ids=moved,
+        role_prior_poss=float(features.get("role_usage_prior_poss", 40)),
+        role_max_delta=float(features.get("role_usage_max_delta", 0.10)),
     )
     for pid, rates in shifted.items():
         if rates is not players[pid].rates:

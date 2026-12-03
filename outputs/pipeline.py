@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -19,7 +20,6 @@ from outputs.confidence import (
 )
 from outputs.history import (
     fill_actuals_for_season,
-    write_edge_history,
     write_pick_history,
     write_prediction_history,
 )
@@ -250,6 +250,7 @@ def run_slate(
         if not props:
             play_lines = ["No cached board for this date, so there is no play card."]
         for row in card.tops:
+            row.approach = "plain"
             print(
                 f"top-play {row.player_name} {row.stat} {row.side} {row.line:g} "
                 f"edge={row.edge:.3f}"
@@ -289,16 +290,57 @@ def run_slate(
                 allow_historical=allow_historical,
                 model=history_model,
             )
-        if card is not None and (card.tops or card.leans):
-            result.history_rows += write_edge_history(
+        if card is not None:
+            from outputs.approaches import (
+                commit_approaches,
+                consensus_plays,
+                flag_timing,
+                is_small_prop,
+                line_entry,
+                load_ledger,
+                with_early_copies,
+            )
+
+            cache_path = (
+                Path(settings.data_dir) / "odds_cache" / slate_date.isoformat() / "summary.json"
+            )
+            pulled_at = None
+            if cache_path.is_file():
+                pulled_at = json.loads(cache_path.read_text(encoding="utf-8")).get("pulled_at")
+            ledger = load_ledger(cache_path.parent / "line_ledger.json")
+            consensus = consensus_plays(
+                result.summaries,
+                props,
+                questionable_ids=questionable,
+                ledger=ledger,
+                pulled_at=pulled_at,
+            )
+            tops = [row for row in card.tops if not is_small_prop(row.stat, row.line)]
+            for row in tops:
+                block = next(
+                    (
+                        item
+                        for item in props
+                        if item.get("away") == row.matchup.split("@")[0]
+                        and item.get("home") == row.matchup.split("@")[1]
+                    ),
+                    None,
+                )
+                entry = None
+                if block is not None:
+                    entry = line_entry(
+                        ledger, str(block.get("event_id") or ""), row.player_name, row.stat
+                    )
+                row.timing = flag_timing(entry)
+            logged = commit_approaches(
                 settings,
-                list(card.tops) + list(card.leans),
+                with_early_copies(consensus + tops),
                 season=season,
                 game_date=slate_date,
                 runs=runs_used,
                 seed=seed_used,
-                allow_historical=allow_historical,
             )
+            result.history_rows += len(logged)
         result.actuals_rows = fill_actuals_for_season(
             settings,
             season,
