@@ -273,6 +273,7 @@ def select_plays(
     sanity: SanityReport,
     questionable_ids: set[int],
     calibration: CalibrationTable | None = None,
+    market_blend: tuple[float, float] | None = None,
 ) -> PlayCard:
     table = calibration if calibration is not None else load_calibration()
     strong = tuple(
@@ -342,6 +343,11 @@ def select_plays(
                 side = agreed or raw_side
                 our_p = our_over if side == "over" else our_under
                 market_p = over_m if side == "over" else under_m
+                if market_blend is not None:
+                    from outputs.benter import benter_probability
+
+                    alpha, beta = market_blend
+                    our_p = benter_probability(our_p, market_p, alpha, beta)
                 odds = over_price if side == "over" else under_price
                 edge = our_p - market_p
                 is_big = _is_big(proj, _season_avg(logs, match.player_id, "reb", season)) if proj else False

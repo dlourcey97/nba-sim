@@ -2,6 +2,16 @@
 
 Last updated 2026-12-03 — Injury-aware margin is on. Spread and total alerts are paper, separate from props. The prop card stays paper until an approach shows positive closing line value on at least 50 plays. The November 18 lineup-presence commit is still `main`. Everything after it is on `unvalidated-nov`.
 
+## Research cycle (2026-12-03) — neither fix kept
+
+The full write-up is `results/research_cycle_report.md`. The role-weight keep test had already finished (both seasons, no metric decisive). The injury watch is the launchd job `com.nba-sim.news-monitor` and was left on its schedule.
+
+Two pre-specified fixes were built and tested. Neither is on.
+
+League total bias. The environment total minus the shrunk error of its own last 12 forecasts (12 pseudo-games of zero). Closed form, no new possessions, paired bootstrap, seed 1. 2025-26 total MAE 15.26 to 15.21 (−0.05, −0.23 to +0.13). Holdout 14.95 to 15.05 (+0.10, −0.04 to +0.25). 2026-27, the season with the +7 recent bias, went 15.19 to 15.28. No season improved by a decisive amount. `league_total_bias` stays off.
+
+Benter blend. Walk-forward on the 158 graded edge and lean rows. From the 41st play on, weights were fit only on earlier plays. Out of sample, 118 plays, hit 45.8% against a claimed 63.4%. Model Brier 0.267, market 0.244, blend 0.249. Median weight on the model was 0. The blend beat the raw model and lost to the market, and rewriting the probability does not move the closing number. `benter_blend` stays off. The card stays paper.
+
 ## Injury margin (2026-12-03) — kept
 
 The published margin is the season net plus 2.8 home court, and the published total is the last-eight environment. Neither one knew who was ruled out. The shift compares the minutes-weighted RAPM of tonight's available rotation with the season baseline. Offense, defense, and the pace factor move the total. The net moves the margin. Minutes and the injury report are both from before tip. A regular starter is someone with at least eight appearances, 24 minutes, and a 60% start share before the game. Out and doubtful sit. The shift is capped at 12 points of margin and 10 of total.

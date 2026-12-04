@@ -235,6 +235,13 @@ def run_slate(
             and "QUESTION" in (entry.status or "").upper()
         }
         history = read_rows(settings, "prediction_history", season) if props else []
+        features = settings.config.get("features") or {}
+        market_blend = None
+        if features.get("benter_blend"):
+            market_blend = (
+                float(features.get("benter_alpha", 0.0)),
+                float(features.get("benter_beta", 1.0)),
+            )
         card = select_plays(
             result.summaries,
             projections,
@@ -245,6 +252,7 @@ def run_slate(
             history_rows=history,
             sanity=sanity,
             questionable_ids=questionable,
+            market_blend=market_blend,
         )
         play_lines = card.lines()
         if not props:

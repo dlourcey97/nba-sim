@@ -2480,8 +2480,18 @@ def _environment_total(
 
     if season not in cache.team_result_rows:
         cache.team_result_rows[season] = read_rows(settings, "team_game_results", season)
-    return environment_total(
-        cache.team_result_rows[season],
+    rows = cache.team_result_rows[season]
+    if not bool(ctx.get("league_total_bias", False)):
+        return environment_total(
+            rows,
+            as_of=as_of,
+            home_abbr=home_abbr,
+            away_abbr=away_abbr,
+        )
+    from projections.environment import biased_environment_total
+
+    return biased_environment_total(
+        rows,
         as_of=as_of,
         home_abbr=home_abbr,
         away_abbr=away_abbr,

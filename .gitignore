@@ -13,6 +13,7 @@ results/*
 results/latest/*
 !results/latest/slate_report.md
 !results/season_scorecard.md
+!results/research_cycle_report.md
 
 *.parquet
 *.duckdb

@@ -5,7 +5,7 @@ from datetime import date
 import numpy as np
 import pytest
 
-from projections.environment import environment_total, recenter_scores
+from projections.environment import environment_total, recenter_scores, shrunk_recent_bias, walk_environment
 
 
 def _game(played, abbr, pts, opp, game_id="g"):
@@ -53,6 +53,23 @@ def test_environment_ignores_the_game_day_and_short_histories():
     assert environment_total(rows, as_of=date(2024, 12, 8), home_abbr="HOME", away_abbr="AWAY") is None
     rows.append(_game(date(2024, 12, 8), "HOME", 140, 140, "today"))
     assert environment_total(rows, as_of=date(2024, 12, 8), home_abbr="HOME", away_abbr="AWAY") is None
+
+
+def test_bias_shrinks_toward_zero_and_the_walk_can_leave_the_total_alone():
+    assert shrunk_recent_bias([]) == 0.0
+    assert shrunk_recent_bias([8.0] * 12, window=12, prior=12.0) == pytest.approx(4.0)
+    rows = []
+    for i in range(12):
+        home = _game(date(2024, 11, 1 + i), "HOME", 110, 100, f"h{i}")
+        away = _game(date(2024, 11, 1 + i), "AWAY", 100, 110, f"h{i}")
+        home["home_away"] = "H"
+        away["home_away"] = "A"
+        rows.extend((home, away))
+    plain = walk_environment(rows, bias=False)
+    moved = walk_environment(rows, bias=True)
+    assert len(plain) >= 1
+    assert [row["pred_total"] for row in plain] == [row["base_total"] for row in plain]
+    assert len(moved) == len(plain)
 
 
 def test_recenter_moves_the_total_and_keeps_the_margin():
